@@ -48,6 +48,29 @@ public class Student {
         this.gpa = gpa;
     }
 
+    // Methods
+
+    public void enrollCourse(Course course){
+        courses.add(course);
+    }
+
+    public void dropCourse(Course course){
+        courses.remove(course);
+    }
+
+    public void calculateGPA(){
+        double newGPA = 0.0;
+
+        for (Course course : courses){
+            // come back when courses is done
+        }
+
+        setGpa(newGPA);
+    }
+
+    
+
+
     @Override
     public String toString() {
         return "Name: " + name + "\nStudentID: " + studentID + "\nCourses: " + courses + "\nGPA: " + gpa;
