@@ -15,6 +15,9 @@ public class University
     private double rating;
     private President president;
 
+    private List <Teacher> getAllTeachers<>();
+    private List <Course> getAllCourses<>();
+
     public University(String name, String type, String location, double rating, President president)
     {
         this.name = name;
@@ -80,9 +83,82 @@ public class University
     }
 
     //university - department - course - teacher
-    public boolan checkTeacherExist(UUID teacherID)
+    public boolean checkTeacherExist(UUID teacherID)
     {
         for ( Department dep : departments)
-        {}
+        {
+            for ( Course cou : dep.getCourses())
+            { 
+                for ( Teacher tea : cou.getTeachers())
+                {
+                    if (tea.getId().equals(teacherID))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
-}
+
+    public boolean checkDepartmentExist(UUID departmentID)
+    {
+        for ( Department dep : departments)
+        {
+            if (dep.getId().equals(departmentID))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean checkCourseExist(UUID courseID)
+    {
+        for ( Department dep : departments)
+        {
+            for ( Course cou : dep.getCourses())
+            { 
+                if (cou.getId().equals(courseID))
+                {
+                    return true;
+                }
+            }
+        }
+    }
+
+    //getALL
+     public List <Teacher> getAllTeachers()
+    {
+        List <Teacher> allTeachers = new ArrayList<>();
+        for ( Department dep : departments)
+        {
+            for ( Course cou : dep.getCourses())
+            { 
+                for ( Teacher tea : cou.getTeachers())
+                {
+                    allTeachers.add(cou.getTeachers());
+                }
+            }
+        }
+        return allTeachers;
+    }
+     public List <Course> getAllCourses()
+    {
+        List <Course> allCourses = new ArrayList<>();
+        for ( Department dep : departments)
+        {
+            for ( Course cou : dep.getCourses())
+            { 
+                    allCourses.add(dep.getCourses());
+         }
+        return allCourses;
+        }
+    }
+
+    
+
+    
+
+    
+
