@@ -1,5 +1,3 @@
-// Kaelen is working on this Class
-
 import java.util.ArrayList;
 
 public class Student {
@@ -68,16 +66,15 @@ public class Student {
         setGpa(newGPA);
     }
 
-    public void submitAssignment(){
-        
-    }
-
     
 
 
     @Override
     public String toString() {
-        return "Name: " + name + "\nStudentID: " + studentID + "\nCourses: " + courses + "\nGPA: " + gpa;
+        return "Name: " + name + 
+        "\nStudentID: " + studentID + 
+        "\nCourses: " + courses + 
+        "\nGPA: " + gpa;
     }
 
     public static void main(String[] args) {
