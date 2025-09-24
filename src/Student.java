@@ -68,6 +68,10 @@ public class Student {
         setGpa(newGPA);
     }
 
+    public void submitAssignment(){
+        
+    }
+
     
 
 

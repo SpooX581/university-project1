@@ -1,3 +1,4 @@
+// Kaelen is working on this Class
 
 import java.util.ArrayList;
 
@@ -5,6 +6,7 @@ public class Course {
     private String courseName;
     private Professor professor;
     private ArrayList<Student> students;
+    private ArrayList<Assignment> assigments;
 
     Course(String courseName, Professor professor){
         this.courseName = courseName;
