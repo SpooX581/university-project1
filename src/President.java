@@ -19,7 +19,7 @@ public class President {
 
   // @Override
   // public String toString() {
-  //   return this.getName() + " (President) at " + this.university.getName();
+  //   return "President{name=" + this.getName() +  ", universityName=" + this.university.getName() + "}";
   // }
 
   // @Override
