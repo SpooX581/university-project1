@@ -6,6 +6,10 @@ public class DepartmentHead {
   //   return this.department;
   // }
 
+  // public void setDepartment(Department department) {
+  //   this.department = department; 
+  // }
+
   // @Override
   // public String toString() {
   //   return "DepartmentHead{name=" + this.getName() +  ", departmentName=" + this.department.getName() + "}";
