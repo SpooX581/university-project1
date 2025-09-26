@@ -15,8 +15,8 @@ public class University
     private double rating;
     private President president;
 
-    private List <Teacher> getAllTeachers<>();
-    private List <Course> getAllCourses<>();
+    private List<Teacher> teachers;
+    private List<Course> courses ;
 
     public University(String name, String type, String location, double rating, President president)
     {
@@ -26,6 +26,9 @@ public class University
         this.location = location;
         this.rating = rating;
         this.president = president;
+
+        this.teachers = new ArrayList<>();
+        this.courses = new ArrayList<>();
     }
 
     public String getName() 
@@ -77,7 +80,7 @@ public class University
     {
         return president;
     }
-    public void setPresident (President President)
+    public void setPresident (President president)
     {
         this.president = president;
     }
@@ -125,6 +128,7 @@ public class University
                 }
             }
         }
+        return false;
     }
 
     //getALL
@@ -137,12 +141,13 @@ public class University
             { 
                 for ( Teacher tea : cou.getTeachers())
                 {
-                    allTeachers.add(cou.getTeachers());
+                    allTeachers.add(tea);
                 }
             }
         }
         return allTeachers;
     }
+
      public List <Course> getAllCourses()
     {
         List <Course> allCourses = new ArrayList<>();
@@ -150,13 +155,15 @@ public class University
         {
             for ( Course cou : dep.getCourses())
             { 
-                    allCourses.add(dep.getCourses());
+                    allCourses.add(cou);
          }
         return allCourses;
         }
-    }
-
     
+    }
+}
+
+
 
     
 
