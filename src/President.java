@@ -1,4 +1,4 @@
-public class President {
+public class President extends Staff implements DepartmentManager {
   private University university;
 
   // Getters & Setters
@@ -12,23 +12,33 @@ public class President {
 
   // Constructor
   public President(String name, University university) {
-    String role = "President";
-    // super(name, role);
+    super(name, 1);
     this.university = university;
   }
 
-  // @Override
-  // public String toString() {
-  //   return "President{name=" + this.getName() +  ", universityName=" + this.university.getName() + "}";
-  // }
+  // DepartmkentManager Interface methods
+ @Override
+  public void addProfessor(Department department, Professor professor) {
+    // IMPLEMENT LATER
+  }
 
-  // @Override
-  // public void addProfessor(Department department, Course course, Professor professor) {
-  //   IMPLEMENT ADD Professor TO COURSE
-  // }
+  @Override
+  public void removeProfessor(Department department, Professor professor) {
+    // IMPLEMENT LATER
+  }
 
-  // @Override
-  // public void removeProfessor(Department department, Course course, UUID professorID) {
-  //     IMPLEMENT REMOVE Professor TO COURSE
-  // }
+  @Override
+  public void addCourse(Department department, Course course) {
+    // IMPLEMENT LATER
+  }
+
+  @Override
+  public void removeCourse(Department department, Course course) {
+    // IMPLEMENT LATER
+  }
+
+    @Override
+  public String toString() {
+    return "President{name=" + this.getName() +  ", universityName=" + this.university.getName() + "}";
+  }
 }
