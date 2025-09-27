@@ -15,8 +15,8 @@ public class University
     private double rating;
     private President president;
 
-    private List<Teacher> teachers;
-    private List<Course> courses ;
+    private List<Professor> professors;
+    private List<Course> courses;
 
     public University(String name, String type, String location, double rating, President president)
     {
@@ -27,7 +27,7 @@ public class University
         this.rating = rating;
         this.president = president;
 
-        this.teachers = new ArrayList<>();
+        this.professors = new ArrayList<>();
         this.courses = new ArrayList<>();
     }
 
@@ -85,16 +85,16 @@ public class University
         this.president = president;
     }
 
-    //university - department - course - teacher
-    public boolean checkTeacherExist(UUID teacherID)
+    //university - department - course - Professor
+    public boolean checkProfessorExist(UUID ProfessorID)
     {
         for ( Department dep : departments)
         {
             for ( Course cou : dep.getCourses())
             { 
-                for ( Teacher tea : cou.getTeachers())
+                for ( Professor prof : cou.getProfessors())
                 {
-                    if (tea.getId().equals(teacherID))
+                    if (prof.getId().equals(ProfessorID))
                     {
                         return true;
                     }
@@ -132,20 +132,20 @@ public class University
     }
 
     //getALL
-     public List <Teacher> getAllTeachers()
+     public List <Professor> getAllProfessors()
     {
-        List <Teacher> allTeachers = new ArrayList<>();
+        List <Professor> allProfessors = new ArrayList<>();
         for ( Department dep : departments)
         {
             for ( Course cou : dep.getCourses())
             { 
-                for ( Teacher tea : cou.getTeachers())
+                for ( Professor prof : cou.getProfessors())
                 {
-                    allTeachers.add(tea);
+                    allProfessors.add(prof);
                 }
             }
         }
-        return allTeachers;
+        return allProfessors;
     }
 
      public List <Course> getAllCourses()

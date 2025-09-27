@@ -1,27 +1,16 @@
 import java.util.ArrayList;
 
-public class Professor {
-    private String name;
+public class Professor extends Staff {
     private ArrayList<Course> courses;
 
     Professor(String name){
-        this.name = name;
-        courses = new ArrayList<Course>();
+        super(name, 3);
+        this.courses = new ArrayList<Course>();
     }
-
 
     // Getter & Setter
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public ArrayList<Course> getCourses(){
-        return courses;
+        return this.courses;
     }
 
     public void setCourses(ArrayList<Course> courses){
