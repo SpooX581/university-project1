@@ -1,16 +1,29 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Student {
     private String name;
     private int studentID;
     private ArrayList<Course> courses;
+    private HashMap<Course, String> grades;
     private double gpa;
 
-    Student(String name, int studentID){
+    public Student(String name, int studentID){
         this.name = name;
         this.studentID = studentID;
-        courses = new ArrayList<Course>();
+        this.grades = new HashMap<>();
         this.gpa = 0.0;
+    }
+
+    // Using a HashMap is generally better for storing students' grades 
+    // because it allows you to associate each student's name (or ID) with their grade
+
+    public void addGrade(Course course, String grade) {
+        grades.put(course, grade);
+    }
+
+    public String getGrade(Course course) {
+        return grades.get(course);
     }
 
     // Getters & Setters
@@ -48,8 +61,8 @@ public class Student {
 
     // Methods
 
-    public void enrollCourse(Course course){
-        courses.add(course);
+    public void enrollCourse(Course courseName){
+        courses.add(courseName);
     }
 
     public void dropCourse(Course course){

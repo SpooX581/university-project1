@@ -148,18 +148,15 @@ public class University
         return allProfessors;
     }
 
-     public List <Course> getAllCourses()
-    {
+     public List <Course> getAllCourses() {
         List <Course> allCourses = new ArrayList<>();
-        for ( Department dep : departments)
-        {
+        for ( Department dep : departments) {
             for ( Course cou : dep.getCourses())
             { 
-                    allCourses.add(cou);
+            allCourses.add(cou);
          }
         return allCourses;
         }
-    
     }
 }
 

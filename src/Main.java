@@ -42,7 +42,7 @@ public class Main
         else if (role == 3)
         {
             String roleName = "Teacher";
-            teachserMenu(sc, roleName);
+            teacherMenu(sc, roleName);
         }
         else if (role == 4)
         {
@@ -55,6 +55,14 @@ public class Main
             return;     
         }
         sc.close();
+    }
+
+    public static void presidentMenu (Scanner sc, String rolenNme) {
+
+    }
+
+    public static void departmentMenu (Scanner sc, String roleName) {
+
     }
 
     //staff menu
@@ -98,7 +106,7 @@ public class Main
     }
 
     //teacher menu
-    public static void teachserMenu (Scanner sc, String roleName)
+    public static void teacherMenu (Scanner sc, String roleName)
     {
         System.out.println ("User enters ID: ");
         String idInput = sc.nextLine();
@@ -149,6 +157,7 @@ public class Main
     //student menu
     public static void studentMenu (Scanner sc, String roleName)
     {
+        Student student;
         System.out.println ("User enters ID: ");
         String studentId = sc.nextLine();
 
@@ -178,14 +187,14 @@ public class Main
         else if (choice == 2)
         {
             System.out.println ("Enter course name: ");
-            String courseName = sc.nextLine();
+            Course courseName = sc.nextLine();
             student.enrollCourse (courseName); 
             System.out.println (courseName + "has been enrolled!");
         }
          else if (choice == 2)
         {
             System.out.println ("Enter course name: ");
-            String courseName = sc.nextLine();
+            Course courseName = sc.nextLine();
             student.enrollCourse (courseName); 
             
             for (Course course : student.getCourses())

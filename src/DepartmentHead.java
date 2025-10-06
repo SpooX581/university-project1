@@ -1,5 +1,3 @@
-import java.util.UUID;
-
 public class DepartmentHead extends Staff implements DepartmentManager {
   private Department department;
 
