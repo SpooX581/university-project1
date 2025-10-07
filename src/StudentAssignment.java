@@ -57,4 +57,9 @@ public class StudentAssignment {
 
     return false;
   }
+
+  @Override
+  public int hashCode() {
+    return studentAssignmentID.hashCode();
+  }
 }

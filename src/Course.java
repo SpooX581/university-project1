@@ -124,4 +124,8 @@ public class Course {
         return false;
     }
 
+    @Override
+    public int hashCode() {
+        return courseID.hashCode();
+    }
 }

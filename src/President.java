@@ -17,7 +17,7 @@ public class President extends Staff implements DepartmentManager {
   }
 
   // DepartmkentManager Interface methods
- @Override
+  @Override
   public void addProfessor(Department department, Professor professor) {
     // IMPLEMENT LATER
   }
@@ -39,6 +39,6 @@ public class President extends Staff implements DepartmentManager {
 
   @Override
   public String toString() {
-    return "President{name=" + this.getName() +  ", universityName=" + this.university.getName() + "}";
+    return "President{name=" + this.getName() + ", universityName=" + this.university.getName() + "}";
   }
 }

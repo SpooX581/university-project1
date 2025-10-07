@@ -61,4 +61,20 @@ public class Assignment {
     public String toString() {
         return "Assignment{name=" + name + ", dueDate=" + dueDate + ", maxScore=" + maxScore + "}";
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Assignment) {
+            Assignment otherAssignment = (Assignment) other;
+            if (this.assignmentID.equals(otherAssignment.getAssignmentID()))
+                return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return assignmentID.hashCode();
+    }
 }

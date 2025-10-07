@@ -71,4 +71,9 @@ public class Department {
 
         return false;
     }
+
+    @Override
+    public int hashCode() {
+        return departmentID.hashCode();
+    }
 }

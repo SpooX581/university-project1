@@ -7,14 +7,13 @@ public class DepartmentHead extends Staff implements DepartmentManager {
   }
 
   public void setDepartment(Department department) {
-    this.department = department; 
+    this.department = department;
   }
 
   public DepartmentHead(String name, Department department) {
     super(name, 2);
     this.department = department;
   }
-
 
   // DepartmkentManager Interface methods
   @Override
@@ -39,6 +38,6 @@ public class DepartmentHead extends Staff implements DepartmentManager {
 
   @Override
   public String toString() {
-    return "DepartmentHead{name=" + this.getName() +  ", departmentName=" + this.department.getName() + "}";
+    return "DepartmentHead{name=" + this.getName() + ", departmentName=" + this.department.getName() + "}";
   }
 }
