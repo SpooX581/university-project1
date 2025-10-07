@@ -3,21 +3,21 @@
     "name": "Jordan Truong",
     "studentID": "123456789",
     "courses": [],
-    "grades": {},
+    "assignments": {},
     "gpa": 0.0
   },
   {
     "name": "John Doe",
     "studentID": "987654321",
     "courses": [],
-    "grades": {},
+    "assignments": {},
     "gpa": 0.0
   },
   {
     "name": "Jane Doe",
     "studentID": "010101010",
     "courses": [],
-    "grades": {},
+    "assignments": {},
     "gpa": 0.0
   }
 ]

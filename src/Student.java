@@ -5,28 +5,18 @@ public class Student {
     private String name;
     private String studentID;
     private ArrayList<Course> courses;
-    private HashMap<Course, String> grades;
+    private HashMap<Course, ArrayList<StudentAssignment>> assignments;
     private double gpa;
 
-    public Student(String name, String studentID){
+    public Student(String name, String studentID) {
         this.name = name;
         this.studentID = studentID;
-        this.grades = new HashMap<>();
         this.courses = new ArrayList<>();
+        this.assignments = new HashMap<>();
         this.gpa = 0.0;
     }
 
-    // Using a HashMap is generally better for storing students' grades 
-    // because it allows you to associate each student's name (or ID) with their grade
-    public void addGrade(Course course, String grade) {
-        grades.put(course, grade);
-    }
-
-    public String getGrade(Course course) {
-        return grades.get(course);
-    }
-
-    // Getters & Setters
+    // Name
     public String getName() {
         return name;
     }
@@ -35,22 +25,25 @@ public class Student {
         this.name = name;
     }
 
-    public String getStudentID(){
+    // Student ID
+    public String getStudentID() {
         return studentID;
     }
 
-    public void setStudentID(String studentID){
+    public void setStudentID(String studentID) {
         this.studentID = studentID;
     }
 
-    public ArrayList<Course> getCourses(){
+    // Courses
+    public ArrayList<Course> getCourses() {
         return courses;
     }
 
-    public void setCourses(ArrayList<Course> courses){
+    public void setCourses(ArrayList<Course> courses) {
         this.courses = courses;
     }
 
+    // GPA
     public double getGpa() {
         return gpa;
     }
@@ -59,20 +52,68 @@ public class Student {
         this.gpa = gpa;
     }
 
+    // Assignments
+    public void addGrade(Course course, StudentAssignment assignment) {
+        // assignments.put(course, assignment);
+    }
+
+    public ArrayList<StudentAssignment> getCourseAssignments(Course course) {
+        return assignments.get(course);
+    }
+
+    public ArrayList<StudentAssignment> getAllAssignments() {
+        ArrayList<StudentAssignment> allAssignments = new ArrayList<StudentAssignment>();
+
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                allAssignments.add(a);
+            }
+        }
+
+        return allAssignments;
+    }
+
     // Methods
+    public void enrollCourse(Course course) {
+        if (!courses.contains(course)) {
+            // Add course
+            courses.add(course);
 
-    public void enrollCourse(Course courseName){
-        courses.add(courseName);
+            // Add this student to the Course's Students
+            course.addStudent(this);
+
+            // Add Course Assignments
+            ArrayList<Assignment> courseAssignments = course.getAssignments();
+            ArrayList<StudentAssignment> studentAssignments = new ArrayList<StudentAssignment>();
+
+            // Create Student Assignments from the Course Assignments
+            for (Assignment a : courseAssignments) {
+                StudentAssignment newStudentAssignment = new StudentAssignment(a);
+                studentAssignments.add(newStudentAssignment);
+            }
+
+            // Add the new student assignments to Student
+            assignments.put(course, studentAssignments);
+        }
     }
 
-    public void dropCourse(Course course){
-        courses.remove(course);
+    public void dropCourse(Course course) {
+        if (courses.contains(course)) {
+            // Remove Course
+            courses.remove(course);
+
+            // Remove this student from Course's students
+            course.removeStudent(this);
+
+            // Remove the assignments for this course
+            assignments.remove(course);
+        }
     }
 
-    public void calculateGPA(){
+    public void calculateGPA() {
         double newGPA = 0.0;
 
-        for (Course course : courses){
+        for (Course course : courses) {
             // come back when courses is done
         }
 
@@ -81,9 +122,20 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Name: " + name + 
-        "\nStudentID: " + studentID + 
-        "\nCourses: " + courses + 
-        "\nGPA: " + gpa;
+        return "Name: " + name +
+                "\nStudentID: " + studentID +
+                "\nCourses: " + courses +
+                "\nGPA: " + gpa;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Student) {
+            Student otherStudent = (Student) other;
+            if (this.studentID.equals(otherStudent.getStudentID()))
+                return true;
+        }
+
+        return false;
     }
 }

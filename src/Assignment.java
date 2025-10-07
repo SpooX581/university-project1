@@ -1,59 +1,61 @@
 import java.util.Date;
+import java.util.UUID;
 
+// Assignment Info (NOT Assigment class for Student)
 public class Assignment {
+    private UUID assignmentID;
+    private Course course;
     private String title;
     private Date dueDate;
     private double maxScore;
-    private Double scoreReceived; 
-    private boolean submitted;
 
-    public Assignment(String title, Date dueDate, double maxScore) {
+    public Assignment(String title, Date dueDate, double maxScore, Course course) {
+        this.assignmentID = UUID.randomUUID();
+        this.course = course;
         this.title = title;
         this.dueDate = dueDate;
         this.maxScore = maxScore;
-        this.scoreReceived = null; 
-        this.submitted = false;
     }
 
-    public void submit() {
-        this.submitted = true;
-        System.out.println("Assignment submitted.");
+    // Assignment ID
+    public UUID getAssignmentID() {
+        return assignmentID;
     }
 
-    public void grade(double score) {
-        if (!submitted) {
-            System.out.println("Please submit the assignment first.");
-            return;
-        }
-        if (score > maxScore) {
-            System.out.println("That score has exceeded the max");
-            return;
-        }
-        this.scoreReceived = score;
-        System.out.println("Assignment \"" + title + "\" graded: " + score + "/" + maxScore);
+    // Course
+    public Course getCourse() {
+        return course;
     }
 
+    // Title
     public String getTitle() {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    // Due Date
     public Date getDueDate() {
         return dueDate;
     }
 
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    // Max Score
     public double getMaxScore() {
         return maxScore;
     }
 
-    public Double getScoreReceived() {
-        return scoreReceived;
+    public void setMaxScore(double maxScore) {
+        this.maxScore = maxScore;
     }
 
-    public boolean isSubmitted() {
-        return submitted;
-    }
-
-    public boolean isGraded() {
-        return scoreReceived != null;
+    @Override
+    public String toString() {
+        return "Assignment: " + title + ", Due Date: " + dueDate + ", Max Score: " + maxScore;
     }
 }

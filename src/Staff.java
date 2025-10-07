@@ -5,6 +5,13 @@ abstract public class Staff {
   private String name;
   private int role; // 1 = President, 2 = Department Head, 3 = Professor
 
+  // Constructor
+  public Staff(String name, int role) {
+    this.name = name;
+    this.role = role;
+    this.staffID = UUID.randomUUID();
+  }
+
   // Getters & Setters
   public String getName() {
     return this.name;
@@ -26,10 +33,14 @@ abstract public class Staff {
     return this.staffID;
   }
 
-  // Constructor
-  public Staff(String name, int role) {
-    this.name = name;
-    this.role = role;
-    this.staffID = UUID.randomUUID();
+  @Override
+  public boolean equals(Object other) {
+    if (other instanceof Staff) {
+      Staff otherStaff = (Staff) other;
+      if (this.staffID.equals(otherStaff.getStaffID()))
+        return true;
+    }
+
+    return false;
   }
 }

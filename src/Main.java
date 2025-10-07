@@ -218,6 +218,12 @@ public class Main {
         University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
         Main.university = SJSU;
 
+        // Professor
+        Professor prof = new Professor("Telvin Zhong");
+
+        // Course
+        Course CS151 = new Course("CS151", prof);
+
         // Getting Students Data
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("data/students.json")) {
@@ -225,6 +231,7 @@ public class Main {
 
             for (Student student : students) {
                 SJSU.addStudent(student);
+                CS151.addStudent(student);
             }
         } catch (Exception e) {
             e.printStackTrace();

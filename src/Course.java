@@ -1,73 +1,99 @@
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class Course {
+    private UUID courseID;
     private String courseName;
     private Professor professor;
     private ArrayList<Student> students;
     private ArrayList<Assignment> assignments;
 
-    Course(String courseName, Professor professor){
+    Course(String courseName, Professor professor) {
+        this.courseID = UUID.randomUUID();
         this.courseName = courseName;
         this.professor = professor;
-        students = new ArrayList<Student>();
-        assignments = new ArrayList<Assignment>();
+        this.students = new ArrayList<Student>();
+        this.assignments = new ArrayList<Assignment>();
     }
 
-    // Getters & Setters
-    public String getCourseName(){
+    // Course ID
+    public UUID getCourseID() {
+        return courseID;
+    }
+
+    // Course Name
+    public String getCourseName() {
         return courseName;
     }
 
-    public void setCourseName(String courseName){
+    public void setCourseName(String courseName) {
         this.courseName = courseName;
     }
 
-    public Professor getProfessor(){
+    // Professor
+    public Professor getProfessor() {
         return professor;
     }
 
-    public void setProfessor(Professor professor){
+    public void setProfessor(Professor professor) {
         this.professor = professor;
     }
 
-    public ArrayList<Student> getStudents(){
+    // Students
+    public ArrayList<Student> getStudents() {
         return students;
     }
 
-    public void setStudents(ArrayList<Student> students){
+    public void setStudents(ArrayList<Student> students) {
         this.students = students;
     }
 
-    public ArrayList<Assignment> getAssignments(){
+    public void addStudent(Student student) {
+        if (!students.contains(student)) {
+            // Add student to Students
+            students.add(student);
+
+            // Add this course to Student's Courses
+            student.enrollCourse(this);
+        }
+    }
+
+    public void removeStudent(Student student) {
+        if (students.contains(student)) {
+            // Remove Student
+            students.remove(student);
+
+            // Remove this course from Student's Courses
+            student.dropCourse(this);
+        }
+    }
+
+    // Assignments
+    public ArrayList<Assignment> getAssignments() {
         return assignments;
     }
 
-    public void setAssignments(ArrayList<Assignment> assignments){
+    public void setAssignments(ArrayList<Assignment> assignments) {
         this.assignments = assignments;
-    }
-
-
-    // Methods
-    public void addStudent(Student student){
-
-    }
-
-    public void removeStudent(Student student){
-
     }
 
     @Override
     public String toString() {
-        return "Course Name: " + courseName + 
-        "\nProfessor: " + professor.getName() + 
-        "\nStudents: " + students + 
-        "\nAssignments: " + assignments;
+        return "Course Name: " + courseName +
+                "\nProfessor: " + professor.getName() +
+                "\nStudents: " + students +
+                "\nAssignments: " + assignments;
     }
 
-    public static void main(String[] args) {
-        Professor professor = new Professor("Telvin Zhong");
-        Course course = new Course("CS 151", professor);
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Course) {
+            Course otherCourse = (Course) other;
+            if (this.courseID.equals(otherCourse.getCourseID()))
+                return true;
+        }
 
-        System.out.println(course.toString());
+        return false;
     }
+
 }
