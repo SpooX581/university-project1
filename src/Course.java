@@ -14,7 +14,6 @@ public class Course {
     }
 
     // Getters & Setters
-
     public String getCourseName(){
         return courseName;
     }
@@ -49,7 +48,6 @@ public class Course {
 
 
     // Methods
-
     public void addStudent(Student student){
 
     }
@@ -69,8 +67,6 @@ public class Course {
     public static void main(String[] args) {
         Professor professor = new Professor("Telvin Zhong");
         Course course = new Course("CS 151", professor);
-
-
 
         System.out.println(course.toString());
     }

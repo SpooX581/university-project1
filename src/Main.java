@@ -1,224 +1,235 @@
 import java.util.Scanner;
-import java.util.UUID;
+import com.google.gson.Gson;
+import java.io.FileReader;
 
-public class Main 
-{
-    public static void main (String[] args) 
-    {
-        Scanner sc = new Scanner (System.in);
+public class Main {
+    // Constants
+    private static final String START_PROMPT = "Please enter your option (EXIT to exit program): ";
+    private static final String MAIN_PROMPT = "Please enter your option (MAIN to go to main menu, EXIT to exit program): ";
+    private static final String DEFAULT_ERROR_PROMPT = "ERROR: Please enter a valid option!";
 
-        System.out.println ("Please choose your school!");
-        System.out.println ("1. San Jose State University");
-        System.out.println ("2. Stanford University");
-        System.out.println ("3. University of California, Berkeley");    
-        System.out.println ("University of California, Davis");
+    // Variables
+    private static Scanner sc;
+    private static University university;
 
-        int choice = sc.nextInt();
+    private static void printOptions(String[] titles, String[] options, String prompt) {
+        System.out.println();
+        if (titles != null) {
+            for (String text : titles) {
+                System.out.println(text);
+            }
+        }
+        if (options != null) {
+            for (String text : options) {
+                System.out.println(text);
+            }
+        }
+        if (prompt != null)
+            System.out.println(prompt);
+    }
 
-        if (choice != 1)
-        {
-            System.out.println ("System Error! Please choose again!");
+    private static boolean validateInput(String option, String type, int numOfOptions) {
+        // Check type of input
+        try {
+            if (type.equalsIgnoreCase("int")) {
+                int optionInt = Integer.parseInt(option);
+                if (optionInt >= 1 && optionInt <= numOfOptions) {
+                    return true;
+                }
+            } else if (type.equalsIgnoreCase("string")) {
+                if (option.length() > 0) {
+                    return true;
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("ERROR: Please enter a valid " + type + "!");
+            return false;
+        }
+
+        return false;
+    }
+
+    // Return true if the program should continue to the current menu's options
+    private static boolean checkMenuOption(String option, boolean allowMain) {
+        // Check if the program should exit
+        if (option.equalsIgnoreCase("EXIT")) {
+            System.out.println("Goodbye!");
+            sc.close();
+            return false;
+        }
+
+        // Check if the program should go to main menu
+        if (allowMain && option.equalsIgnoreCase("MAIN")) {
+            System.out.println("Back to main menu");
+            mainMenu();
+            return false;
+        }
+
+        return true;
+    }
+
+    // Menu 1: main menu
+    public static void mainMenu() {
+        // Print Texts
+        String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
+        String[] options = { "1. Staff", "2. Student", "3. Create a new account" };
+        printOptions(titles, options, START_PROMPT);
+
+        // Get Option
+        String option = sc.nextLine();
+        boolean shouldContinue = checkMenuOption(option, false);
+        if (!shouldContinue)
+            return;
+
+        // Validate Input
+        boolean isValid = validateInput(option, "int", options.length);
+        if (!isValid) {
+            mainMenu();
             return;
         }
 
-        System.out.println ("Welcome to San Jose State University!");
-        System.out.println ("Who is logging in?");
-        System.out.println ("1. President (Staff)");
-        System.out.println ("2. Department Head (Staff)");
-        System.out.println ("3. Teacher (Staff)");
-        System.out.println ("4. Student");
-
-        int role = sc.nextInt();
-        if (role == 1 )
-        {
-            String roleName = "President";
-            presidentMenu(sc, roleName);
-        }
-        else if (role == 2)
-        {
-            String roleName = "Department Head";
-            departmentMenu(sc, roleName);
-        }
-        else if (role == 3)
-        {
-            String roleName = "Teacher";
-            teacherMenu(sc, roleName);
-        }
-        else if (role == 4)
-        {
-            String roleName = "Student";
-            studentMenu(sc, roleName);
-        }
-        else 
-        {
-            System.out.println ("System Error! Please choose again!");
-            return;     
-        }
-        sc.close();
-    }
-
-    public static void presidentMenu (Scanner sc, String rolenNme) {
-
-    }
-
-    public static void departmentMenu (Scanner sc, String roleName) {
-
-    }
-
-    //staff menu
-    public static void staffMenu (Scanner sc, String roleName)
-    {
-        System.out.println ("User enters ID:");
-        String idInput = sc.nextLine();
-        UUID staffId = UUID.fromString(idInput);
-
-        System.out.println ("Hello " + roleName + " [" + staffId + "]");
-        System.out.println ("What do you want to do?");
-        System.out.println ("1. Set location");
-        System.out.println ("2. Set courses");       
-        System.out.println ("3. Set teachers");
-        System.out.println ("Please enter your choice: ");
-        int choice = sc.nextInt();
-        
-        if (choice == 1)
-        {
-            System.out.println ("Enter new location: ");
-            String newLocation = sc.nextLine();
-            System.out.println (newLocation + "has been update!");
-        }
-        else if (choice == 2)
-        {
-            System.out.println ("Enter new courses: ");
-            String newCourses = sc.nextLine();
-            System.out.println (newCourses + "has been update!");
-        }
-        else if (choice == 3)
-        {
-            System.out.println ("Enter new teachers: ");
-            String newTeachers = sc.nextLine();
-            System.out.println (newTeachers + "has been update!");
-        }
-        else 
-        {
-            System.out.println ("System Error! Please choose again!");
-            return;     
+        if (option.equals("1")) {
+            System.out.println("Staff Login");
+        } else if (option.equals("2")) {
+            studentLogin();
+        } else if (option.equals("3")) {
+            System.out.println("Create a new account");
+        } else {
+            mainMenu();
         }
     }
 
-    //teacher menu
-    public static void teacherMenu (Scanner sc, String roleName)
-    {
-        System.out.println ("User enters ID: ");
-        String idInput = sc.nextLine();
-        UUID staffId = UUID.fromString(idInput);
+    // Menu 2: Student Log in
+    public static void studentLogin() {
+        // Print Texts
+        String[] titles = { "===Student Log in===" };
+        printOptions(titles, null, "Enter your 9-digit Student ID (or EXIT to exit program): ");
 
-        System.out.println ("Hello " + roleName + " [" + staffId + "]");
-        System.out.println ("What do you want to do?");
-        System.out.println ("1. Add student to course");
-        System.out.println ("2. Drop student from course");       
-        System.out.println ("3. Set assignments");
-        System.out.println ("Set grades");
-        System.out.println ("Please enter your choice: ");
-        int choice = sc.nextInt();
-        
-        if (choice == 1)
-        {
-            System.out.println ("Enter student ID: ");
-            String teacherID = sc.nextLine();
-            System.out.println (teacherID + "has been added!");
-        }
-        else if (choice == 2)
-        {
-            System.out.println ("Enter student ID: ");
-            String studentID = sc.nextLine();
-            System.out.println (studentID + "has been dropped!");
-        }
-        else if (choice == 3)
-        {
-            System.out.println ("Enter assignments name: ");
-            String newAssignment = sc.nextLine();
-            System.out.println (newAssignment  + "has been update!");
-        }
-        else if (choice == 4)
-        {
-            System.out.println ("Enter student ID: ");
-            String studentID = sc.nextLine();
-            System.out.println ("Enter grade: ");
-            String grade = sc.nextLine();
-            System.out.println ("Grade " + grade + " has been set for student " + studentID);
-        }
-        else 
-        {
-            System.out.println ("System Error! Please choose again!");
-            return;     
-        }
-    }
-
-    //student menu
-    public static void studentMenu (Scanner sc, String roleName)
-    {
-        Student student;
-        System.out.println ("User enters ID: ");
+        // Get Option
         String studentId = sc.nextLine();
 
-        System.out.println ("Hello " + roleName + " [" + studentId + "]");
-        System.out.println ("What do you want to do?");
-        System.out.println("1. View all courses");
-        System.out.println ("2. Enroll course");
-        System.out.println ("3. Drop course");       
-        System.out.println ("4. View grade");
-        System.out.println ("Please enter your choice: ");
-        int choice = sc.nextInt();
-        
-        if (choice == 1)
-        {
-            System.out.println ("You have been enrolled in the following courses: ");
-            if ( student.getCourses().isEmpty()){
-                System.out.println("No courses enrolled.");
-            } 
-            else 
-            {
-                for (Course course : student.getCourses())
-                {
-                    System.out.println(" - " + course.getCourseName());
-                }
-            }   
+        // Check if the program should exit
+        boolean shouldContinue = checkMenuOption(studentId, false);
+        if (!shouldContinue)
+            return;
+
+        // Validate Input
+        boolean isValid = validateInput(studentId, "string", 0);
+        if (!isValid) {
+            System.out.println("ERROR: Please enter a valid Student ID!");
+            studentLogin();
+            return;
         }
-        else if (choice == 2)
-        {
-            System.out.println ("Enter course name: ");
-            Course courseName = sc.nextLine();
-            student.enrollCourse (courseName); 
-            System.out.println (courseName + "has been enrolled!");
+
+        // Check if Student ID is 9 digits
+        if (studentId.length() != 9) {
+            System.out.println("ERROR: Student ID must be 9 digits!");
+            studentLogin();
+            return;
         }
-         else if (choice == 2)
-        {
-            System.out.println ("Enter course name: ");
-            Course courseName = sc.nextLine();
-            student.enrollCourse (courseName); 
-            
-            for (Course course : student.getCourses())
-            {
-                if (course.getCourseName().equals(courseName))
-                {
-                    student.dropCourse(course);
-                    System.out.println (courseName + "has been dropped!");
-                    return;
-                }
-            System.out.println ("Course not found in your enrolled courses.");
-            }
+
+        // Check Student ID
+        Student student = university.checkStudentID(studentId);
+        if (student != null) {
+            System.out.println("Login successful!");
+            System.out.println("Student: " + studentId);
+            studentMainMenu(student);
+            return;
         }
-        else if (choice == 3)
-        {
-            System.out.println ("Your GPA is: " + student.getGpa());
+
+        System.out.println("ERROR: Student ID not found, please try again!");
+        studentLogin();
+    }
+
+    // Menu 3: Student Main Menu
+    public static void studentMainMenu(Student student) {
+        // Print Texts
+        String[] titles = { "Hi " + student.getName() + "!", "What do you want to do?" };
+        String[] options = { "1. View Assignments", "2. View Courses", "3. View Schedule" };
+        printOptions(titles, options, MAIN_PROMPT);
+
+        // Get Option
+        String option = sc.nextLine();
+        boolean shouldContinue = checkMenuOption(option, true);
+        if (!shouldContinue)
+            return;
+
+        // Validate Input
+        boolean isValid = validateInput(option, "int", options.length);
+        if (!isValid) {
+            System.out.println(DEFAULT_ERROR_PROMPT);
+            studentMainMenu(student);
+            return;
         }
-        else 
-        {
-            System.out.println ("System Error! Please choose again!");
-            return;     
+
+        if (option.equals("1")) {
+            // viewAssignments(student);
+        } else if (option.equals("2")) {
+            // viewCourses(student);
+        } else if (option.equals("3")) {
+            // viewSchedule(student);
+        } else {
+            System.out.println(DEFAULT_ERROR_PROMPT);
+            studentMainMenu(student);
         }
     }
-    
 
-    
+    // Menu 4: Student - View Assignments
+    // public static void viewAssignments(Student student) {
+    // for (Course course : student.getCourses()) {
+    // System.out.println("Course: " + course.getCourseName());
+    // for (Assignment assignment : course.getAssignments()) {
+    // System.out.println(" - " + assignment.getAssignmentName() + ": " +
+    // assignment.getDescription()
+    // + " (Due: " + assignment.getDueDate() + ")");
+    // }
+    // }
+
+    // String[] texts = { "===View Assignments===", "Here are all your assignments:
+    // ", "What do you want to do?",
+    // "1. Complete an Assignment", "2. Filter Assignments", MAIN_PROMPT };
+    // printOptions(texts);
+
+    // String option = sc.nextLine();
+
+    // if (option.equals("1")) {
+    // // completeAssignment(sc, student);
+    // } else if (option.equals("2")) {
+    // // filterAssignments(sc, student);
+    // } else if (option.equalsIgnoreCase("MAIN")) {
+    // System.out.println("Back to main menu");
+    // mainMenu();
+    // } else if (option.equalsIgnoreCase("EXIT")) {
+    // System.out.println("Goodbye!");
+    // } else {
+    // System.out.println("System Error! Please choose again!");
+    // viewAssignments(student);
+    // }
+    // }
+
+    // Menu 5: Student - Complete Assignment
+
+    // Main Method
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Main.sc = scanner;
+
+        // University
+        University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
+        Main.university = SJSU;
+
+        // Getting Students Data
+        Gson gson = new Gson();
+        try (FileReader reader = new FileReader("data/students.json")) {
+            Student[] students = gson.fromJson(reader, Student[].class);
+
+            for (Student student : students) {
+                SJSU.addStudent(student);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        mainMenu();
+    }
 }

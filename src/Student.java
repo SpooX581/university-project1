@@ -3,21 +3,21 @@ import java.util.HashMap;
 
 public class Student {
     private String name;
-    private int studentID;
+    private String studentID;
     private ArrayList<Course> courses;
     private HashMap<Course, String> grades;
     private double gpa;
 
-    public Student(String name, int studentID){
+    public Student(String name, String studentID){
         this.name = name;
         this.studentID = studentID;
         this.grades = new HashMap<>();
+        this.courses = new ArrayList<>();
         this.gpa = 0.0;
     }
 
     // Using a HashMap is generally better for storing students' grades 
     // because it allows you to associate each student's name (or ID) with their grade
-
     public void addGrade(Course course, String grade) {
         grades.put(course, grade);
     }
@@ -35,11 +35,11 @@ public class Student {
         this.name = name;
     }
 
-    public int getStudentID(){
+    public String getStudentID(){
         return studentID;
     }
 
-    public void setStudentID(int studentID){
+    public void setStudentID(String studentID){
         this.studentID = studentID;
     }
 
@@ -79,9 +79,6 @@ public class Student {
         setGpa(newGPA);
     }
 
-    
-
-
     @Override
     public String toString() {
         return "Name: " + name + 
@@ -89,10 +86,4 @@ public class Student {
         "\nCourses: " + courses + 
         "\nGPA: " + gpa;
     }
-
-    public static void main(String[] args) {
-        Student student = new Student("Kaelen", 1230);
-        System.out.println(student.toString());
-    }
-
 }
