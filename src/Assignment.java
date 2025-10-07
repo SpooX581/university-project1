@@ -1,20 +1,23 @@
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.UUID;
 
 // Assignment Info (NOT Assigment class for Student)
 public class Assignment {
     private UUID assignmentID;
     private Course course;
-    private String title;
-    private Date dueDate;
+    private String name;
+    private LocalDate dueDate;
     private double maxScore;
 
-    public Assignment(String title, Date dueDate, double maxScore, Course course) {
+    public Assignment(String name, LocalDate dueDate, double maxScore, Course course) {
         this.assignmentID = UUID.randomUUID();
         this.course = course;
-        this.title = title;
-        this.dueDate = dueDate;
+        this.name = name;
         this.maxScore = maxScore;
+        this.dueDate = dueDate;
+
+        if (course != null)
+            course.addAssignment(this);
     }
 
     // Assignment ID
@@ -27,21 +30,21 @@ public class Assignment {
         return course;
     }
 
-    // Title
-    public String getTitle() {
-        return title;
+    // Name
+    public String getName() {
+        return name;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setName(String name) {
+        this.name = name;
     }
 
     // Due Date
-    public Date getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(Date dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 
@@ -56,6 +59,6 @@ public class Assignment {
 
     @Override
     public String toString() {
-        return "Assignment: " + title + ", Due Date: " + dueDate + ", Max Score: " + maxScore;
+        return "Assignment{name=" + name + ", dueDate=" + dueDate + ", maxScore=" + maxScore + "}";
     }
 }

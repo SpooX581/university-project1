@@ -51,35 +51,47 @@ public class University {
         return departments;
     }
 
-    public void setDepartments(List<Department> departments) {
-        this.departments = departments;
-    }
+    public void addDepartment(Department department) {
+        if (!departments.contains(department))
+            departments.add(department);
 
-    // Courses
-    public void addCourse(Course course) {
-        courses.add(course);
-    }
-
-    public List<Course> getCourses() {
-        return this.courses;
+        // THROW EXCEPTION: ALREADY ADDED DEPARTMENT
     }
 
     // Professors
-    public void addProfessor(Professor professor) {
-        professors.add(professor);
-    }
-
     public List<Professor> getProfessors() {
         return this.professors;
     }
 
-    // Students
-    public void addStudent(Student student) {
-        students.add(student);
+    public void addProfessor(Professor professor) {
+        if (!professors.contains(professor))
+            professors.add(professor);
+
+        // THROW EXCEPTION: ALREADY ADDED PROFESSOR
     }
 
+    // Courses
+    public List<Course> getCourses() {
+        return this.courses;
+    }
+
+    public void addCourse(Course course) {
+        if (!courses.contains(course))
+            courses.add(course);
+
+        // THROW EXCEPTION: ALREADY ADDED COURSE
+    }
+
+    // Students
     public List<Student> getStudents() {
         return this.students;
+    }
+
+    public void addStudent(Student student) {
+        if (!students.contains(student))
+            students.add(student);
+
+        // THROW EXCEPTION: ALREADY ADDED STUDENT
     }
 
     public Student checkStudentID(String studentID) {
@@ -148,4 +160,9 @@ public class University {
     // return allCourses;
     // }
     // }
+
+    @Override
+    public String toString() {
+        return "University{name=" + name + ", location=" + location + ", rating=" + rating + "}";
+    }
 }

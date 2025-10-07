@@ -1,6 +1,6 @@
 public class StudentAssignment {
   private Assignment assignmentInfo;
-  private int grade;
+  private int grade; // Decimal: 0.5 = 50%, 0.9 = 90%, etc. (Percentage of assignmentInfo.maxScore)
   private boolean submitted;
 
   public StudentAssignment(Assignment assignmentInfo) {
@@ -30,5 +30,11 @@ public class StudentAssignment {
   // Assignment
   public Assignment getAssignmentInfo() {
     return assignmentInfo;
+  }
+
+  @Override
+  public String toString() {
+    return "StudentAssignment{assignment=" + assignmentInfo.getName() + ", grade=" + grade + ", submitted=" + submitted
+        + "}";
   }
 }

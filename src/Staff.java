@@ -33,6 +33,7 @@ abstract public class Staff {
     return this.staffID;
   }
 
+
   @Override
   public boolean equals(Object other) {
     if (other instanceof Staff) {

@@ -1,57 +1,74 @@
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class Department {
-    private String departmentID;
+    private UUID departmentID;
     private String name;
     private ArrayList<Professor> professors;
-    private ArrayList<Course> courses;
 
-    public Department(String departmentID, String name) {
-        this.departmentID = departmentID;
+    public Department(String name) {
+        this.departmentID = UUID.randomUUID();
         this.name = name;
         this.professors = new ArrayList<Professor>();
-        this.courses = new ArrayList<>();
     }
 
-    public String getDepartmentID() {
+    // Department ID
+    public UUID getDepartmentID() {
         return departmentID;
     }
 
+    // Getter & Setters
     public String getName() {
         return name;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    // Methods
     public ArrayList<Professor> getProfessors() {
         return professors;
     }
 
     public ArrayList<Course> getCourses() {
-        return courses;
-    }
-
-    public void addProfessor (Professor professor) {
-        professors.add(professor);
-        System.out.println("Professor " + name + " added to this department.");
-    }
-
-    public void removeProfessor (Professor professor) {
-        if (professors.remove(professor)) {
-            System.out.println("Professor " + name + " was removed from this department.");
+        ArrayList<Course> allDepartmentCourses = new ArrayList<Course>();
+        for (Professor p : professors) {
+            for (Course c : p.getCourses()) {
+                allDepartmentCourses.add(c);
+            }
         }
-        else {
-            System.out.println("That professor was not found in this department.");
-        }
+
+        return allDepartmentCourses;
     }
 
-    public void addCourse (Course course) {
-        courses.add(course);
-        System.out.println(course + " was added to this department.");
+    public void addProfessor(Professor professor) {
+        if (!professors.contains(professor))
+            professors.add(professor);
+
+        // THROW EXCEPTION: PROFESSOR ALREADY ADDED
     }
 
-    public void viewCourses() {
-        System.out.println("These are the courses offered by " + name + ":");
-        for (Course course : courses) {
-            System.out.println(course);
+    public void removeProfessor(Professor professor) {
+        if (professors.contains(professor))
+            professors.remove(professor);
+
+        // THROW EXCEPTION: PROFESSOR NOT IN THIS DEPARTMENT
+    }
+
+    @Override
+    public String toString() {
+        return "Department{name=" + name + ", departmentID=" + departmentID + "}";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Department) {
+            Department otherDepartment = (Department) other;
+            if (this.departmentID.equals(otherDepartment.getDepartmentID()))
+                return true;
         }
+
+        return false;
     }
 }

@@ -3,17 +3,21 @@ import java.util.UUID;
 
 public class Course {
     private UUID courseID;
-    private String courseName;
+    private String name;
     private Professor professor;
     private ArrayList<Student> students;
     private ArrayList<Assignment> assignments;
 
-    Course(String courseName, Professor professor) {
+    Course(String name, Professor professor) {
         this.courseID = UUID.randomUUID();
-        this.courseName = courseName;
+        this.name = name;
         this.professor = professor;
         this.students = new ArrayList<Student>();
         this.assignments = new ArrayList<Assignment>();
+
+        // Add Course to Profesor
+        if (professor != null)
+            professor.addCourse(this);
     }
 
     // Course ID
@@ -22,12 +26,12 @@ public class Course {
     }
 
     // Course Name
-    public String getCourseName() {
-        return courseName;
+    public String getName() {
+        return name;
     }
 
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
+    public void setCourseName(String name) {
+        this.name = name;
     }
 
     // Professor
@@ -77,12 +81,21 @@ public class Course {
         this.assignments = assignments;
     }
 
+    public void addAssignment(Assignment assignment) {
+        if (!assignments.contains(assignment)) {
+            // Add Assignment
+            assignments.add(assignment);
+
+            // Add new assignment to all students in this course
+            for (Student s : students) {
+                s.addAssignment(assignment);
+            }
+        }
+    }
+
     @Override
     public String toString() {
-        return "Course Name: " + courseName +
-                "\nProfessor: " + professor.getName() +
-                "\nStudents: " + students +
-                "\nAssignments: " + assignments;
+        return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor.getName() + "}";
     }
 
     @Override

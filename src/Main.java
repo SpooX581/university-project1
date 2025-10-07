@@ -1,6 +1,8 @@
 import java.util.Scanner;
-import com.google.gson.Gson;
 import java.io.FileReader;
+import java.time.LocalDate;
+import com.google.gson.*;
+import helpers.LocalDateAdapter;
 
 public class Main {
     // Constants
@@ -218,15 +220,31 @@ public class Main {
         University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
         Main.university = SJSU;
 
+        // Department
+        Department CSDept = new Department("Computer Science Department");
+        SJSU.addDepartment(CSDept);
+
         // Professor
-        Professor prof = new Professor("Telvin Zhong");
+        Professor prof = new Professor("Telvin Zhong", CSDept);
+        SJSU.addProfessor(prof);
 
         // Course
         Course CS151 = new Course("CS151", prof);
+        SJSU.addCourse(CS151);
+
+        // Assignments
+        Assignment codingHW = new Assignment("Coding HW", LocalDate.now(), 10.0, CS151);
+        Assignment midtermOne = new Assignment("Midterm 1", LocalDate.now(), 50.0, CS151);
+        prof.addAssignment(CS151);
+        prof.addAssignment(CS151, "Final Exam", LocalDate.now(), 150.0);
 
         // Getting Students Data
-        Gson gson = new Gson();
-        try (FileReader reader = new FileReader("data/students.json")) {
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+                .setPrettyPrinting()
+                .create();
+        try {
+            FileReader reader = new FileReader("data/students.json");
             Student[] students = gson.fromJson(reader, Student[].class);
 
             for (Student student : students) {

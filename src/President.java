@@ -39,7 +39,7 @@ public class President extends Staff implements DepartmentManager {
     // IMPLEMENT LATER
   }
 
-    @Override
+  @Override
   public String toString() {
     return "President{name=" + this.getName() +  ", universityName=" + this.university.getName() + "}";
   }

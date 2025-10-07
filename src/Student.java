@@ -52,6 +52,16 @@ public class Student {
         this.gpa = gpa;
     }
 
+    public void calculateGPA() {
+        double newGPA = 0.0;
+
+        for (Course course : courses) {
+            // come back when courses is done
+        }
+
+        setGpa(newGPA);
+    }
+
     // Assignments
     public void addGrade(Course course, StudentAssignment assignment) {
         // assignments.put(course, assignment);
@@ -73,7 +83,19 @@ public class Student {
         return allAssignments;
     }
 
-    // Methods
+    public void addAssignment(Assignment assignment) {
+        Course course = assignment.getCourse();
+
+        // Check if the student is in the course
+        if (courses.contains(course)) {
+            // Add New Student Assignment
+            ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
+            StudentAssignment newStudentAssignment = new StudentAssignment(assignment);
+            studentAssignments.add(newStudentAssignment);
+        }
+    }
+
+    // Courses
     public void enrollCourse(Course course) {
         if (!courses.contains(course)) {
             // Add course
@@ -110,22 +132,9 @@ public class Student {
         }
     }
 
-    public void calculateGPA() {
-        double newGPA = 0.0;
-
-        for (Course course : courses) {
-            // come back when courses is done
-        }
-
-        setGpa(newGPA);
-    }
-
     @Override
     public String toString() {
-        return "Name: " + name +
-                "\nStudentID: " + studentID +
-                "\nCourses: " + courses +
-                "\nGPA: " + gpa;
+        return "Student{name=" + name + ", studentID=" + studentID + ", GPA=" + gpa + "}";
     }
 
     @Override
