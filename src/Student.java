@@ -52,15 +52,15 @@ public class Student {
         this.gpa = gpa;
     }
 
-    public void calculateGPA() {
-        double newGPA = 0.0;
+    // public void calculateGPA() {
+    // double newGPA = 0.0;
 
-        for (Course course : courses) {
-            // come back when courses is done
-        }
+    // for (Course course : courses) {
+    // // come back when courses is done
+    // }
 
-        setGpa(newGPA);
-    }
+    // setGpa(newGPA);
+    // }
 
     // Assignments
     public void addGrade(Course course, StudentAssignment assignment) {
@@ -93,6 +93,31 @@ public class Student {
             StudentAssignment newStudentAssignment = new StudentAssignment(assignment);
             studentAssignments.add(newStudentAssignment);
         }
+    }
+
+    public void removeAssignment(Assignment assignment) {
+        Course course = assignment.getCourse();
+
+        // Check if the student is in the course
+        if (courses.contains(course)) {
+            ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
+
+            // Check if the assignment is in the student assignments
+            StudentAssignment matchingStudentAssignment = null;
+            for (StudentAssignment a : studentAssignments) {
+                if (a.getAssignmentInfo().getAssignmentID().equals(assignment.getAssignmentID())) {
+                    matchingStudentAssignment = a;
+                }
+            }
+
+            if (matchingStudentAssignment != null) {
+                studentAssignments.remove(matchingStudentAssignment);
+            }
+
+            // THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
+        }
+
+        // THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
     }
 
     // Courses

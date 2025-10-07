@@ -93,6 +93,21 @@ public class Course {
         }
     }
 
+    public void removeAssignment(Assignment assignment) {
+        if (assignments.contains(assignment)) {
+            // Remove Assignment
+            assignments.remove(assignment);
+
+            // Remove Assignment from students
+            for (Student s : students) {
+                s.removeAssignment(assignment);
+            }
+        }
+
+        // THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
+    }
+
+    // Other Methods
     @Override
     public String toString() {
         return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor.getName() + "}";

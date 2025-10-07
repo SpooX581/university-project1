@@ -59,6 +59,13 @@ public class Professor extends Staff {
         return null;
     }
 
+    public void removeAssignment(Course course, Assignment assignment) {
+        if (courses.contains(course))
+            course.removeAssignment(assignment);
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+    }
+
     // public void assignGrade(Student student, Course courseOfStudent, String
     // grade) {
     // if (this.courses.contains(courseOfStudent)) {

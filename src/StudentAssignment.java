@@ -1,12 +1,21 @@
+import java.util.UUID;
+
 public class StudentAssignment {
+  private UUID studentAssignmentID;
   private Assignment assignmentInfo;
   private int grade; // Decimal: 0.5 = 50%, 0.9 = 90%, etc. (Percentage of assignmentInfo.maxScore)
   private boolean submitted;
 
   public StudentAssignment(Assignment assignmentInfo) {
+    this.studentAssignmentID = UUID.randomUUID();
     this.assignmentInfo = assignmentInfo;
     this.grade = 0;
     this.submitted = false;
+  }
+
+  // Student Assignment ID
+  public UUID getStudentAssignmentID() {
+    return studentAssignmentID;
   }
 
   // Grade
@@ -36,5 +45,16 @@ public class StudentAssignment {
   public String toString() {
     return "StudentAssignment{assignment=" + assignmentInfo.getName() + ", grade=" + grade + ", submitted=" + submitted
         + "}";
+  }
+
+  @Override
+  public boolean equals(Object other) {
+    if (other instanceof StudentAssignment) {
+      StudentAssignment otherStudentAssignment = (StudentAssignment) other;
+      if (this.studentAssignmentID.equals(otherStudentAssignment.getStudentAssignmentID()))
+        return true;
+    }
+
+    return false;
   }
 }

@@ -16,8 +16,6 @@ public class President extends Staff implements DepartmentManager {
     this.university = university;
   }
 
-  
-
   // DepartmkentManager Interface methods
  @Override
   public void addProfessor(Department department, Professor professor) {

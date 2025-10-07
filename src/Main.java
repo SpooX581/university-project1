@@ -235,8 +235,10 @@ public class Main {
         // Assignments
         Assignment codingHW = new Assignment("Coding HW", LocalDate.now(), 10.0, CS151);
         Assignment midtermOne = new Assignment("Midterm 1", LocalDate.now(), 50.0, CS151);
+        Assignment finalExam = prof.addAssignment(CS151, "Final Exam", LocalDate.now(), 150.0);
+        prof.removeAssignment(CS151, midtermOne);
         prof.addAssignment(CS151);
-        prof.addAssignment(CS151, "Final Exam", LocalDate.now(), 150.0);
+        prof.removeAssignment(CS151, finalExam);
 
         // Getting Students Data
         Gson gson = new GsonBuilder()
