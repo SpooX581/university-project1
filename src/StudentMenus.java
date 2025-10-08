@@ -18,7 +18,6 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(studentID, "string", 0);
     if (!isValid) {
-      System.out.println("ERROR: Please enter a valid Student ID!");
       studentLoginMenu();
       return;
     }
@@ -59,7 +58,6 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
     if (!isValid) {
-      System.out.println(Main.DEFAULT_ERROR_PROMPT);
       studentMainMenu(student);
       return;
     }
@@ -82,7 +80,7 @@ public class StudentMenus {
   // Menu 4: Student - View Assignments
   public static void viewAssignmentsMenu(Student student) {
     ArrayList<StudentAssignment> assignments = student.getAssignments();
-    String[] titles = { "=== View Assignments ===", "Here are all your assignments: \n" };
+    String[] titles = { "=== View Assignments ===", "Here are all your assignments:", "What do you want to do? \n", };
 
     // Add assignments to titles
     for (StudentAssignment assignment : assignments) {
@@ -93,8 +91,7 @@ public class StudentMenus {
           + assignmentInfo.getDueDate() + "\n");
     }
 
-    String[] options = { "What do you want to do?",
-        "1. Complete an Assignment", "2. Filter Assignments", };
+    String[] options = { "1. Complete an Assignment", "2. Filter Assignments", };
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
@@ -106,7 +103,6 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
     if (!isValid) {
-      System.out.println(Main.DEFAULT_ERROR_PROMPT);
       viewAssignmentsMenu(student);
       return;
     }
@@ -156,7 +152,6 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(option, numOfAssignments > 0 ? "int" : "string", options.length);
     if (!isValid) {
-      System.out.println(Main.DEFAULT_ERROR_PROMPT);
       completeAssignmentMenu(student);
       return;
     }

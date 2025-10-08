@@ -14,7 +14,6 @@ public class StaffMenu {
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
     if (!isValid) {
-      System.out.println(Main.DEFAULT_ERROR_PROMPT);
       staffOptionsMenu();
       return;
     }
@@ -47,7 +46,6 @@ public class StaffMenu {
     // Validate Input
     boolean isValid = Main.validateInput(staffID, "string", 0);
     if (!isValid) {
-      System.out.println("ERROR: Please enter a valid Staff ID!");
       staffLoginMenu(role);
       return;
     }
