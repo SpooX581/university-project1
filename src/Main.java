@@ -126,17 +126,17 @@ public class Main {
         Professor prof = new Professor("Telvin Zhong", CSDept, "151515151");
         SJSU.addProfessor(prof);
 
-        // Course
+        // CS151
         Course CS151 = new Course("CS151", prof);
         SJSU.addCourse(CS151);
-
-        // Assignments
         Assignment codingHW = new Assignment("Coding HW", LocalDate.now(), 10.0, CS151);
         Assignment midtermOne = new Assignment("Midterm 1", LocalDate.now(), 50.0, CS151);
-        Assignment finalExam = prof.addAssignment(CS151, "Final Exam", LocalDate.now(), 150.0);
-        prof.removeAssignment(CS151, midtermOne);
-        prof.addAssignment(CS151);
-        prof.removeAssignment(CS151, finalExam);
+
+        // CMPE165
+        Course CMPE165 = new Course("CMPE165", prof);
+        SJSU.addCourse(CMPE165);
+        prof.addAssignment(CMPE165, "Midterm 1", LocalDate.now(), 50.0);
+        prof.addAssignment(CMPE165, "Project Design", LocalDate.now(), 100.0);
 
         // Getting Students Data
         Gson gson = new GsonBuilder()
@@ -150,6 +150,10 @@ public class Main {
             for (Student student : students) {
                 SJSU.addStudent(student);
                 CS151.addStudent(student);
+
+                if (student.getStudentID().equals("123456789")) {
+                    CMPE165.addStudent(student);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
