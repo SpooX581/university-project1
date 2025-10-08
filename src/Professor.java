@@ -66,6 +66,13 @@ public class Professor extends Staff {
         // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
     }
 
+    public void addStudent(Course course, Student student) {
+        if (courses.contains(course))
+            course.addStudent(student);
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+    }
+
     // public void assignGrade(Student student, Course courseOfStudent, String
     // grade) {
     // if (this.courses.contains(courseOfStudent)) {

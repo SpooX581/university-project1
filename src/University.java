@@ -120,7 +120,7 @@ public class University {
 
     // Students
     public List<Student> getStudents() {
-        return this.students;
+        return students;
     }
 
     public void addStudent(Student student) {

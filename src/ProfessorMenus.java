@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class ProfessorMenus extends StaffMenu {
   public static void professorMainMenu(Professor professor) {
@@ -174,7 +175,7 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     if (option.equals("1")) {
-      // addStudentMenu(professor, course);
+      addStudentMenu(professor, course);
       return;
     } else if (option.equals("2")) {
       // removeStudentMenu(professor, course);
@@ -185,28 +186,61 @@ public class ProfessorMenus extends StaffMenu {
     courseStudentsMenu(professor, course);
   }
 
-  // public static void professorAddStudent() {
-  // Scanner sc = new Scanner(System.in);
+  public static void addStudentMenu(Professor professor, Course course) {
+    String[] titles = { "=== Professor - Add Student (" + course.getName() + ") ===",
+        "Which student do you want to add:", };
+    List<Student> allStudents = Main.university.getStudents();
 
-  // System.out.println("===Professor - Add Student===");
-  // System.out.println("Which student do you want to add:");
-  // System.out.println("(Display all students NOT currently in the course)");
+    // Get all students in the university that are not in the course
+    ArrayList<Student> studentsNotInCourse = new ArrayList<Student>();
+    for (Student student : allStudents) {
+      if (!course.getStudents().contains(student)) {
+        studentsNotInCourse.add(student);
+      }
+    }
 
-  // System.out.println("Enter the option you want:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    int numOfStudentsNotInCourse = studentsNotInCourse.size();
+    String[] options;
+    if (numOfStudentsNotInCourse > 0) {
+      options = new String[numOfStudentsNotInCourse];
+      for (int i = 0; i < numOfStudentsNotInCourse; i++) {
+        options[i] = ((i + 1) + ". " + studentsNotInCourse.get(i).getName());
+      }
+    } else {
+      options = new String[1];
+      options[0] = "No students to add!";
+    }
 
-  // String option = sc.nextLine();
-  // if (option.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // return;
-  // } else if (option.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Student added!");
-  // }
-  // }
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+    // Get Option
+    String option = Main.sc.nextLine();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "int", options.length);
+    if (!isValid) {
+      addStudentMenu(professor, course);
+      return;
+    }
+
+    // Add student to course
+    if (numOfStudentsNotInCourse > 0) {
+      int studentIndex = Integer.parseInt(option) - 1;
+      Student student = studentsNotInCourse.get(studentIndex);
+      if (student != null) {
+        professor.addStudent(course, student);
+        System.out.println("Student added to course successfully!");
+        courseStudentsMenu(professor, course);
+        return;
+      }
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    addStudentMenu(professor, course);
+  }
 
   // public static void professorRemoveStudent() {
   // Scanner sc = new Scanner(System.in);
