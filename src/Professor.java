@@ -6,8 +6,8 @@ public class Professor extends Staff {
     private Department department;
 
     // Constructor
-    Professor(String name, Department department) {
-        super(name, 3);
+    Professor(String name, Department department, String staffID) {
+        super(name, 1, staffID);
         this.department = department;
         this.courses = new ArrayList<Course>();
 

@@ -63,15 +63,7 @@ public class Student {
     // }
 
     // Assignments
-    public void addGrade(Course course, StudentAssignment assignment) {
-        // assignments.put(course, assignment);
-    }
-
-    public ArrayList<StudentAssignment> getCourseAssignments(Course course) {
-        return assignments.get(course);
-    }
-
-    public ArrayList<StudentAssignment> getAllAssignments() {
+    public ArrayList<StudentAssignment> getAssignments() {
         ArrayList<StudentAssignment> allAssignments = new ArrayList<StudentAssignment>();
 
         for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
@@ -81,6 +73,23 @@ public class Student {
         }
 
         return allAssignments;
+    }
+
+    public ArrayList<StudentAssignment> getAssignments(Course course) {
+        return assignments.get(course);
+    }
+
+    public ArrayList<StudentAssignment> getAssignments(Boolean hideSubmitted) {
+        ArrayList<StudentAssignment> nonSubmittedAssignments = new ArrayList<StudentAssignment>();
+
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                if (!a.isSubmitted())
+                    nonSubmittedAssignments.add(a);
+            }
+        }
+
+        return nonSubmittedAssignments;
     }
 
     public void addAssignment(Assignment assignment) {
@@ -118,6 +127,10 @@ public class Student {
         }
 
         // THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
+    }
+
+    public void completeAssignment(StudentAssignment subbmittedAssignment) {
+        subbmittedAssignment.setSubmitted(true);
     }
 
     // Courses

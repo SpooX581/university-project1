@@ -1,15 +1,13 @@
-import java.util.UUID;
-
 abstract public class Staff {
-  private UUID staffID;
+  private String staffID;
   private String name;
-  private int role; // 1 = President, 2 = Department Head, 3 = Professor
+  private int role; // 1 = Professor, 2 = Department Head, 3 = President
 
   // Constructor
-  public Staff(String name, int role) {
+  public Staff(String name, int role, String staffID) {
     this.name = name;
     this.role = role;
-    this.staffID = UUID.randomUUID();
+    this.staffID = staffID;
   }
 
   // Getters & Setters
@@ -29,7 +27,7 @@ abstract public class Staff {
     this.role = role;
   }
 
-  public UUID getStaffID() {
+  public String getStaffID() {
     return this.staffID;
   }
 
