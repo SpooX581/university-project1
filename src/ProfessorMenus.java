@@ -178,7 +178,7 @@ public class ProfessorMenus extends StaffMenu {
       addStudentMenu(professor, course);
       return;
     } else if (option.equals("2")) {
-      // removeStudentMenu(professor, course);
+      removeStudentMenu(professor, course);
       return;
     }
 
@@ -242,27 +242,52 @@ public class ProfessorMenus extends StaffMenu {
     addStudentMenu(professor, course);
   }
 
-  // public static void professorRemoveStudent() {
-  // Scanner sc = new Scanner(System.in);
+  public static void removeStudentMenu(Professor professor, Course course) {
+    String[] titles = { "=== Professor - Remove Student (" + course.getName() + ") ===",
+        "Which student do you want to remove:\n", };
+    ArrayList<Student> students = course.getStudents();
+    int numOfStudents = students.size();
+    String[] options;
+    if (numOfStudents > 0) {
+      options = new String[numOfStudents];
+      for (int i = 0; i < numOfStudents; i++) {
+        options[i] = ((i + 1) + ". " + students.get(i).getName());
+      }
+    } else {
+      options = new String[1];
+      options[0] = "No students to remove!";
+    }
 
-  // System.out.println("===Professor - Remove Student===");
-  // System.out.println("Which student do you want to remove:");
-  // System.out.println("(Display all students currently in the course)");
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
-  // System.out.println("Enter the option you want:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    // Get Option
+    String option = Main.sc.nextLine();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
 
-  // String option = sc.nextLine();
-  // if (option.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // } else if (option.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Student removed!");
-  // }
-  // }
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "int", options.length);
+    if (!isValid) {
+      removeStudentMenu(professor, course);
+      return;
+    }
+
+    // Remove student from course
+    if (numOfStudents > 0) {
+      int studentIndex = Integer.parseInt(option) - 1;
+      Student student = students.get(studentIndex);
+      if (student != null) {
+        professor.removeStudent(course, student);
+        System.out.println("Student removed from course successfully!");
+        courseStudentsMenu(professor, course);
+        return;
+      }
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    removeStudentMenu(professor, course);
+  }
 
   // public static void professorViewAssignments() {
   // Scanner sc = new Scanner(System.in);
