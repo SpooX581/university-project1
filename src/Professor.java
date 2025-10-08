@@ -1,80 +1,107 @@
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 public class Professor extends Staff {
-    private ArrayList<Course> coursesTaught;
-    private int profID;
-    private String profName;
-    private String profDept;
+    private ArrayList<Course> courses;
+    private Department department;
 
-    Professor(String name){
-        super(name, 3);
-        this.coursesTaught = new ArrayList<Course>();
-    }
+    // Constructor
+    Professor(String name, Department department, String staffID) {
+        super(name, 1, staffID);
+        this.department = department;
+        this.courses = new ArrayList<Course>();
 
-    // Methods
-    public void assignGrade(Student student, Course courseOfStudent, String grade) {
-        if (this.coursesTaught.contains(courseOfStudent)) {
-            student.addGrade(courseOfStudent, grade);
-            System.out.println("Grade assigned: " + grade + " to " + student.getName() + " for course " 
-                + courseOfStudent.getCourseName());
-        } 
-        else {
-            System.out.println("This professor does not teach that course.");
-        }
-    }
-
-    public void addCourse(Course course, Professor professor) {
-        if (!coursesTaught.contains(course)) {
-            coursesTaught.add(course);
-            System.out.println(course.getCourseName() + " has been added to to Professor " + professor.getProfName()
-                + "'s list of courses.");
-        } 
-        else {
-            System.out.println("That course already exists in their teaching list.");
-        }
-    }
-
-    public void removeCourse(Course course, Professor professor) {
-        if (coursesTaught.contains(course)) {
-            coursesTaught.remove(course);
-            System.out.println(course.getCourseName() + " has been removed from Professor " + professor.getProfName()
-            + "'s teaching list.");
-        } 
-        else {
-            System.out.println("That course was not found.");
-        }
+        // Add Professor to Department
+        if (department != null)
+            department.addProfessor(this);
     }
 
     // Getter & Setter
-    public int getProfID() {
-        return this.profID;
+    public Department getDepartment() {
+        return department;
     }
 
-    public void setProfID(int profID) {
-        this.profID = profID;
+    public ArrayList<Course> getCourses() {
+        return courses;
     }
 
-    public String getProfName() {
-        return this.profName;
+    public void setCourses(ArrayList<Course> courses) {
+        this.courses = courses;
     }
 
-    public void setProfName(String profName) {
-        this.profName = profName;
+    // Methods
+    public void addCourse(Course course) {
+        if (!courses.contains(course))
+            courses.add(course);
     }
 
-    public String getProfDept() {
-        return this.profDept;
+    public Assignment addAssignment(Course course, String title, LocalDate dueDate, double maxScore) {
+        if (courses.contains(course)) {
+            // Automatically calls course.addAssignment
+            Assignment newAssignment = new Assignment(title, dueDate, maxScore, course);
+            return newAssignment;
+        }
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+        return null;
     }
 
-    public void setProfDepartment(String profDept) {
-        this.profDept = profDept;
+    public Assignment addAssignment(Course course) {
+        if (courses.contains(course)) {
+            int newAssignmentNum = course.getAssignments().size() + 1;
+
+            // Automatically calls course.addAssignment
+            Assignment newAssignment = new Assignment("Assignment " + newAssignmentNum, LocalDate.now(), 100.0, course);
+            return newAssignment;
+        }
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+        return null;
     }
 
-    public ArrayList<Course> getCourses(){
-        return this.coursesTaught;
+    public void removeAssignment(Course course, Assignment assignment) {
+        if (courses.contains(course))
+            course.removeAssignment(assignment);
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
     }
 
-    public void setCourses(ArrayList<Course> courses){
-        this.coursesTaught = courses;
+    // public void assignGrade(Student student, Course courseOfStudent, String
+    // grade) {
+    // if (this.courses.contains(courseOfStudent)) {
+    // student.addGrade(courseOfStudent, grade);
+    // System.out.println("Grade assigned: " + grade + " to " + student.getName() +
+    // " for course "
+    // + courseOfStudent.getCourseName());
+    // } else {
+    // System.out.println("This professor does not teach that course.");
+    // }
+    // }
+
+    // public void addCourse(Course course, Professor professor) {
+    // if (!coursesTaught.contains(course)) {
+    // coursesTaught.add(course);
+    // System.out.println(course.getCourseName() + " has been added to to Professor
+    // " + professor.getProfName()
+    // + "'s list of courses.");
+    // } else {
+    // System.out.println("That course already exists in their teaching list.");
+    // }
+    // }
+
+    // public void removeCourse(Course course, Professor professor) {
+    // if (coursesTaught.contains(course)) {
+    // coursesTaught.remove(course);
+    // System.out.println(course.getCourseName() + " has been removed from Professor
+    // " + professor.getProfName()
+    // + "'s teaching list.");
+    // } else {
+    // System.out.println("That course was not found.");
+    // }
+    // }
+
+    @Override
+    public String toString() {
+        return "Professor{name=" + this.getName() + ", department=" + this.getDepartment().getName() + "}";
     }
 }

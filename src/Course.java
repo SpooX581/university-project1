@@ -1,77 +1,131 @@
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class Course {
-    private String courseName;
+    private UUID courseID;
+    private String name;
     private Professor professor;
     private ArrayList<Student> students;
     private ArrayList<Assignment> assignments;
 
-    Course(String courseName, Professor professor){
-        this.courseName = courseName;
+    Course(String name, Professor professor) {
+        this.courseID = UUID.randomUUID();
+        this.name = name;
         this.professor = professor;
-        students = new ArrayList<Student>();
-        assignments = new ArrayList<Assignment>();
+        this.students = new ArrayList<Student>();
+        this.assignments = new ArrayList<Assignment>();
+
+        // Add Course to Profesor
+        if (professor != null)
+            professor.addCourse(this);
     }
 
-    // Getters & Setters
-
-    public String getCourseName(){
-        return courseName;
+    // Course ID
+    public UUID getCourseID() {
+        return courseID;
     }
 
-    public void setCourseName(String courseName){
-        this.courseName = courseName;
+    // Course Name
+    public String getName() {
+        return name;
     }
 
-    public Professor getProfessor(){
+    public void setCourseName(String name) {
+        this.name = name;
+    }
+
+    // Professor
+    public Professor getProfessor() {
         return professor;
     }
 
-    public void setProfessor(Professor professor){
+    public void setProfessor(Professor professor) {
         this.professor = professor;
     }
 
-    public ArrayList<Student> getStudents(){
+    // Students
+    public ArrayList<Student> getStudents() {
         return students;
     }
 
-    public void setStudents(ArrayList<Student> students){
+    public void setStudents(ArrayList<Student> students) {
         this.students = students;
     }
 
-    public ArrayList<Assignment> getAssignments(){
+    public void addStudent(Student student) {
+        if (!students.contains(student)) {
+            // Add student to Students
+            students.add(student);
+
+            // Add this course to Student's Courses
+            student.enrollCourse(this);
+        }
+    }
+
+    public void removeStudent(Student student) {
+        if (students.contains(student)) {
+            // Remove Student
+            students.remove(student);
+
+            // Remove this course from Student's Courses
+            student.dropCourse(this);
+        }
+    }
+
+    // Assignments
+    public ArrayList<Assignment> getAssignments() {
         return assignments;
     }
 
-    public void setAssignments(ArrayList<Assignment> assignments){
+    public void setAssignments(ArrayList<Assignment> assignments) {
         this.assignments = assignments;
     }
 
+    public void addAssignment(Assignment assignment) {
+        if (!assignments.contains(assignment)) {
+            // Add Assignment
+            assignments.add(assignment);
 
-    // Methods
-
-    public void addStudent(Student student){
-
+            // Add new assignment to all students in this course
+            for (Student s : students) {
+                s.addAssignment(assignment);
+            }
+        }
     }
 
-    public void removeStudent(Student student){
+    public void removeAssignment(Assignment assignment) {
+        if (assignments.contains(assignment)) {
+            // Remove Assignment
+            assignments.remove(assignment);
 
+            // Remove Assignment from students
+            for (Student s : students) {
+                s.removeAssignment(assignment);
+            }
+        }
+
+        // THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
+    }
+
+    // Other Methods
+    @Override
+    public String toString() {
+        return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor.getName() + "}";
     }
 
     @Override
-    public String toString() {
-        return "Course Name: " + courseName + 
-        "\nProfessor: " + professor.getName() + 
-        "\nStudents: " + students + 
-        "\nAssignments: " + assignments;
+    public boolean equals(Object other) {
+        if (other instanceof Course) {
+            Course otherCourse = (Course) other;
+            if (this.courseID.equals(otherCourse.getCourseID()))
+                return true;
+        }
+
+        return false;
     }
 
-    public static void main(String[] args) {
-        Professor professor = new Professor("Telvin Zhong");
-        Course course = new Course("CS 151", professor);
-
-
-
-        System.out.println(course.toString());
+    @Override
+    public int hashCode() {
+        return courseID.hashCode();
     }
 }

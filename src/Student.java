@@ -3,30 +3,20 @@ import java.util.HashMap;
 
 public class Student {
     private String name;
-    private int studentID;
+    private String studentID;
     private ArrayList<Course> courses;
-    private HashMap<Course, String> grades;
+    private HashMap<Course, ArrayList<StudentAssignment>> assignments;
     private double gpa;
 
-    public Student(String name, int studentID){
+    public Student(String name, String studentID) {
         this.name = name;
         this.studentID = studentID;
-        this.grades = new HashMap<>();
+        this.courses = new ArrayList<>();
+        this.assignments = new HashMap<>();
         this.gpa = 0.0;
     }
 
-    // Using a HashMap is generally better for storing students' grades 
-    // because it allows you to associate each student's name (or ID) with their grade
-
-    public void addGrade(Course course, String grade) {
-        grades.put(course, grade);
-    }
-
-    public String getGrade(Course course) {
-        return grades.get(course);
-    }
-
-    // Getters & Setters
+    // Name
     public String getName() {
         return name;
     }
@@ -35,22 +25,25 @@ public class Student {
         this.name = name;
     }
 
-    public int getStudentID(){
+    // Student ID
+    public String getStudentID() {
         return studentID;
     }
 
-    public void setStudentID(int studentID){
+    public void setStudentID(String studentID) {
         this.studentID = studentID;
     }
 
-    public ArrayList<Course> getCourses(){
+    // Courses
+    public ArrayList<Course> getCourses() {
         return courses;
     }
 
-    public void setCourses(ArrayList<Course> courses){
+    public void setCourses(ArrayList<Course> courses) {
         this.courses = courses;
     }
 
+    // GPA
     public double getGpa() {
         return gpa;
     }
@@ -59,40 +52,142 @@ public class Student {
         this.gpa = gpa;
     }
 
-    // Methods
+    // public void calculateGPA() {
+    // double newGPA = 0.0;
 
-    public void enrollCourse(Course courseName){
-        courses.add(courseName);
-    }
+    // for (Course course : courses) {
+    // // come back when courses is done
+    // }
 
-    public void dropCourse(Course course){
-        courses.remove(course);
-    }
+    // setGpa(newGPA);
+    // }
 
-    public void calculateGPA(){
-        double newGPA = 0.0;
+    // Assignments
+    public ArrayList<StudentAssignment> getAssignments() {
+        ArrayList<StudentAssignment> allAssignments = new ArrayList<StudentAssignment>();
 
-        for (Course course : courses){
-            // come back when courses is done
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                allAssignments.add(a);
+            }
         }
 
-        setGpa(newGPA);
+        return allAssignments;
     }
 
-    
+    public ArrayList<StudentAssignment> getAssignments(Course course) {
+        return assignments.get(course);
+    }
 
+    public ArrayList<StudentAssignment> getAssignments(Boolean hideSubmitted) {
+        ArrayList<StudentAssignment> nonSubmittedAssignments = new ArrayList<StudentAssignment>();
+
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                if (!a.isSubmitted())
+                    nonSubmittedAssignments.add(a);
+            }
+        }
+
+        return nonSubmittedAssignments;
+    }
+
+    public void addAssignment(Assignment assignment) {
+        Course course = assignment.getCourse();
+
+        // Check if the student is in the course
+        if (courses.contains(course)) {
+            // Add New Student Assignment
+            ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
+            StudentAssignment newStudentAssignment = new StudentAssignment(assignment);
+            studentAssignments.add(newStudentAssignment);
+        }
+    }
+
+    public void removeAssignment(Assignment assignment) {
+        Course course = assignment.getCourse();
+
+        // Check if the student is in the course
+        if (courses.contains(course)) {
+            ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
+
+            // Check if the assignment is in the student assignments
+            StudentAssignment matchingStudentAssignment = null;
+            for (StudentAssignment a : studentAssignments) {
+                if (a.getAssignmentInfo().getAssignmentID().equals(assignment.getAssignmentID())) {
+                    matchingStudentAssignment = a;
+                }
+            }
+
+            if (matchingStudentAssignment != null) {
+                studentAssignments.remove(matchingStudentAssignment);
+            }
+
+            // THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
+        }
+
+        // THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
+    }
+
+    public void completeAssignment(StudentAssignment subbmittedAssignment) {
+        subbmittedAssignment.setSubmitted(true);
+    }
+
+    // Courses
+    public void enrollCourse(Course course) {
+        if (!courses.contains(course)) {
+            // Add course
+            courses.add(course);
+
+            // Add this student to the Course's Students
+            course.addStudent(this);
+
+            // Add Course Assignments
+            ArrayList<Assignment> courseAssignments = course.getAssignments();
+            ArrayList<StudentAssignment> studentAssignments = new ArrayList<StudentAssignment>();
+
+            // Create Student Assignments from the Course Assignments
+            for (Assignment a : courseAssignments) {
+                StudentAssignment newStudentAssignment = new StudentAssignment(a);
+                studentAssignments.add(newStudentAssignment);
+            }
+
+            // Add the new student assignments to Student
+            assignments.put(course, studentAssignments);
+        }
+    }
+
+    public void dropCourse(Course course) {
+        if (courses.contains(course)) {
+            // Remove Course
+            courses.remove(course);
+
+            // Remove this student from Course's students
+            course.removeStudent(this);
+
+            // Remove the assignments for this course
+            assignments.remove(course);
+        }
+    }
 
     @Override
     public String toString() {
-        return "Name: " + name + 
-        "\nStudentID: " + studentID + 
-        "\nCourses: " + courses + 
-        "\nGPA: " + gpa;
+        return "Student{name=" + name + ", studentID=" + studentID + ", GPA=" + gpa + "}";
     }
 
-    public static void main(String[] args) {
-        Student student = new Student("Kaelen", 1230);
-        System.out.println(student.toString());
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Student) {
+            Student otherStudent = (Student) other;
+            if (this.studentID.equals(otherStudent.getStudentID()))
+                return true;
+        }
+
+        return false;
     }
 
+    @Override
+    public int hashCode() {
+        return studentID.hashCode();
+    }
 }

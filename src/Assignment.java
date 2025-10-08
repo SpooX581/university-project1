@@ -1,59 +1,80 @@
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.UUID;
 
+// Assignment Info (NOT Assigment class for Student)
 public class Assignment {
-    private String title;
-    private Date dueDate;
+    private UUID assignmentID;
+    private Course course;
+    private String name;
+    private LocalDate dueDate;
     private double maxScore;
-    private Double scoreReceived; 
-    private boolean submitted;
 
-    public Assignment(String title, Date dueDate, double maxScore) {
-        this.title = title;
-        this.dueDate = dueDate;
+    public Assignment(String name, LocalDate dueDate, double maxScore, Course course) {
+        this.assignmentID = UUID.randomUUID();
+        this.course = course;
+        this.name = name;
         this.maxScore = maxScore;
-        this.scoreReceived = null; 
-        this.submitted = false;
+        this.dueDate = dueDate;
+
+        if (course != null)
+            course.addAssignment(this);
     }
 
-    public void submit() {
-        this.submitted = true;
-        System.out.println("Assignment submitted.");
+    // Assignment ID
+    public UUID getAssignmentID() {
+        return assignmentID;
     }
 
-    public void grade(double score) {
-        if (!submitted) {
-            System.out.println("Please submit the assignment first.");
-            return;
-        }
-        if (score > maxScore) {
-            System.out.println("That score has exceeded the max");
-            return;
-        }
-        this.scoreReceived = score;
-        System.out.println("Assignment \"" + title + "\" graded: " + score + "/" + maxScore);
+    // Course
+    public Course getCourse() {
+        return course;
     }
 
-    public String getTitle() {
-        return title;
+    // Name
+    public String getName() {
+        return name;
     }
 
-    public Date getDueDate() {
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    // Due Date
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    // Max Score
     public double getMaxScore() {
         return maxScore;
     }
 
-    public Double getScoreReceived() {
-        return scoreReceived;
+    public void setMaxScore(double maxScore) {
+        this.maxScore = maxScore;
     }
 
-    public boolean isSubmitted() {
-        return submitted;
+    @Override
+    public String toString() {
+        return "Assignment{name=" + name + ", dueDate=" + dueDate + ", maxScore=" + maxScore + "}";
     }
 
-    public boolean isGraded() {
-        return scoreReceived != null;
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Assignment) {
+            Assignment otherAssignment = (Assignment) other;
+            if (this.assignmentID.equals(otherAssignment.getAssignmentID()))
+                return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return assignmentID.hashCode();
     }
 }
