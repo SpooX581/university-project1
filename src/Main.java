@@ -1,156 +1,828 @@
 import java.util.Scanner;
-import java.io.FileReader;
-import java.time.LocalDate;
-import com.google.gson.*;
-import helpers.LocalDateAdapter;
 
-public class Main {
-    // Constants
-    public static final String START_PROMPT = "Please enter your option (EXIT to exit program): ";
-    public static final String MAIN_PROMPT = "Please enter your option (MAIN to go to main menu, EXIT to exit program): ";
-    public static final String DEFAULT_ERROR_PROMPT = "ERROR: Please enter a valid option!";
+public class Main 
+{
+    public static void main ( String[] args) 
+    {
+        Student student = new Student ( "Kaelen", 1230);
 
-    // Variables
-    public static Scanner sc;
-    public static University university;
-    public static StudentMenus studentMenus;
+        Professor professor = new Professor ( "Telvin Zhong");
+        Course course = new Course ( "CS 151", professor);
 
-    public static void printOptions(String[] titles, String[] options, String prompt) {
-        System.out.println();
-        if (titles != null) {
-            for (String text : titles) {
-                System.out.println(text);
-            }
-        }
-        if (options != null) {
-            for (String text : options) {
-                System.out.println(text);
-            }
-        }
-        if (prompt != null)
-            System.out.println(prompt);
+        Assignment a1 = new Assignment ( "Homework 1", new java.util.Date(), 100);
+        Assignment a2 = new Assignment ( "Project 1", new java.util.Date(), 50);
+
+        course.getAssignments().add(a1);
+        course.getAssignments().add(a2);
+
+        student.getCourses().add(course);
+
+        mainMenu(student);
     }
 
-    public static boolean validateInput(String option, String type, int numOfOptions) {
-        // Check type of input
-        try {
-            if (type.equalsIgnoreCase("int")) {
-                int optionInt = Integer.parseInt(option);
-                if (optionInt >= 1 && optionInt <= numOfOptions) {
-                    return true;
-                }
-            } else if (type.equalsIgnoreCase("string")) {
-                if (option.length() > 0) {
-                    return true;
-                }
-            }
-        } catch (NumberFormatException e) {
-            System.out.println("ERROR: Please enter a valid " + type + "!");
-            return false;
+    //////////////////Menu 1 //////////////////
+    public static void mainMenu(Student student)
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ("Welcome to San Jose State University!");
+        System.out.println ("Who is logging in?");
+        System.out.println ("1. Staff");
+        System.out.println ("2. Student");    
+        System.out.println ("3. Create a new account");
+        System.out.println ("Please enter your option (EXIT to exit program): ");
+
+        String option = sc.nextLine();
+
+        if (option.equals("1"))
+        {
+            staffMenu ();
+            mainMenu ( student);
+        }
+        else if (option.equals("2"))
+        {
+            studentLogin ( student);
+            mainMenu ( student);
+        }
+        else if (option.equals("3"))
+        {
+            String roleName = "Teacher";
+            teachserMenu(sc, roleName);
+        }
+        else if (option.equalsIgnoreCase("EXIT"))
+        {
+            System.out.println ( "Goodbye!");
+            return;
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!");
+            mainMenu ( student);
+        }
+    }
+
+    ////////////////// Menu 2:Student Menu //////////////////
+    public static void studentLogin(Student student)
+    {
+        Scanner sc = new Scanner ( System.in);
+        System.out.println ( "===Student Log in===");
+        System.out.println ( "Enter your Student ID (or EXIT to exit program): ");
+
+        String studentId = sc.nextLine();
+
+        if ( studentId.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!");
+            return;
         }
 
         return false;
     }
 
-    // Return true if the program should continue to the current menu's options
-    public static boolean checkMenuOption(String option, boolean allowMain) {
-        // Check if the program should exit
-        if (option.equalsIgnoreCase("EXIT")) {
-            System.out.println("Goodbye!");
-            sc.close();
-            return false;
+    //staff menu
+    public static void staffMenu (Scanner sc, String roleName)
+    {
+        System.out.println ("User enters ID:");
+        String idInput = sc.nextLine();
+        UUID staffId = UUID.fromString(idInput);
+
+        System.out.println ("Hello " + roleName + " [" + staffId + "]");
+        System.out.println ("What do you want to do?");
+        System.out.println ("1. Set location");
+        System.out.println ("2. Set courses");       
+        System.out.println ("3. Set teachers");
+        System.out.println ("Please enter your choice: ");
+        int choice = sc.nextInt();
+        
+        if (choice == 1)
+        {
+            viewAssignments ( student);
+            studentMainMenu ( student);
         }
-
-        // Check if the program should go to main menu
-        if (allowMain && option.equalsIgnoreCase("MAIN")) {
-            System.out.println("Back to main menu");
-            mainMenu();
-            return false;
+        else if ( option.equals("2"))
+        {
+            viewCourses ( student);
+            studentMainMenu ( student);
         }
-
-        return true;
-    }
-
-    // Menu 1: main menu
-    public static void mainMenu() {
-        // Print Texts
-        String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
-        String[] options = { "1. Staff", "2. Student", "3. Create a new account" };
-        printOptions(titles, options, START_PROMPT);
-
-        // Get Option
-        String option = sc.nextLine();
-        boolean shouldContinue = checkMenuOption(option, false);
-        if (!shouldContinue)
-            return;
-
-        // Validate Input
-        boolean isValid = validateInput(option, "int", options.length);
-        if (!isValid) {
-            mainMenu();
+        else if ( option.equals ( "3"))
+        {
+            viewSchedule ( student);
+            studentMainMenu ( student);
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!");
             return;
         }
-
-        if (option.equals("1")) {
-            System.out.println("Staff Login");
-        } else if (option.equals("2")) {
-            studentMenus.studentLogin();
-        } else if (option.equals("3")) {
-            System.out.println("Create a new account");
-        } else {
-            mainMenu();
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!");
+            studentMainMenu ( student);
         }
     }
 
-    // Main Method
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        sc = scanner;
+    //teacher menu
+    public static void teachserMenu (Scanner sc, String roleName)
+    {
+        System.out.println ("User enters ID: ");
+        String idInput = sc.nextLine();
+        UUID staffId = UUID.fromString(idInput);
 
-        // StudentMenus
-        studentMenus = new StudentMenus();
+        System.out.println ("Hello " + roleName + " [" + staffId + "]");
+        System.out.println ("What do you want to do?");
+        System.out.println ("1. Add student to course");
+        System.out.println ("2. Drop student from course");       
+        System.out.println ("3. Set assignments");
+        System.out.println ("Set grades");
+        System.out.println ("Please enter your choice: ");
+        int choice = sc.nextInt();
+        
+        if (choice == 1)
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        } 
+        else if ( option.equalsIgnoreCase ("EXIT")) 
+        {
+            System.out.println ( "Goodbye!");
+        } 
+        else 
+        {
+            System.out.println ( "System Error! Please choose again!");
+            viewAssignments ( student);
+        }
+    }
 
-        // University
-        University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
-        university = SJSU;
+    ///////////////// Menu 5: Student - View Courses //////////////////
+    public static void completeAssignment ( Student student)
+    {
+        Scanner sc = new Scanner ( System.in);
+        System.out.println ( "Which assignment do you want to complete?");
 
-        // Department
-        Department CSDept = new Department("Computer Science Department");
-        SJSU.addDepartment(CSDept);
-
-        // Professor
-        Professor prof = new Professor("Telvin Zhong", CSDept);
-        SJSU.addProfessor(prof);
-
-        // Course
-        Course CS151 = new Course("CS151", prof);
-        SJSU.addCourse(CS151);
-
-        // Assignments
-        Assignment codingHW = new Assignment("Coding HW", LocalDate.now(), 10.0, CS151);
-        Assignment midtermOne = new Assignment("Midterm 1", LocalDate.now(), 50.0, CS151);
-        Assignment finalExam = prof.addAssignment(CS151, "Final Exam", LocalDate.now(), 150.0);
-        prof.removeAssignment(CS151, midtermOne);
-        prof.addAssignment(CS151);
-        prof.removeAssignment(CS151, finalExam);
-
-        // Getting Students Data
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-                .setPrettyPrinting()
-                .create();
-        try {
-            FileReader reader = new FileReader("data/students.json");
-            Student[] students = gson.fromJson(reader, Student[].class);
-
-            for (Student student : students) {
-                SJSU.addStudent(student);
-                CS151.addStudent(student);
+        int index = 1;
+        for ( Course course : student.getCourses ()) 
+        {
+            for ( Assignment assignment : course.getAssignments ()) 
+            {
+                System.out.println ( index + ". " + assignment.getTitle ());
+                System.out.println ( "Due: " + assignment.getDueDate ());
+                index++;
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
 
-        mainMenu();
+        if ( index == 1) 
+        { 
+            System.out.println ( "You have no assignments.");
+            return;
+        }
+
+        System.out.println ( "Choose the assignment to complete");
+        System.out.println ( "EXIT: To exit the program");
+        System.out.println ( "MAIN: To go to the main menu");
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT")) 
+        {
+            System.out.println ( "Goodbye!");
+            return;
+        } 
+        else if ( input.equalsIgnoreCase ( "MAIN")) 
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        } 
+        else if ( input.equals ( "1")) 
+        {
+            System.out.println ( "Congratulations! You completed assignment 1");
+        } 
+        else if ( input.equals ( "2")) 
+        {
+            System.out.println ( "Congratulations! You completed assignment 2");
+        } 
+        else if ( input.equals("3")) 
+        {
+            System.out.println ( "Congratulations! You completed assignment 3");
+        } 
+        else 
+        {
+            System.out.println ( "System Error! Please choose again!");
+            completeAssignment ( student);
+        }
+    }
+
+    ////////////////// Menu 6: Student - Complete Assignment (Part 2) //////////////////
+    public static void completeAssignmentPart2 ( String assignmentName, String courseName)
+    {
+        System.out.println ("User enters ID: ");
+        String studentId = sc.nextLine();
+
+        System.out.println ( "Congratulations on completing " + assignmentName + " for " + courseName);
+
+        System.out.println ( "What do you want to do?");
+        System.out.println ( "1. View All Assignments");
+        System.out.println ( "MAIN: To go to the main menu");
+        System.out.println ( "EXIT: To exit the program");
+
+        String option = sc.nextLine();
+        if (option.equals ( "1")) 
+        {
+            System.out.println ( "Your assignment: " + assignmentName + " for " + courseName);
+        } 
+        else if ( option.equalsIgnoreCase ( "MAIN")) 
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        } 
+        else if ( option.equalsIgnoreCase ( "EXIT")) {
+            System.out.println ( "Goodbye!");
+            return;
+        } 
+        else 
+        {
+            System.out.println ( "System Error! Please choose again!");
+            completeAssignmentPart2 ( assignmentName, courseName);
+        }  
+    }
+
+    ////////////////// Menu 7: Student - View Schedule //////////////////
+    public static void filterAssignments ( Student student) 
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "=== Filter Assignments ===");
+        System.out.println ( "How do you want to filter your assignments?");
+        System.out.println ( "1. By Course");
+        System.out.println ( "2. By Due Date");
+        System.out.println ( "MAIN: To go to the main menu");
+        System.out.println ( "EXIT: To exit the program");
+
+        String option = sc.nextLine();
+
+        if ( option.equals( "1")) 
+        {
+            System.out.println ("Enter course name: ");
+            String courseName = sc.nextLine();
+            student.enrollCourse (courseName); 
+            System.out.println (courseName + "has been enrolled!");
+        }
+         else if (choice == 2)
+        {
+            System.out.println ("Enter course name: ");
+            String courseName = sc.nextLine();
+            student.enrollCourse (courseName); 
+            
+            for (Course course : student.getCourses())
+            {
+                for ( Assignment assignment : course.getAssignments ()) 
+                {
+                    System.out.println ( "- " + assignment.getTitle ());
+                    System.out.println ( "Due: " + assignment.getDueDate ());
+                }
+            }
+            filterAssignmentsMenu8 ( student);
+        } 
+        else if ( option.equalsIgnoreCase ( "MAIN")) 
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        } 
+        else if ( option.equalsIgnoreCase ( "EXIT")) 
+        {
+            System.out.println ( "Goodbye!");
+            return;
+        } 
+        else 
+        {
+            System.out.println ( "System Error! Please choose again!");
+            filterAssignments ( student);
+        }
+    }
+
+    ////////////////// Menu 8: Student - Filter Assignments Menu //////////////////
+    public static void filterAssignmentsMenu8 ( Student student) 
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "What do you want to do?");
+        System.out.println ( "1. View All Assignments");
+        System.out.println ( "2. Complete an Assignment");
+        System.out.println ( "MAIN: To go to the main menu");
+        System.out.println ( "EXIT: To exit the program");
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1")) 
+        {
+            viewAssignments ( student);
+        } 
+        else if ( option.equals ( "2")) 
+        {
+            completeAssignment ( student);
+        } 
+        else if ( option.equalsIgnoreCase ( "MAIN")) 
+        {
+            System.out.println ( "Back to main menu");
+            mainMenu ( student);
+        } 
+        else if ( option.equalsIgnoreCase ( "EXIT")) 
+        {
+            System.out.println ( "Goodbye!");
+            return;
+        } 
+        else 
+        {
+            System.out.println ( "System Error! Please choose again!");
+            filterAssignmentsMenu8 ( student);
+        }
+    }
+    ///////////////////////////////////////////////////////////////////////////////
+    ////////////////// Staff Menu 1: Main Menu////////////////
+    public static void staffMenu ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Staff Menu===" );
+        System.out.println ( "What kind of Staff Member:" );
+        System.out.println ( "1. Professor" );
+        System.out.println ( "2. Department Head" );
+        System.out.println ( "3. President" );
+        System.out.println ( "Enter the option you want (EXIT to exit program): " );
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1"))
+        {
+            staffLoginProfessor ();
+        }
+        else if ( option.equals ( "2"))
+        {
+            System.out.println ( "Login as Department Head" );
+        }
+        else if ( option.equals ( "3"))
+        {
+            System.out.println ( "Login as President" );
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            staffMenu ();
+        }
+    }
+
+    ////////////////// Satff Menu 2: Staff Login////////////////
+    public static void staffLoginProfessor ()
+    {
+        Scanner sc = new Scanner ( System.in);
+        System.out.println ( "===Staff - Login===" );
+        System.out.println ( "Logging in as a Professor" );
+        System.out.println ( "Enter your Staff ID (EXIT to exit program): " );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else
+        {
+            System.out.println ( "Professor [" + input + "] login successful!" );
+            professorMainMenu ();
+        }
+    }
+
+    ////////////////// Staff Menu 3: Professor Main Menu////////////////
+    public static void professorMainMenu ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Main Menu===" );
+        System.out.println ( "What do you want to do?" );
+        System.out.println ( "1. View Courses" );
+        System.out.println ( "2. View Department" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1"))
+        {
+            professorViewCourses ();
+        }
+        else if ( option.equals ( "2"))
+        {
+            professorViewDepartment ();
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            professorMainMenu ();
+        }
+    }
+
+    ////////////////// Satff Menu 4: Professor - View Department////////////////
+    public static void professorViewDepartment ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - View Department===" );
+        System.out.println ( "Department:" );
+        System.out.println ( "(Display Department Information)" );
+
+        System.out.println ( "Enter the option you want:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+        if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            professorViewDepartment ();
+        }
+    }
+
+    ////////////////// Satff Menu 5: Professor - View Courses////////////////
+    public static void professorViewCourses ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - View Courses===" );
+        System.out.println ( "Your Courses:" );
+        System.out.println ( "(Display Courses as options)" );
+
+        System.out.println ( "Enter the option you want:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+
+        if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            professorCourseChosen ();
+        }
+    }
+
+    ////////////////// Staff Menu 6: Professor - Course Chosen////////////////
+    public static void professorCourseChosen ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Course Chosen===" );
+        System.out.println ( "What do you want to do with this course?" );
+        System.out.println ( "1. View Students" );
+        System.out.println ( "2. View Assignments" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1"))
+        {
+            professorViewStudents ();
+        }
+        else if ( option.equals ( "2"))
+        {
+            professorViewAssignments ();
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            professorCourseChosen ();
+        }
+    }
+
+    ////////////////// Staff Menu 7: Professor - View Students////////////////
+    public static void professorViewStudents ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - View Students===" );
+        System.out.println ( "Here are the students for this course:" );
+        System.out.println ( "(Display Students)" );
+
+        System.out.println ( "What do you want to do?" );
+        System.out.println ( "1. Add Student" );
+        System.out.println ( "2. Remove Student" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1"))
+        {
+            professorAddStudent ();
+        }
+        else if ( option.equals ( "2"))
+        {
+            professorRemoveStudent ();
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            professorViewStudents ();
+        }
+    }
+
+    ////////////////// Staff Menu 8: Professor - Add Student////////////////
+    public static void professorAddStudent ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Add Student===" );
+        System.out.println ( "Which student do you want to add:" );
+        System.out.println ( "(Display all students NOT currently in the course)" );
+
+        System.out.println ( "Enter the option you want:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+        if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Student added!" );
+        }
+    }
+
+    ////////////////// Staff Menu 9: Professor - Remove Student////////////////
+    public static void professorRemoveStudent ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Remove Student===" );
+        System.out.println ( "Which student do you want to remove:" );
+        System.out.println ( "(Display all students currently in the course)" );
+
+        System.out.println ( "Enter the option you want:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+        if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Student removed!" );
+        }
+    }
+
+    ////////////////// Staff Menu 10: Professor - View Assignments////////////////
+    public static void professorViewAssignments ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - View Assignments===" );
+        System.out.println ( "Here are the assignments for this course:" );
+        System.out.println ( "(Display Assignments)" );
+
+        System.out.println ( "What do you want to do?" );
+        System.out.println ( "1. Add Assignment" );
+        System.out.println ( "2. Remove Assignment" );
+        System.out.println ( "3. Grade Assignment" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String option = sc.nextLine();
+
+        if ( option.equals ( "1"))
+        {
+            professorAddAssignmentPart1 ();
+        }
+        else if ( option.equals ( "2"))
+        {
+            professorRemoveAssignment ();
+        }
+        else if ( option.equals ( "3"))
+        {
+            professorGradeAssignmentPart1 ();
+        }
+        else if ( option.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+        }
+        else if ( option.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "System Error! Please choose again!" );
+            professorViewAssignments ();
+        }
+    }
+
+    ////////////////// Staff Menu 11: Professor - Add Assignment (Part 1)////////////////
+    public static void professorAddAssignmentPart1 ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Add Assignment (Part 1)===" );
+        System.out.println ( "Enter the name of the assignment:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( input.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Assignment name set: " + input );
+            professorAddAssignmentPart2 ();
+        }
+    }
+
+    ////////////////// Staff Menu 12: Professor - Add Assignment (Part 2)////////////////
+    public static void professorAddAssignmentPart2 ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Add Assignment (Part 2)===" );
+        System.out.println ( "Enter the due date:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( input.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Assignment due date set: " + input );
+            System.out.println ( "Assignment added successfully!" );
+        }
+    }
+
+    ////////////////// Staff Menu 13: Professor - Remove Assignment////////////////
+    public static void professorRemoveAssignment ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Remove Assignment===" );
+        System.out.println ( "Which assignment do you want to remove:" );
+        System.out.println ( "(Display all the assignments for this course)" );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( input.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Assignment removed!" );
+        }
+    }
+
+    ////////////////// Staff Menu 14: Professor - Grade Assignment (Part 1)////////////////
+    public static void professorGradeAssignmentPart1 ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Grade Assignment (Part 1)===" );
+        System.out.println ( "Which assignment do you want to grade:" );
+        System.out.println ( "(Display all the NOT graded assignments for this course)" );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( input.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Assignment chosen: " + input );
+            professorGradeAssignmentPart2 ();
+        }
+    }
+
+    ////////////////// Staff Menu 15: Professor - Grade Assignment (Part 2)////////////////
+    public static void professorGradeAssignmentPart2 ()
+    {
+        Scanner sc = new Scanner ( System.in);
+
+        System.out.println ( "===Professor - Grade Assignment (Part 2)===" );
+        System.out.println ( "Here are the results of the grading:" );
+        System.out.println ( "(Display all the students with their grade for this assignment)" );
+
+        System.out.println ( "Enter the option you want:" );
+        System.out.println ( "EXIT: To exit the program" );
+        System.out.println ( "MAIN: To go to the main menu" );
+
+        String input = sc.nextLine();
+        if ( input.equalsIgnoreCase ( "EXIT"))
+        {
+            System.out.println ( "Goodbye!" );
+            return;
+        }
+        else if ( input.equalsIgnoreCase ( "MAIN"))
+        {
+            System.out.println ( "Back to main menu" );
+            mainMenu ( student); 
+        }
+        else
+        {
+            System.out.println ( "Grades recorded!" );
+        }
     }
 }
