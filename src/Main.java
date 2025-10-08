@@ -17,20 +17,20 @@ public class Main
 
         String option = sc.nextLine();
 
-        if (option.equals ( " 1"))
+        if (option.equals ( "1"))
         {
             staffMenu();
-            mainmenu();
+            mainMenu();
         }
         else if (option.equals ( "2"))
         {
             studentLogin();
-            mainmenu();
+            mainMenu();
         }
         else if (option.equals ( "3"))
         {
             System.out.println ( "System Error! Please choose again!");
-            mainmenu();
+            mainMenu();
         }
         else if (option.equalsIgnoreCase ( "EXIT"))
         {
@@ -127,7 +127,8 @@ public class Main
                 System.out.println ( "Course: " + course.getCourseName());
                 for ( Assignment assignment : course.getAssignments())
                 {
-                            System.out.println ( " - " + assignment.getAssignmentName() + ": " + assignment.getDescription() + " (Due: " + assignment.getDueDate() + ")");
+                    System.out.println ( " - " + assignment.getTitle());
+                    System.out.println ( " Due: " + assignment.getDueDate());
                 }
             }
 
@@ -155,6 +156,8 @@ public class Main
             else if ( option.equalsIgnoreCase ( "EXIT")) 
             {
                 System.out.println ( "Goodbye!");
+                sc.close ();
+                return;
             } 
             else 
             {
@@ -164,8 +167,45 @@ public class Main
         }
            
         /////////////////Menu 5: Student - Complete Assignment/////////////////
-        
-        
+        public static void completeAssignment ( String[] assignments)
+        {
+            System.out.println ( "Which assignment do you want to complete?");
+            for ( int i = 0; i < assignments.length; i++)
+            {
+                System.out.println ( (i+1) + ". " + assignments[i]);
+            }
+            
+            String input = sc.nextLine();
+            if ( input.equalsIgnoreCase ( "EXIT"))
+            {
+                System.out.println ( "Goodbye!");
+                return;
+            }
+            else if ( input.equalsIgnoreCase ( "MAIN"))
+            {
+                System.out.println ( "Back to main menu");
+                mainMenu ();
+            }
+            else 
+            {
+                for ( int i = 0; i < assignments.length; i++)
+                    {
+                        Asssignment assignment = assignments.get(i);
+                        if ( !a.isSubmitted())
+                        {
+                            System.out.println ( (i+1) + ". " + assignment.getTitle());         
+                            System.out.println ( "Due: " + assignment.getDueDate());
+
+
+            
+            
+
+
+
+
+
+
+
     
 
     
