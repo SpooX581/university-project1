@@ -6,9 +6,9 @@ import helpers.LocalDateAdapter;
 
 public class Main {
     // Constants
-    public static final String START_PROMPT = "Please enter your option (EXIT to exit program): ";
-    public static final String MAIN_PROMPT = "Please enter your option (MAIN to go to main menu, EXIT to exit program): ";
-    public static final String DEFAULT_ERROR_PROMPT = "ERROR: Please enter a valid option!";
+    public static final String START_PROMPT = "\nPlease enter your option (EXIT to exit program): ";
+    public static final String MAIN_PROMPT = "\nPlease enter your option (MAIN to go to main menu, EXIT to exit program): ";
+    public static final String DEFAULT_ERROR_PROMPT = "\nERROR: Please enter a valid option!";
 
     // Variables
     public static Scanner sc;
@@ -93,13 +93,16 @@ public class Main {
 
         if (option.equals("1")) {
             System.out.println("Staff Login");
+            return;
         } else if (option.equals("2")) {
-            studentMenus.studentLogin();
+            studentMenus.studentLoginMenu();
+            return;
         } else if (option.equals("3")) {
             System.out.println("Create a new account");
-        } else {
-            mainMenu();
+            return;
         }
+
+        mainMenu();
     }
 
     // Main Method

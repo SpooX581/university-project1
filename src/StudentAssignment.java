@@ -5,12 +5,14 @@ public class StudentAssignment {
   private Assignment assignmentInfo;
   private int grade; // Decimal: 0.5 = 50%, 0.9 = 90%, etc. (Percentage of assignmentInfo.maxScore)
   private boolean submitted;
+  private boolean graded;
 
   public StudentAssignment(Assignment assignmentInfo) {
     this.studentAssignmentID = UUID.randomUUID();
     this.assignmentInfo = assignmentInfo;
     this.grade = 0;
     this.submitted = false;
+    this.graded = false;
   }
 
   // Student Assignment ID
@@ -25,6 +27,15 @@ public class StudentAssignment {
 
   public void setGrade(int grade) {
     this.grade = grade;
+  }
+
+  // Graded
+  public boolean isGraded() {
+    return graded;
+  }
+
+  public void setGraded(boolean graded) {
+    this.graded = graded;
   }
 
   // Submitted

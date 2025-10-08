@@ -1,7 +1,8 @@
+import java.util.ArrayList;
 
 public class StudentMenus {
   // Menu 2: Student Log in
-  public static void studentLogin() {
+  public static void studentLoginMenu() {
     // Print Texts
     String[] titles = { "===Student Log in===" };
     Main.printOptions(titles, null, "Enter your 9-digit Student ID (or EXIT to exit program): ");
@@ -18,14 +19,14 @@ public class StudentMenus {
     boolean isValid = Main.validateInput(studentId, "string", 0);
     if (!isValid) {
       System.out.println("ERROR: Please enter a valid Student ID!");
-      studentLogin();
+      studentLoginMenu();
       return;
     }
 
     // Check if Student ID is 9 digits
     if (studentId.length() != 9) {
       System.out.println("ERROR: Student ID must be 9 digits!");
-      studentLogin();
+      studentLoginMenu();
       return;
     }
 
@@ -33,13 +34,13 @@ public class StudentMenus {
     Student student = Main.university.checkStudentID(studentId);
     if (student != null) {
       System.out.println("Login successful!");
-      System.out.println("Student: " + studentId);
+      System.out.println("Student ID: " + studentId);
       studentMainMenu(student);
       return;
     }
 
     System.out.println("ERROR: Student ID not found, please try again!");
-    studentLogin();
+    studentLoginMenu();
   }
 
   // Menu 3: Student Main Menu
@@ -64,49 +65,121 @@ public class StudentMenus {
     }
 
     if (option.equals("1")) {
-      // viewAssignments(student);
+      viewAssignmentsMenu(student);
+      return;
     } else if (option.equals("2")) {
       // viewCourses(student);
+      return;
     } else if (option.equals("3")) {
       // viewSchedule(student);
-    } else {
-      System.out.println(Main.DEFAULT_ERROR_PROMPT);
-      studentMainMenu(student);
+      return;
     }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    studentMainMenu(student);
   }
 
   // Menu 4: Student - View Assignments
-  // public static void viewAssignments(Student student) {
-  // for (Course course : student.getCourses()) {
-  // System.out.println("Course: " + course.getCourseName());
-  // for (Assignment assignment : course.getAssignments()) {
-  // System.out.println(" - " + assignment.getAssignmentName() + ": " +
-  // assignment.getDescription()
-  // + " (Due: " + assignment.getDueDate() + ")");
-  // }
-  // }
+  public static void viewAssignmentsMenu(Student student) {
+    ArrayList<StudentAssignment> assignments = student.getAssignments();
+    String[] titles = { "=== View Assignments ===", "Here are all your assignments: \n" };
 
-  // String[] texts = { "===View Assignments===", "Here are all your assignments:
-  // ", "What do you want to do?",
-  // "1. Complete an Assignment", "2. Filter Assignments", MAIN_PROMPT };
-  // printOptions(texts);
+    // Add assignments to titles
+    for (StudentAssignment assignment : assignments) {
+      Assignment assignmentInfo = assignment.getAssignmentInfo();
+      Course course = assignmentInfo.getCourse();
+      titles[1] += ("\n (" + course.getName() + "): " + assignmentInfo.getName() + "\n - Submitted: "
+          + assignment.isSubmitted() + "\n - Grade: " + assignment.getGrade() + "\n - Due Date: "
+          + assignmentInfo.getDueDate() + "\n");
+    }
 
-  // String option = sc.nextLine();
+    String[] options = { "What do you want to do?",
+        "1. Complete an Assignment", "2. Filter Assignments", };
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
-  // if (option.equals("1")) {
-  // // completeAssignment(sc, student);
-  // } else if (option.equals("2")) {
-  // // filterAssignments(sc, student);
-  // } else if (option.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu();
-  // } else if (option.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // } else {
-  // System.out.println("System Error! Please choose again!");
-  // viewAssignments(student);
-  // }
-  // }
+    // Get Option
+    String option = Main.sc.nextLine();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "int", options.length);
+    if (!isValid) {
+      System.out.println(Main.DEFAULT_ERROR_PROMPT);
+      viewAssignmentsMenu(student);
+      return;
+    }
+
+    if (option.equals("1")) {
+      completeAssignmentMenu(student);
+      return;
+    } else if (option.equals("2")) {
+      // filterAssignments(sc, student);
+      return;
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    viewAssignmentsMenu(student);
+  }
 
   // Menu 5: Student - Complete Assignment
+  public static void completeAssignmentMenu(Student student) {
+    ArrayList<StudentAssignment> assignments = student.getAssignments(true);
+    int numOfAssignments = assignments.size();
+    String[] titles = { "=== Complete an Assignment ===", "Which Assignment do you want to complete? \n" };
+    String[] options;
+
+    if (numOfAssignments > 0) {
+      options = new String[numOfAssignments];
+      // Add assignments to titles
+      for (int i = 0; i < numOfAssignments; i++) {
+        StudentAssignment assignment = assignments.get(i);
+        Assignment assignmentInfo = assignment.getAssignmentInfo();
+        Course course = assignmentInfo.getCourse();
+        options[i] = ("\n" + (i + 1) + ". " + course.getName() + ": " + assignmentInfo.getName()
+            + "\n - Due Date: " + assignmentInfo.getDueDate());
+      }
+    } else {
+      options = new String[1];
+      options[0] = "No assignments to complete!";
+    }
+
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+    // Get Option
+    String option = Main.sc.nextLine();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, numOfAssignments > 0 ? "int" : "string", options.length);
+    if (!isValid) {
+      System.out.println(Main.DEFAULT_ERROR_PROMPT);
+      completeAssignmentMenu(student);
+      return;
+    }
+
+    // Submit Assignment
+    if (numOfAssignments > 0) {
+      int assignmentIndex = Integer.parseInt(option) - 1;
+      StudentAssignment submittedAssignment = assignments.get(assignmentIndex);
+      if (submittedAssignment != null) {
+        student.completeAssignment(submittedAssignment);
+
+        // Print Success Message
+        Assignment submittedAssignmentInfo = submittedAssignment.getAssignmentInfo();
+        Course submittedAssignmentCourse = submittedAssignmentInfo.getCourse();
+        System.out.println("\n(" + submittedAssignmentCourse.getName() + "): " + submittedAssignmentInfo.getName()
+            + " submitted successfully!");
+
+        viewAssignmentsMenu(student);
+        return;
+      }
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    completeAssignmentMenu(student);
+  }
 }
