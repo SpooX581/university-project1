@@ -35,10 +35,10 @@ public class Professor extends Staff {
             courses.add(course);
     }
 
-    public Assignment addAssignment(Course course, String title, LocalDate dueDate, double maxScore) {
+    public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore) {
         if (courses.contains(course)) {
             // Automatically calls course.addAssignment
-            Assignment newAssignment = new Assignment(title, dueDate, maxScore, course);
+            Assignment newAssignment = new Assignment(name, dueDate, maxScore, course);
             return newAssignment;
         }
 

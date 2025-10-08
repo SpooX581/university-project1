@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.time.LocalDate;
 import com.google.gson.*;
 import helpers.LocalDateAdapter;
+import java.util.HashMap;
 
 public class Main {
     // Constants
@@ -29,6 +30,18 @@ public class Main {
         }
         if (prompt != null)
             System.out.println(prompt);
+    }
+
+    // Add format info
+    public static String formatInfo(int index, String title, HashMap<String, String> info) {
+        String str = "\n" + (index + 1) + ". " + title + "\n";
+        if (info != null) {
+            for (String key : info.keySet()) {
+                str += "  -" + key + ": " + info.get(key) + "\n";
+            }
+        }
+
+        return str;
     }
 
     // Validate Input

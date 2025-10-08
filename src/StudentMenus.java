@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 
 public class StudentMenus {
   // Helper Methods
@@ -93,17 +94,30 @@ public class StudentMenus {
       Course courseFilter, LocalDate dueDateFilter) {
     ArrayList<StudentAssignment> assignments = filteredAssignments != null ? filteredAssignments
         : student.getAssignments();
+    int numOfAssignments = assignments.size();
     String[] titles = { "=== View Assignments ===",
         getAssignmentsTitle(student, courseFilter, dueDateFilter),
         "What do you want to do? \n", };
 
     // Add assignments to titles
-    for (StudentAssignment assignment : assignments) {
-      Assignment assignmentInfo = assignment.getAssignmentInfo();
-      Course course = assignmentInfo.getCourse();
-      titles[1] += ("\n(" + course.getName() + "): " + assignmentInfo.getName() + "\n - Submitted: "
-          + assignment.isSubmitted() + "\n - Grade: " + assignment.getGrade() + "\n - Due Date: "
-          + assignmentInfo.getDueDate() + "\n");
+    if (numOfAssignments > 0) {
+      for (int i = 0; i < numOfAssignments; i++) {
+        StudentAssignment assignment = assignments.get(i);
+        Assignment assignmentInfo = assignment.getAssignmentInfo();
+        String title = assignmentInfo.getName();
+        HashMap<String, String> info = new HashMap<String, String>();
+
+        // Add assignment info
+        info.put("Submitted", assignment.isSubmitted() ? "Yes" : "No");
+        info.put("Graded", assignment.isGraded() ? "Yes" : "No");
+        info.put("Grade", assignment.getGrade() * assignmentInfo.getMaxScore() + " / " + assignmentInfo.getMaxScore());
+        info.put("Due Date",
+            assignmentInfo.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+
+        titles[1] += Main.formatInfo(i, title, info);
+      }
+    } else {
+      titles[1] = "No assignments to view!";
     }
 
     String[] options = { "1. Complete an Assignment", "2. Filter Assignments", };
@@ -155,6 +169,7 @@ public class StudentMenus {
     };
     String[] options;
 
+    // Add assignments to options
     if (numOfAssignments > 0) {
       options = new String[numOfAssignments];
       // Add assignments to titles
@@ -246,6 +261,8 @@ public class StudentMenus {
     ArrayList<Course> courses = student.getCourses();
     int numOfCourses = courses.size();
     String[] options;
+
+    // Add Courses to options
     if (numOfCourses > 0) {
       options = new String[numOfCourses];
       for (int i = 0; i < numOfCourses; i++) {
@@ -256,6 +273,7 @@ public class StudentMenus {
       options = new String[1];
       options[0] = "No courses to filter by!";
     }
+
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
