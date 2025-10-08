@@ -10,8 +10,8 @@ public class DepartmentHead extends Staff implements DepartmentManager {
     this.department = department;
   }
 
-  public DepartmentHead(String name, Department department) {
-    super(name, 2);
+  public DepartmentHead(String name, Department department, String staffID) {
+    super(name, 2, staffID);
     this.department = department;
   }
 

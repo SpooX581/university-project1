@@ -5,9 +5,11 @@ public class University {
     private List<Department> departments;
     private String location;
     private double rating;
-    private List<Professor> professors;
     private List<Course> courses;
     private List<Student> students;
+    private List<Professor> professors;
+    private List<DepartmentHead> departmentHeads;
+    private President president;
 
     public University(String name, String location, double rating) {
         this.name = name;
@@ -15,6 +17,8 @@ public class University {
         this.rating = rating;
         this.departments = new ArrayList<>();
         this.professors = new ArrayList<>();
+        this.departmentHeads = new ArrayList<>();
+        this.president = null;
         this.courses = new ArrayList<>();
         this.students = new ArrayList<>();
     }
@@ -56,6 +60,38 @@ public class University {
             departments.add(department);
 
         // THROW EXCEPTION: ALREADY ADDED DEPARTMENT
+    }
+
+    // Check staff ID
+    public Staff checkStaffID(String staffID, int role) {
+        if (role == 1) {
+            for (Professor professor : professors) {
+                if (professor.getStaffID().equals(staffID)) {
+                    return professor;
+                }
+            }
+        } else if (role == 2) {
+            for (DepartmentHead departmentHead : departmentHeads) {
+                if (departmentHead.getStaffID().equals(staffID)) {
+                    return departmentHead;
+                }
+            }
+        } else if (role == 3) {
+            if (president.getStaffID().equals(staffID)) {
+                return president;
+            }
+        }
+
+        return null;
+    }
+
+    // President
+    public President getPresident() {
+        return president;
+    }
+
+    public void setPresident(President president) {
+        this.president = president;
     }
 
     // Professors

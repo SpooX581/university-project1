@@ -4,19 +4,19 @@ public class StudentMenus {
   // Menu 2: Student Log in
   public static void studentLoginMenu() {
     // Print Texts
-    String[] titles = { "===Student Log in===" };
-    Main.printOptions(titles, null, "Enter your 9-digit Student ID (or EXIT to exit program): ");
+    String[] titles = { "=== Student Login ===" };
+    Main.printOptions(titles, null, "Enter your 9-digit Student ID (EXIT to exit program): ");
 
     // Get Option
-    String studentId = Main.sc.nextLine();
+    String studentID = Main.sc.nextLine();
 
     // Check if the program should exit
-    boolean shouldContinue = Main.checkMenuOption(studentId, false);
+    boolean shouldContinue = Main.checkMenuOption(studentID, false);
     if (!shouldContinue)
       return;
 
     // Validate Input
-    boolean isValid = Main.validateInput(studentId, "string", 0);
+    boolean isValid = Main.validateInput(studentID, "string", 0);
     if (!isValid) {
       System.out.println("ERROR: Please enter a valid Student ID!");
       studentLoginMenu();
@@ -24,17 +24,17 @@ public class StudentMenus {
     }
 
     // Check if Student ID is 9 digits
-    if (studentId.length() != 9) {
+    if (studentID.length() != 9) {
       System.out.println("ERROR: Student ID must be 9 digits!");
       studentLoginMenu();
       return;
     }
 
     // Check Student ID
-    Student student = Main.university.checkStudentID(studentId);
+    Student student = Main.university.checkStudentID(studentID);
     if (student != null) {
       System.out.println("Login successful!");
-      System.out.println("Student ID: " + studentId);
+      System.out.println("Student - Name: " + student.getName() + " - Student ID: " + studentID);
       studentMainMenu(student);
       return;
     }

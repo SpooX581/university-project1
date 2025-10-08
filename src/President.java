@@ -1,18 +1,21 @@
 public class President extends Staff implements DepartmentManager {
   private University university;
 
+  // Constructor
+  public President(String name, String staffID, University university) {
+    super(name, 3, staffID);
+    this.university = university;
+
+    if (university != null)
+      university.setPresident(this);
+  }
+
   // Getters & Setters
   public University getUniversity() {
     return this.university;
   }
 
   public void setUniversity(University university) {
-    this.university = university;
-  }
-
-  // Constructor
-  public President(String name, University university) {
-    super(name, 1);
     this.university = university;
   }
 

@@ -13,7 +13,6 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
-    public static StudentMenus studentMenus;
 
     public static void printOptions(String[] titles, String[] options, String prompt) {
         System.out.println();
@@ -92,10 +91,10 @@ public class Main {
         }
 
         if (option.equals("1")) {
-            System.out.println("Staff Login");
+            StaffMenu.staffOptionsMenu();
             return;
         } else if (option.equals("2")) {
-            studentMenus.studentLoginMenu();
+            StudentMenus.studentLoginMenu();
             return;
         } else if (option.equals("3")) {
             System.out.println("Create a new account");
@@ -110,19 +109,19 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         sc = scanner;
 
-        // StudentMenus
-        studentMenus = new StudentMenus();
-
         // University
         University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
         university = SJSU;
+
+        // President
+        President president = new President("Brock Purdy", "090909090", SJSU);
 
         // Department
         Department CSDept = new Department("Computer Science Department");
         SJSU.addDepartment(CSDept);
 
         // Professor
-        Professor prof = new Professor("Telvin Zhong", CSDept);
+        Professor prof = new Professor("Telvin Zhong", CSDept, "151515151");
         SJSU.addProfessor(prof);
 
         // Course
