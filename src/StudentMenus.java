@@ -104,7 +104,7 @@ public class StudentMenus {
       for (int i = 0; i < numOfAssignments; i++) {
         StudentAssignment assignment = assignments.get(i);
         Assignment assignmentInfo = assignment.getAssignmentInfo();
-        String title = assignmentInfo.getName();
+        String title = assignmentInfo.getName() + " (" + assignmentInfo.getCourse().getName() + ")";
         HashMap<String, String> info = new HashMap<String, String>();
 
         // Add assignment info
@@ -265,10 +265,7 @@ public class StudentMenus {
     // Add Courses to options
     if (numOfCourses > 0) {
       options = new String[numOfCourses];
-      for (int i = 0; i < numOfCourses; i++) {
-        Course course = courses.get(i);
-        options[i] = ((i + 1) + ". " + course.getName());
-      }
+      Main.addCourseOptions(options, courses);
     } else {
       options = new String[1];
       options[0] = "No courses to filter by!";

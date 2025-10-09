@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import com.google.gson.*;
 import helpers.LocalDateAdapter;
 import java.util.HashMap;
+import java.util.ArrayList;
 
 public class Main {
     // Constants
@@ -14,6 +15,27 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
+
+    // Add Students to Options
+    public static void addStudentOptions(String[] options, ArrayList<Student> students) {
+        for (int i = 0; i < students.size(); i++) {
+            options[i] = ((i + 1) + ". " + students.get(i).getName());
+        }
+    }
+
+    // Add Courses to Options
+    public static void addCourseOptions(String[] options, ArrayList<Course> courses) {
+        for (int i = 0; i < courses.size(); i++) {
+            options[i] = ((i + 1) + ". " + courses.get(i).getName());
+        }
+    }
+
+    // Add Assignments to Options
+    public static void addAssignmentOptions(String[] options, ArrayList<Assignment> assignments) {
+        for (int i = 0; i < assignments.size(); i++) {
+            options[i] = ((i + 1) + ". " + assignments.get(i).getName());
+        }
+    }
 
     // Print Texts for UI
     public static void printOptions(String[] titles, String[] options, String prompt) {
