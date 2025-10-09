@@ -208,6 +208,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to add!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -253,6 +256,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to remove!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
