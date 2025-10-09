@@ -15,6 +15,7 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
+    public static String[] menuInput;
 
     // Add Students to Options
     public static void addStudentOptions(String[] options, ArrayList<Student> students) {
@@ -115,7 +116,8 @@ public class Main {
         printOptions(titles, options, START_PROMPT);
 
         // Get Option
-        String option = sc.nextLine();
+        String option = sc.next(); // 1::1::5::2::1
+        // menuInput = option.split("::");
         boolean shouldContinue = checkMenuOption(option, false);
         if (!shouldContinue)
             return;

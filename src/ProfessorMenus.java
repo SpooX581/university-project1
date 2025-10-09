@@ -12,7 +12,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -48,7 +48,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, null, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -81,7 +81,7 @@ public class ProfessorMenus extends StaffMenu {
         "\nWhat course do you want to manage? (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -114,7 +114,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -163,7 +163,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -213,7 +213,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -258,7 +258,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -280,6 +280,9 @@ public class ProfessorMenus extends StaffMenu {
         courseStudentsMenu(professor, course);
         return;
       }
+    }
+    else{
+
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -314,7 +317,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -346,7 +349,7 @@ public class ProfessorMenus extends StaffMenu {
   // System.out.println("EXIT: To exit the program");
   // System.out.println("MAIN: To go to the main menu");
 
-  // String input = sc.nextLine();
+  // String input = sc.next();
   // if (input.equalsIgnoreCase("EXIT")) {
   // System.out.println("Goodbye!");
   // return;
@@ -367,7 +370,7 @@ public class ProfessorMenus extends StaffMenu {
   // System.out.println("EXIT: To exit the program");
   // System.out.println("MAIN: To go to the main menu");
 
-  // String input = sc.nextLine();
+  // String input = sc.next();
   // if (input.equalsIgnoreCase("EXIT")) {
   // System.out.println("Goodbye!");
   // return;
@@ -397,7 +400,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -431,7 +434,7 @@ public class ProfessorMenus extends StaffMenu {
   // System.out.println("(Display all the NOT graded assignments for this
   // course)");
 
-  // String input = sc.nextLine();
+  // String input = sc.next();
   // if (input.equalsIgnoreCase("EXIT")) {
   // System.out.println("Goodbye!");
   // return;
@@ -456,7 +459,7 @@ public class ProfessorMenus extends StaffMenu {
   // System.out.println("EXIT: To exit the program");
   // System.out.println("MAIN: To go to the main menu");
 
-  // String input = sc.nextLine();
+  // String input = sc.next();
   // if (input.equalsIgnoreCase("EXIT")) {
   // System.out.println("Goodbye!");
   // return;

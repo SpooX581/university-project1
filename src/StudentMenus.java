@@ -20,7 +20,7 @@ public class StudentMenus {
     Main.printOptions(titles, null, "Enter your 9-digit Student ID (EXIT to exit program): ");
 
     // Get Option
-    String studentID = Main.sc.nextLine();
+    String studentID = Main.sc.next();
 
     // Check if the program should exit
     boolean shouldContinue = Main.checkMenuOption(studentID, false);
@@ -62,7 +62,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -124,7 +124,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -188,7 +188,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -228,7 +228,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;
@@ -274,7 +274,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;

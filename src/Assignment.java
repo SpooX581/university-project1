@@ -9,6 +9,7 @@ public class Assignment {
     private LocalDate dueDate;
     private double maxScore;
 
+    // Constructor
     public Assignment(String name, LocalDate dueDate, double maxScore, Course course) {
         this.assignmentID = UUID.randomUUID();
         this.course = course;
@@ -20,6 +21,7 @@ public class Assignment {
             course.addAssignment(this);
     }
 
+    // Getters & Setter
     // Assignment ID
     public UUID getAssignmentID() {
         return assignmentID;
