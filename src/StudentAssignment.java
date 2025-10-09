@@ -3,7 +3,7 @@ import java.util.UUID;
 public class StudentAssignment {
   private UUID studentAssignmentID;
   private Assignment assignmentInfo;
-  private int grade; // Decimal: 0.5 = 50%, 0.9 = 90%, etc. (Percentage of assignmentInfo.maxScore)
+  private double grade;
   private boolean submitted;
   private boolean graded;
 
@@ -21,11 +21,11 @@ public class StudentAssignment {
   }
 
   // Grade
-  public int getGrade() {
+  public double getGrade() {
     return grade;
   }
 
-  public void setGrade(int grade) {
+  public void setGrade(double grade) {
     this.grade = grade;
   }
 
