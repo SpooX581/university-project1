@@ -58,7 +58,7 @@ public class StudentMenus {
   public static void studentMainMenu(Student student) {
     // Print Texts
     String[] titles = { "Hi " + student.getName() + "!", "What do you want to do?" };
-    String[] options = { "1. View Assignments", "2. View Courses", "3. View Schedule" };
+    String[] options = { "1. View Assignments", "2. View Courses"};
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
@@ -79,9 +79,6 @@ public class StudentMenus {
       return;
     } else if (option.equals("2")) {
       // viewCourses(student);
-      return;
-    } else if (option.equals("3")) {
-      // viewSchedule(student);
       return;
     }
 
