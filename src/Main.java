@@ -197,5 +197,7 @@ public class Main {
         }
 
         mainMenu();
+
+        sc.close();
     }
 }

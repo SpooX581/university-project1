@@ -80,14 +80,20 @@ public class Professor extends Staff {
         // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
     }
 
-    // public void assignGrade(Student student, Course courseOfStudent, String grade) {
-    //     if (this.courses.contains(courseOfStudent)) {
-    //         student.addGrade(courseOfStudent, grade);
-    //         System.out.println("Grade assigned: " + grade + " to " + student.getName() +
-    //         " for course "
-    //         + courseOfStudent.getCourseName());
-    //     }
-    // }
+    public void assignGrade(Student student, Assignment assignment, double grade) {
+        Course course = assignment.getCourse();
+        if (this.courses.contains(course)) {
+            ArrayList<StudentAssignment> studentAssignments = student.getAssignments(course);
+            for (StudentAssignment a : studentAssignments){
+                if (a.getAssignmentInfo().equals(assignment) && !a.isGraded()){
+                    a.setGrade(grade);
+                    a.setGraded(true);
+                    System.out.println("Assigned grade of " + grade + " to " + student.getName() + "'s " + assignment.getName());
+                    return;
+                }
+            }
+        }
+    }
 
     // public void addCourse(Course course, Professor professor) {
     // if (!coursesTaught.contains(course)) {
