@@ -416,8 +416,6 @@ public class ProfessorMenus extends StaffMenu {
       if (assignment != null) {
         professor.removeAssignment(course, assignment);
         System.out.println("Assignment removed from course successfully!");
-        courseAssignmentsMenu(professor, course);
-        return;
       }
     }
 
