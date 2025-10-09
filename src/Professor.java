@@ -35,10 +35,10 @@ public class Professor extends Staff {
             courses.add(course);
     }
 
-    public Assignment addAssignment(Course course, String title, LocalDate dueDate, double maxScore) {
+    public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore) {
         if (courses.contains(course)) {
             // Automatically calls course.addAssignment
-            Assignment newAssignment = new Assignment(title, dueDate, maxScore, course);
+            Assignment newAssignment = new Assignment(name, dueDate, maxScore, course);
             return newAssignment;
         }
 
@@ -62,6 +62,20 @@ public class Professor extends Staff {
     public void removeAssignment(Course course, Assignment assignment) {
         if (courses.contains(course))
             course.removeAssignment(assignment);
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+    }
+
+    public void addStudent(Course course, Student student) {
+        if (courses.contains(course))
+            course.addStudent(student);
+
+        // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
+    }
+
+    public void removeStudent(Course course, Student student) {
+        if (courses.contains(course))
+            course.removeStudent(student);
 
         // THROW EXCEPTION: PROFESSOR DOES NOT TEACH THIS COURSE
     }
