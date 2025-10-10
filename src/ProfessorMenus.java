@@ -208,6 +208,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to add!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -253,6 +256,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to remove!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -398,6 +404,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to remove!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseAssignmentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -422,6 +431,8 @@ public class ProfessorMenus extends StaffMenu {
       if (assignment != null) {
         professor.removeAssignment(course, assignment);
         System.out.println("Assignment removed from course successfully!");
+        courseAssignmentsMenu(professor, course);
+        return;
       }
     }
 
@@ -442,6 +453,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to grade!";
+      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      courseAssignmentsMenu(professor, course);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
