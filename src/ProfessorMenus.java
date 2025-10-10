@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.time.LocalDate;
 
 public class ProfessorMenus extends StaffMenu {
 
@@ -336,7 +337,7 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     if (option.equals("1")) {
-      // addAssignmentMenu(professor, course);
+      createAssignmentNameMenu(professor, course);
       return;
     } else if (option.equals("2")) {
       removeAssignmentMenu(professor, course);
@@ -350,47 +351,126 @@ public class ProfessorMenus extends StaffMenu {
     courseAssignmentsMenu(professor, course);
   }
 
-  // public static void professorAddAssignmentPart1() {
-  // Scanner sc = new Scanner(System.in);
+  public static void createAssignmentNameMenu(Professor professor, Course course) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===", };
+    Main.printOptions(titles, null,
+        "Enter a name for the assignment (MAIN to go to main menu, EXIT to exit program): ");
 
-  // System.out.println("===Professor - Add Assignment (Part 1)===");
-  // System.out.println("Enter the name of the assignment:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
 
-  // String input = sc.next();
-  // if (input.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // return;
-  // } else if (input.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Assignment name set: " + input);
-  // professorAddAssignmentPart2();
-  // }
-  // }
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // public static void professorAddAssignmentPart2() {
-  // Scanner sc = new Scanner(System.in);
+    // Validate Assignment Name
+    if (option.length() < 3) {
+      System.out.println("\nERROR: Assignment name must be at least 3 characters long!");
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // System.out.println("===Professor - Add Assignment (Part 2)===");
-  // System.out.println("Enter the due date:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    if (option.length() > 20) {
+      System.out.println("\nERROR: Assignment name must be less than 20 characters long!");
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // String input = sc.next();
-  // if (input.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // return;
-  // } else if (input.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Assignment due date set: " + input);
-  // System.out.println("Assignment added successfully!");
-  // }
-  // }
+    // Go to max score menu
+    inputMaxScoreMenu(professor, course, option);
+  }
+
+  public static void inputMaxScoreMenu(Professor professor, Course course, String assignmentName) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
+        "\nAssignment Name: " + assignmentName + "\n" };
+    Main.printOptions(titles, null,
+        "Enter a max score (0-100) for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    // Validate Max Score
+    double maxScore = Double.parseDouble(option);
+    if (maxScore < 0) {
+      System.out.println("\nERROR: Max score must be at least 0!");
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    if (maxScore > 100) {
+      System.out.println("\nERROR: Max score must be less than 100!");
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    // Go to due date menu
+    inputDueDateMenu(professor, course, assignmentName, maxScore);
+  }
+
+  public static void inputDueDateMenu(Professor professor, Course course, String assignmentName, double maxScore) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
+        "\nAssignment Name: " + assignmentName,
+        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD" };
+    Main.printOptions(titles, null,
+        "Enter a due date for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    // Validate the Due Date format
+    if (!option.matches("\\d{4}-\\d{2}-\\d{2}")) {
+      System.out.println("\nERROR: Due date must be in the format of YYYY-MM-DD!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Validate that the due date is in the future
+    LocalDate dueDate = LocalDate.parse(option);
+    if (dueDate.isBefore(LocalDate.now())) {
+      System.out.println("\nERROR: Due date must be in the future!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Validate that the due date is within 60 days
+    if (dueDate.isAfter(LocalDate.now().plusDays(60))) {
+      System.out.println("\nERROR: Due date must be within 60 days!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Add Assignment
+    professor.addAssignment(course, assignmentName, dueDate, maxScore);
+    System.out.println("Assignment added successfully!");
+    courseAssignmentsMenu(professor, course);
+    return;
+  }
 
   public static void removeAssignmentMenu(Professor professor, Course course) {
     String[] titles = { "=== Professor - Remove Assignment (" + course.getName() + ") ===",
