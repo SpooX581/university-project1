@@ -84,11 +84,12 @@ public class Professor extends Staff {
         Course course = assignment.getCourse();
         if (this.courses.contains(course)) {
             ArrayList<StudentAssignment> studentAssignments = student.getAssignments(course);
-            for (StudentAssignment a : studentAssignments){
-                if (a.getAssignmentInfo().equals(assignment) && !a.isGraded()){
+            for (StudentAssignment a : studentAssignments) {
+                if (a.getAssignmentInfo().equals(assignment) && !a.isGraded()) {
                     a.setGrade(grade);
                     a.setGraded(true);
-                    System.out.println("Assigned grade of " + grade + " to " + student.getName() + "'s " + assignment.getName());
+                    System.out.println(
+                            "Assigned grade of " + grade + " to " + student.getName() + "'s " + assignment.getName());
                     return;
                 }
             }

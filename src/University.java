@@ -106,6 +106,18 @@ public class University {
         // THROW EXCEPTION: ALREADY ADDED PROFESSOR
     }
 
+    // Department Heads
+    public List<DepartmentHead> getDepartmentHeads() {
+        return departmentHeads;
+    }
+
+    public void addDepartmentHead(DepartmentHead departmentHead) {
+        if (!departmentHeads.contains(departmentHead))
+            departmentHeads.add(departmentHead);
+
+        // THROW EXCEPTION: ALREADY ADDED DEPARTMENT HEAD
+    }
+
     // Courses
     public List<Course> getCourses() {
         return this.courses;
@@ -139,63 +151,6 @@ public class University {
 
         return null;
     }
-
-    // university - department - course - Professor
-    // public boolean checkProfessorExist(UUID ProfessorID) {
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // for (Professor prof : cou.getProfessors()) {
-    // if (prof.getId().equals(ProfessorID)) {
-    // return true;
-    // }
-    // }
-    // }
-    // }
-    // return false;
-    // }
-
-    // public boolean checkDepartmentExist(UUID departmentID) {
-    // for (Department dep : departments) {
-    // if (dep.getId().equals(departmentID)) {
-    // return true;
-    // }
-    // }
-    // return false;
-    // }
-
-    // public boolean checkCourseExist(UUID courseID) {
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // if (cou.getId().equals(courseID)) {
-    // return true;
-    // }
-    // }
-    // }
-    // return false;
-    // }
-
-    // getALL
-    // public List<Professor> getAllProfessors() {
-    // List<Professor> allProfessors = new ArrayList<>();
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // for (Professor prof : cou.getProfessors()) {
-    // allProfessors.add(prof);
-    // }
-    // }
-    // }
-    // return allProfessors;
-    // }
-
-    // public List<Course> getAllCourses() {
-    // List<Course> allCourses = new ArrayList<>();
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // allCourses.add(cou);
-    // }
-    // return allCourses;
-    // }
-    // }
 
     @Override
     public String toString() {

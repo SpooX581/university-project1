@@ -72,6 +72,24 @@ public class Course {
         }
     }
 
+    public ArrayList<Student> getNotGradedStudents(Assignment assignment) {
+        if (assignments.contains(assignment)) {
+            ArrayList<Student> notGradedStudents = new ArrayList<Student>();
+            for (Student s : students) {
+                for (StudentAssignment studentAssignment : s.getAssignments()) {
+                    if (studentAssignment.getAssignmentInfo().equals(assignment) && !studentAssignment.isGraded()) {
+                        notGradedStudents.add(s);
+                    }
+                }
+            }
+
+            return notGradedStudents;
+        }
+
+        // THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
+        return null;
+    }
+
     // Assignments
     public ArrayList<Assignment> getAssignments() {
         return assignments;
