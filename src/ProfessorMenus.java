@@ -406,21 +406,27 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Validate Max Score
-    double maxScore = Double.parseDouble(option);
-    if (maxScore < 0) {
-      System.out.println("\nERROR: Max score must be at least 0!");
+    try {
+      double maxScore = Double.parseDouble(option);
+      if (maxScore < 0) {
+        System.out.println("\nERROR: Max score must be at least 0!");
+        inputMaxScoreMenu(professor, course, assignmentName);
+        return;
+      }
+
+      if (maxScore > 100) {
+        System.out.println("\nERROR: Max score must be less than 100!");
+        inputMaxScoreMenu(professor, course, assignmentName);
+        return;
+      }
+
+      // Go to due date menu
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+    } catch (NumberFormatException e) {
+      System.out.println("\nERROR: Max score must be a number!");
       inputMaxScoreMenu(professor, course, assignmentName);
       return;
     }
-
-    if (maxScore > 100) {
-      System.out.println("\nERROR: Max score must be less than 100!");
-      inputMaxScoreMenu(professor, course, assignmentName);
-      return;
-    }
-
-    // Go to due date menu
-    inputDueDateMenu(professor, course, assignmentName, maxScore);
   }
 
   public static void inputDueDateMenu(Professor professor, Course course, String assignmentName, double maxScore) {
