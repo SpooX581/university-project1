@@ -44,7 +44,7 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== View Department ===", "Here is your department: \n",
         "Department Name: " + department.getName() + "\n",
         "Department Head: " + department.getDepartmentHead().getName() + "\n",
-        "Number of Professors: " + department.getProfessors().size()};
+        "Number of Professors: " + department.getProfessors().size() };
 
     Main.printOptions(titles, null, Main.MAIN_PROMPT);
 

@@ -49,7 +49,7 @@ public class PresidentMenu {
     // menu 2: view department
     public static void viewDepartmentsMenu(President president) {
         String[] titles = { "=== View Department ===",
-                "Here are your departments:\n"};
+                "Here are your departments:\n" };
 
         List<Department> departments = president.getUniversity().getDepartments();
         int numOfDepartments = departments.size();
@@ -59,9 +59,9 @@ public class PresidentMenu {
             for (int i = 0; i < numOfDepartments; i++) {
                 Department d = departments.get(i);
                 String title = d.getName() + "\n" +
-                               "Department Head: " + d.getDepartmentHead().getName() + "\n" +
-                               "Number of Professors: " + d.getProfessors().size() + "\n" +
-                               "Number of Courses: " + d.getCourses().size() + "\n";
+                        "Department Head: " + d.getDepartmentHead().getName() + "\n" +
+                        "Number of Professors: " + d.getProfessors().size() + "\n" +
+                        "Number of Courses: " + d.getCourses().size() + "\n";
 
                 titles[1] += Main.formatInfo(i, title, null);
             }

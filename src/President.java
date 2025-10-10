@@ -1,4 +1,4 @@
-public class President extends Staff implements DepartmentManager {
+public class President extends Staff implements ProfessorManager {
   private University university;
 
   // Constructor
@@ -21,23 +21,25 @@ public class President extends Staff implements DepartmentManager {
 
   // DepartmkentManager Interface methods
   @Override
-  public void addProfessor(Department department, Professor professor) {
-    // IMPLEMENT LATER
+  public void addProfessor(Professor professor) {
+    Department department = professor.getDepartment();
+    department.addProfessor(professor);
   }
 
   @Override
-  public void removeProfessor(Department department, Professor professor) {
-    // IMPLEMENT LATER
+  public void removeProfessor(Professor professor) {
+    Department department = professor.getDepartment();
+    department.removeProfessor(professor);
   }
 
-  @Override
-  public void addCourse(Department department, Course course) {
-    // IMPLEMENT LATER
+  public void addCourse(Course course) {
+    Department courseDepartment = course.getProfessor().getDepartment();
+    courseDepartment.addCourse(course);
   }
 
-  @Override
-  public void removeCourse(Department department, Course course) {
-    // IMPLEMENT LATER
+  public void removeCourse(Course course) {
+    Department courseDepartment = course.getProfessor().getDepartment();
+    courseDepartment.removeCourse(course);
   }
 
   @Override

@@ -3,7 +3,7 @@ public class StaffMenu {
   public static void staffOptionsMenu() {
     String[] titles = { "=== Staff Options ===" };
     String[] options = { "1. Professor", "2. Department Head", "3. President" };
-    Main.printOptions(titles, options, "What is your role? (EXIT to exit program): ");
+    Main.printOptions(titles, options, "What is your role? (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
     String option = Main.sc.next();
@@ -34,13 +34,13 @@ public class StaffMenu {
   public static void staffLoginMenu(int role) {
     String roleTitle = role == 1 ? "Professor" : role == 2 ? "Department Head" : "President";
     String[] titles = { "=== Staff Login (" + roleTitle + ") ===" };
-    Main.printOptions(titles, null, "Enter your 9-digit Staff ID (EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter your 9-digit Staff ID (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
     String staffID = Main.sc.next();
 
     // Check if the program should exit
-    boolean shouldContinue = Main.checkMenuOption(staffID, false);
+    boolean shouldContinue = Main.checkMenuOption(staffID, true);
     if (!shouldContinue)
       return;
 
@@ -66,13 +66,12 @@ public class StaffMenu {
 
       if (role == 1) {
         ProfessorMenus.professorMainMenu((Professor) staff);
-      }
-      else if (role == 2) {
+      } else if (role == 2) {
         DepartmentHeadMenu.departmentHeadMainMenu((DepartmentHead) staff);
-      }
-      else if (role == 3) {
+      } else if (role == 3) {
         PresidentMenu.presidentMainMenu((President) staff);
       }
+
       return;
     }
 
