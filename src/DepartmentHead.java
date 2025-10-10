@@ -1,17 +1,21 @@
 public class DepartmentHead extends Staff implements DepartmentManager {
   private Department department;
 
+  // Constructor
+  public DepartmentHead(String name, Department department, String staffID) {
+    super(name, 2, staffID);
+    this.department = department;
+
+    if (department != null)
+      department.setDepartmentHead(this);
+  }
+
   // Getters & Setters
   public Department getDepartment() {
     return this.department;
   }
 
   public void setDepartment(Department department) {
-    this.department = department;
-  }
-
-  public DepartmentHead(String name, Department department, String staffID) {
-    super(name, 2, staffID);
     this.department = department;
   }
 

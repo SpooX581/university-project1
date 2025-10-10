@@ -5,11 +5,13 @@ public class Department {
     private UUID departmentID;
     private String name;
     private ArrayList<Professor> professors;
+    private DepartmentHead departmentHead;
 
     public Department(String name) {
         this.departmentID = UUID.randomUUID();
         this.name = name;
         this.professors = new ArrayList<Professor>();
+        this.departmentHead = null;
     }
 
     // Department ID
@@ -24,6 +26,18 @@ public class Department {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public DepartmentHead getDepartmentHead() {
+        return departmentHead;
+    }
+
+    public void setDepartmentHead(DepartmentHead departmentHead) {
+        this.departmentHead = departmentHead;
+    }
+
+    public int getNumberOfProfessors() {
+        return professors.size();
     }
 
     // Methods

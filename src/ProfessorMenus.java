@@ -40,11 +40,11 @@ public class ProfessorMenus extends StaffMenu {
   // Menu 2: View Department
   public static void viewDepartmentMenu(Professor professor) {
     // Print Texts
-    String[] titles = { "=== View Department ===", "Here is your department: \n", };
     Department department = professor.getDepartment();
-    titles[1] += ("Name: " + department.getName() + "\n");
-
-    // ADD MORE DEPARTMENT INFO LATER
+    String[] titles = { "=== View Department ===", "Here is your department: \n",
+        "Department Name: " + department.getName() + "\n",
+        "Department Head: " + department.getDepartmentHead().getName() + "\n",
+        "Number of Professors: " + department.getNumberOfProfessors() };
 
     Main.printOptions(titles, null, Main.MAIN_PROMPT);
 

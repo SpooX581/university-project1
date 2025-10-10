@@ -159,6 +159,10 @@ public class Main {
         Department CSDept = new Department("Computer Science Department");
         SJSU.addDepartment(CSDept);
 
+        // Department Head
+        DepartmentHead deptHead = new DepartmentHead("Fred Warner", CSDept, "545454545");
+        SJSU.addDepartmentHead(deptHead);
+
         // Professor
         Professor prof = new Professor("Telvin Zhong", CSDept, "151515151");
         SJSU.addProfessor(prof);
