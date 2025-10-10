@@ -116,8 +116,7 @@ public class Main {
         printOptions(titles, options, START_PROMPT);
 
         // Get Option
-        String option = sc.next(); // 1::1::5::2::1
-        // menuInput = option.split("::");
+        String option = sc.next();
         boolean shouldContinue = checkMenuOption(option, false);
         if (!shouldContinue)
             return;

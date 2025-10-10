@@ -59,7 +59,12 @@ public class StudentMenus {
   // Menu 3: Student Main Menu
   public static void studentMainMenu(Student student) {
     // Print Texts
-    String[] titles = { "Hi " + student.getName() + "!", "What do you want to do?" };
+    String[] titles = { "Hi " + student.getName() + "!",
+        "\n - Student ID: " + student.getStudentID(), " - GPA: " + student.calculateGPA(),
+        " - # of Courses: " + student.getCourses().size(),
+        " - # of Assignments to submit: " + student.getAssignments(true).size(),
+        " - # of Assignments submitted: " + student.getAssignments(false).size(),
+        " - # of Assignments graded: " + student.getGradedAssignments().size(), "\nWhat do you want to do?" };
     String[] options = { "1. View Assignments", "2. View Courses" };
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
