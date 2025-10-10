@@ -211,6 +211,11 @@ public class DepartmentHeadMenu extends StaffMenu {
             }
         } else {
             options = new String[] { "No professors to remove!" };
+            Main.printOptions(titles, options, null);
+
+            // Go back to manage Professors Menu
+            manageProfessorsMenu(departmentHead);
+            return;
         }
 
         Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -282,6 +287,10 @@ public class DepartmentHeadMenu extends StaffMenu {
             }
         } else {
             options = new String[] { "No courses to remove!" };
+            Main.printOptions(titles, options, null);
+
+            // Go back to manage Courses Menu
+            manageCoursesMenu(departmentHead);
             return;
         }
 

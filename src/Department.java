@@ -4,14 +4,16 @@ import java.util.UUID;
 public class Department {
     private UUID departmentID;
     private String name;
-    private ArrayList<Professor> professors;
     private DepartmentHead departmentHead;
+    private ArrayList<Professor> professors;
+    private ArrayList<Course> courses;
 
     public Department(String name) {
         this.departmentID = UUID.randomUUID();
         this.name = name;
-        this.professors = new ArrayList<Professor>();
         this.departmentHead = null;
+        this.professors = new ArrayList<Professor>();
+        this.courses = new ArrayList<Course>();
     }
 
     // Department ID
@@ -36,39 +38,51 @@ public class Department {
         this.departmentHead = departmentHead;
     }
 
-    public int getNumberOfProfessors() {
-        return professors.size();
-    }
-
-    // Methods
     public ArrayList<Professor> getProfessors() {
         return professors;
     }
 
-    public ArrayList<Course> getCourses() {
-        ArrayList<Course> allDepartmentCourses = new ArrayList<Course>();
-        for (Professor p : professors) {
-            for (Course c : p.getCourses()) {
-                allDepartmentCourses.add(c);
-            }
-        }
-
-        return allDepartmentCourses;
+    public void setProfessors(ArrayList<Professor> professors) {
+        this.professors = professors;
     }
 
-    public void addProfessor(Professor professor) {
-        if (!professors.contains(professor))
-            professors.add(professor);
+    public ArrayList<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(ArrayList<Course> courses) {
+        this.courses = courses;
+    }
+
+    // Methods
+    public void addProfessor(Professor p) {
+        if (!professors.contains(p))
+            professors.add(p);
 
         // THROW EXCEPTION: PROFESSOR ALREADY ADDED
     }
 
-    public void removeProfessor(Professor professor) {
-        if (professors.contains(professor))
-            professors.remove(professor);
+    public void removeProfessor(Professor p) {
+        if (professors.contains(p))
+            professors.remove(p);
 
         // THROW EXCEPTION: PROFESSOR NOT IN THIS DEPARTMENT
     }
+
+    public void addCourse(Course c) {
+        if (!courses.contains(c)){
+            courses.add(c);
+        }
+        // THROW EXCEPTION: PROFESSOR ALREADY ADDED
+    }
+
+    public void removeCourse(Course c) {
+        if (courses.contains(c)){
+            courses.remove(c);
+        }
+        // THROW EXCEPTION: PROFESSOR NOT IN THIS DEPARTMENT
+    }
+
 
     @Override
     public String toString() {

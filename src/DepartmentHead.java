@@ -19,25 +19,38 @@ public class DepartmentHead extends Staff implements DepartmentManager {
     this.department = department;
   }
 
+  // Methods
+  private boolean checkDepartment(Department department){
+    return this.department.equals(department);
+  }
+
   // DepartmkentManager Interface methods
   @Override
   public void addProfessor(Department department, Professor professor) {
-    // IMPLEMENT LATER
+    if (checkDepartment(department)){
+      department.addProfessor(professor);
+    }
   }
 
   @Override
   public void removeProfessor(Department department, Professor professor) {
-    // IMPLEMENT LATER
+    if (checkDepartment(department)){
+      department.removeProfessor(professor);
+    }
   }
 
   @Override
   public void addCourse(Department department, Course course) {
-    // IMPLEMENT LATER
+    if (checkDepartment(department)){
+      department.addCourse(course);
+    }
   }
 
   @Override
   public void removeCourse(Department department, Course course) {
-    // IMPLEMENT LATER
+    if (checkDepartment(department)){
+      department.removeCourse(course);
+    }
   }
 
   @Override
