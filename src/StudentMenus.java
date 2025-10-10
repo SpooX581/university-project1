@@ -85,7 +85,7 @@ public class StudentMenus {
       viewAssignmentsMenu(student, null, null, null, false);
       return;
     } else if (option.equals("2")) {
-      // viewCourses(student);
+      // viewCoursesMenu(student);
       return;
     }
 
@@ -226,6 +226,7 @@ public class StudentMenus {
     completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
   }
 
+  // Menu 6: Student - Filter Assignments
   public static void filterAssignmentsOptionsMenu(Student student) {
     String[] titles = { "=== Filter/Sort Assignments ===", "How do you want to filter/sort your assignments?" };
     String[] options = { "1. By Course", "2. By Nearest Due Date", "3. Clear Filters" };
@@ -259,7 +260,7 @@ public class StudentMenus {
     filterAssignmentsOptionsMenu(student);
   }
 
-  // Menu 6: Student - Filter Assignments by Course
+  // Menu 7: Student - Filter Assignments by Course
   public static void filterAssignmentsByCourseMenu(Student student) {
     String[] titles = { "=== Filter Assignments by Course ===", "Here are all your courses:\n" };
     ArrayList<Course> courses = student.getCourses();
@@ -303,4 +304,12 @@ public class StudentMenus {
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
     filterAssignmentsByCourseMenu(student);
   }
+
+  // Menu 8: Student - View Courses
+  // public static void viewCoursesMenu(Student student) {
+  // String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };
+  // ArrayList<Course> courses = student.getCourses();
+  // int numOfCourses = courses.size();
+  // String[] options;
+  // }
 }

@@ -6,14 +6,12 @@ public class Department {
     private String name;
     private DepartmentHead departmentHead;
     private ArrayList<Professor> professors;
-    private ArrayList<Course> courses;
 
     public Department(String name) {
         this.departmentID = UUID.randomUUID();
         this.name = name;
         this.departmentHead = null;
         this.professors = new ArrayList<Professor>();
-        this.courses = new ArrayList<Course>();
     }
 
     // Department ID
@@ -46,42 +44,37 @@ public class Department {
         this.professors = professors;
     }
 
+    // Methods
     public ArrayList<Course> getCourses() {
+        ArrayList<Course> courses = new ArrayList<Course>();
+        for (Professor professor : professors) {
+            courses.addAll(professor.getCourses());
+        }
         return courses;
     }
 
-    public void setCourses(ArrayList<Course> courses) {
-        this.courses = courses;
-    }
-
-    // Methods
     public void addProfessor(Professor p) {
         if (!professors.contains(p))
             professors.add(p);
-
-        // ! THROW EXCEPTION: PROFESSOR ALREADY ADDED
     }
 
     public void removeProfessor(Professor p) {
         if (professors.contains(p))
             professors.remove(p);
-
-        // ! THROW EXCEPTION: PROFESSOR NOT IN THIS DEPARTMENT
     }
 
     public void addCourse(Course c) {
-        if (!courses.contains(c)) {
-            courses.add(c);
+        if (!getCourses().contains(c)) {
+            Professor professor = c.getProfessor();
+            professor.addCourse(c);
         }
-
-        // ! THROW EXCEPTION: PROFESSOR ALREADY ADDED
     }
 
     public void removeCourse(Course c) {
-        if (courses.contains(c)) {
-            courses.remove(c);
+        if (getCourses().contains(c)) {
+            Professor professor = c.getProfessor();
+            professor.removeCourse(c);
         }
-        // ! THROW EXCEPTION: PROFESSOR NOT IN THIS DEPARTMENT
     }
 
     @Override

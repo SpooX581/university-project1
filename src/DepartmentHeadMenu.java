@@ -180,8 +180,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         Professor newProfessor = new Professor(name, department, staffID);
-        Main.university.addProfessor(newProfessor);
-        department.addProfessor(newProfessor); // call method
+        departmentHead.addProfessor(newProfessor);
         System.out.println("Professor " + name + " added successfully!");
 
         manageProfessorsMenu(departmentHead);
@@ -228,7 +227,7 @@ public class DepartmentHeadMenu extends StaffMenu {
             int professorIndex = Integer.parseInt(option) - 1;
             Professor professor = professors.get(professorIndex);
             if (professor != null) {
-                department.removeProfessor(professor);
+                departmentHead.removeProfessor(professor);
                 System.out.println("Professor " + professor.getName() + " removed successfully!");
             }
         } else {
@@ -256,7 +255,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         Course newCourse = new Course(courseName, null);
-        Main.university.addCourse(newCourse);
+        departmentHead.addCourse(newCourse);
 
         System.out.println("Course " + courseName + " added successfully!");
 
@@ -304,7 +303,7 @@ public class DepartmentHeadMenu extends StaffMenu {
             int courseIndex = Integer.parseInt(option) - 1;
             Course course = courses.get(courseIndex);
             if (course != null) {
-                Main.university.getCourses().remove(course);
+                departmentHead.removeCourse(course);
                 System.out.println("Course " + course.getName() + " removed successfully!");
             }
         } else {
