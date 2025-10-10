@@ -5,11 +5,13 @@ import java.util.HashMap;
 
 public class StudentMenus {
   // Helper Methods
-  private static String getAssignmentsTitle(Student student, Course courseFilter, LocalDate dueDateFilter) {
+  private static String getAssignmentsTitle(Student student, Course courseFilter, LocalDate dueDateFilter,
+      Boolean sortByDueDate) {
     return "Here are all your assignments" + (courseFilter != null ? " for " + courseFilter.getName() : "")
         + (dueDateFilter != null
             ? " due on " + dueDateFilter.format(DateTimeFormatter.ofPattern("MM/dd/yyyy")) + " "
             : "")
+        + (sortByDueDate ? " sorted by nearest due date" : "")
         + ":\n";
   }
 
@@ -17,13 +19,13 @@ public class StudentMenus {
   public static void studentLoginMenu() {
     // Print Texts
     String[] titles = { "=== Student Login ===" };
-    Main.printOptions(titles, null, "Enter your 9-digit Student ID (EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter your 9-digit Student ID (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
     String studentID = Main.sc.next();
 
     // Check if the program should exit
-    boolean shouldContinue = Main.checkMenuOption(studentID, false);
+    boolean shouldContinue = Main.checkMenuOption(studentID, true);
     if (!shouldContinue)
       return;
 
@@ -75,7 +77,7 @@ public class StudentMenus {
     }
 
     if (option.equals("1")) {
-      viewAssignmentsMenu(student, null, null, null);
+      viewAssignmentsMenu(student, null, null, null, false);
       return;
     } else if (option.equals("2")) {
       // viewCourses(student);
@@ -88,12 +90,12 @@ public class StudentMenus {
 
   // Menu 4: Student - View Assignments
   public static void viewAssignmentsMenu(Student student, ArrayList<StudentAssignment> filteredAssignments,
-      Course courseFilter, LocalDate dueDateFilter) {
+      Course courseFilter, LocalDate dueDateFilter, Boolean sortByDueDate) {
     ArrayList<StudentAssignment> assignments = filteredAssignments != null ? filteredAssignments
         : student.getAssignments();
     int numOfAssignments = assignments.size();
     String[] titles = { "=== View Assignments ===",
-        getAssignmentsTitle(student, courseFilter, dueDateFilter),
+        getAssignmentsTitle(student, courseFilter, dueDateFilter, sortByDueDate),
         "What do you want to do? \n", };
 
     // Add assignments to titles
@@ -117,7 +119,7 @@ public class StudentMenus {
       titles[1] = "No assignments to view!";
     }
 
-    String[] options = { "1. Complete an Assignment", "2. Filter Assignments", };
+    String[] options = { "1. Complete an Assignment", "2. Filter/Sort Assignments", };
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
@@ -129,12 +131,12 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
     if (!isValid) {
-      viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter);
+      viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
       return;
     }
 
     if (option.equals("1")) {
-      completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter);
+      completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
       return;
     } else if (option.equals("2")) {
       filterAssignmentsOptionsMenu(student);
@@ -142,12 +144,12 @@ public class StudentMenus {
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
-    viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter);
+    viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
   }
 
   // Menu 5: Student - Complete Assignment
   public static void completeAssignmentMenu(Student student, ArrayList<StudentAssignment> filteredAssignments,
-      Course courseFilter, LocalDate dueDateFilter) {
+      Course courseFilter, LocalDate dueDateFilter, Boolean sortByDueDate) {
     ArrayList<StudentAssignment> assignments;
     if (filteredAssignments == null) {
       assignments = student.getAssignments(true);
@@ -162,7 +164,7 @@ public class StudentMenus {
 
     int numOfAssignments = assignments.size();
     String[] titles = { "=== Complete an Assignment ===",
-        getAssignmentsTitle(student, courseFilter, dueDateFilter),
+        getAssignmentsTitle(student, courseFilter, dueDateFilter, sortByDueDate),
     };
     String[] options;
 
@@ -193,7 +195,7 @@ public class StudentMenus {
     // Validate Input
     boolean isValid = Main.validateInput(option, numOfAssignments > 0 ? "int" : "string", options.length);
     if (!isValid) {
-      completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter);
+      completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
       return;
     }
 
@@ -210,18 +212,18 @@ public class StudentMenus {
         System.out.println("\n(" + submittedAssignmentCourse.getName() + "): " + submittedAssignmentInfo.getName()
             + " submitted successfully!");
 
-        viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter);
+        viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
         return;
       }
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
-    completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter);
+    completeAssignmentMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
   }
 
   public static void filterAssignmentsOptionsMenu(Student student) {
-    String[] titles = { "=== Filter Assignments ===", "How do you want to filter your assignments?" };
-    String[] options = { "1. By Course", "2. By Due Date", "3. Clear Filters" };
+    String[] titles = { "=== Filter/Sort Assignments ===", "How do you want to filter/sort your assignments?" };
+    String[] options = { "1. By Course", "2. By Nearest Due Date", "3. Clear Filters" };
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
@@ -241,10 +243,10 @@ public class StudentMenus {
       filterAssignmentsByCourseMenu(student);
       return;
     } else if (option.equals("2")) {
-      // filterAssignmentsByDueDateMenu(student);
+      viewAssignmentsMenu(student, student.getAssignmentsSortedByDueDate(), null, null, true);
       return;
     } else if (option.equals("3")) {
-      viewAssignmentsMenu(student, null, null, null);
+      viewAssignmentsMenu(student, null, null, null, false);
       return;
     }
 
@@ -288,7 +290,7 @@ public class StudentMenus {
       int courseIndex = Integer.parseInt(option) - 1;
       Course course = courses.get(courseIndex);
       if (course != null) {
-        viewAssignmentsMenu(student, student.getAssignments(course), course, null);
+        viewAssignmentsMenu(student, student.getAssignments(course), course, null, false);
         return;
       }
     }
@@ -296,5 +298,4 @@ public class StudentMenus {
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
     filterAssignmentsByCourseMenu(student);
   }
-
 }

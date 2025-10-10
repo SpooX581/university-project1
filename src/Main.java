@@ -170,14 +170,14 @@ public class Main {
         // CS151
         Course CS151 = new Course("CS151", prof);
         SJSU.addCourse(CS151);
-        Assignment codingHW = new Assignment("Coding HW", LocalDate.now(), 10.0, CS151);
-        Assignment midtermOne = new Assignment("Midterm 1", LocalDate.now(), 50.0, CS151);
+        Assignment codingHW = new Assignment("Coding HW", LocalDate.of(2025, 10, 11), 10.0, CS151);
+        Assignment midtermOne = new Assignment("Midterm 1", LocalDate.of(2025, 10, 13), 50.0, CS151);
 
         // CMPE165
         Course CMPE165 = new Course("CMPE165", prof);
         SJSU.addCourse(CMPE165);
-        prof.addAssignment(CMPE165, "Midterm 1", LocalDate.now(), 50.0);
-        prof.addAssignment(CMPE165, "Project Design", LocalDate.now(), 100.0);
+        prof.addAssignment(CMPE165, "Midterm 1", LocalDate.of(2025, 10, 12), 50.0);
+        prof.addAssignment(CMPE165, "Project Design", LocalDate.of(2025, 10, 14), 100.0);
 
         // Getting Students Data
         Gson gson = new GsonBuilder()

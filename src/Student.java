@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.time.LocalDate;
+import java.util.Collections;
 
 public class Student {
     private String name;
@@ -90,6 +92,23 @@ public class Student {
         }
 
         return nonSubmittedAssignments;
+    }
+
+    public ArrayList<StudentAssignment> getAssignmentsSortedByDueDate() {
+        ArrayList<StudentAssignment> sortedStudentAssignments = new ArrayList<StudentAssignment>();
+
+        // Add all student assignments to the sorted list
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                sortedStudentAssignments.add(a);
+            }
+        }
+
+        // Sort by Due Date
+        Collections.sort(sortedStudentAssignments,
+                (a, b) -> a.getAssignmentInfo().getDueDate().compareTo(b.getAssignmentInfo().getDueDate()));
+
+        return sortedStudentAssignments;
     }
 
     public void addAssignment(Assignment assignment) {
