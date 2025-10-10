@@ -64,13 +64,6 @@ public class DepartmentHeadMenu extends StaffMenu {
             viewDepartmentInfo(departmentHead);
             return;
         }
-        /*
-         * else
-         * {
-         * System.out.println ( Main.DEFAULT_ERROR_PROMPT);
-         * /viewDepartmentInfo ( departmentHead);
-         * }
-         */
     }
 
     // menu 3: manage professors

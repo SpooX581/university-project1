@@ -67,11 +67,12 @@ public class StaffMenu {
       if (role == 1) {
         ProfessorMenus.professorMainMenu((Professor) staff);
       }
-      if (role == 2) {
+      else if (role == 2) {
         DepartmentHeadMenu.departmentHeadMainMenu((DepartmentHead) staff);
       }
-
-      // ADD DEPARTMENT HEAD AND PRESIDENT LATER
+      else if (role == 3) {
+        PresidentMenu.presidentMainMenu((President) staff);
+      }
       return;
     }
 
