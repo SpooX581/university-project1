@@ -1,4 +1,6 @@
-public class DepartmentHead extends Staff implements ProfessorManager {
+import java.util.ArrayList;
+
+public class DepartmentHead extends Staff implements CourseManager {
   private Department department;
 
   // Constructor
@@ -24,38 +26,67 @@ public class DepartmentHead extends Staff implements ProfessorManager {
     return this.department.equals(department);
   }
 
-  public void addCourse(Course course) {
-    Department courseDepartment = course.getProfessor().getDepartment();
-    if (checkDepartment(courseDepartment)) {
-      this.department.addCourse(course);
-    }
-
-    // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
-  }
-
-  public void removeCourse(Course course) {
-    Department courseDepartment = course.getProfessor().getDepartment();
-    if (checkDepartment(courseDepartment)) {
-      this.department.removeCourse(course);
-    }
-
-    // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
-  }
-
-  // DepartmkentManager Interface methods
-  @Override
   public void addProfessor(Professor professor) {
     if (checkDepartment(professor.getDepartment())) {
+      // Add Professor to Department's List of Professors
       this.department.addProfessor(professor);
+
+      // Add Professor to University
+      this.department.getUniversity().addProfessor(professor);
+    }
+
+    // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+  }
+
+  public void removeProfessor(Professor professor) {
+    if (checkDepartment(professor.getDepartment())) {
+      // Remove Professor from Department's List of Professors
+      this.department.removeProfessor(professor);
+
+      // Remove Professor from University
+      this.department.getUniversity().removeProfessor(professor);
+
+      // Remove Professor from all Courses that the Professor is teaching
+      for (Course course : professor.getCourses()) {
+        // Fill the empty professor slot with the substitute professor
+        course.setProfessor(this.department.getSubstituteProfessor());
+      }
+    }
+
+    // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+  }
+
+  // CourseManager Interface methods
+  @Override
+  public void addCourse(Course course) {
+    if (checkDepartment(course.getDepartment())) {
+      // Add Course to Department
+      this.department.addCourse(course);
+
+      // Add Course to University
+      this.department.getUniversity().addCourse(course);
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
   }
 
   @Override
-  public void removeProfessor(Professor professor) {
-    if (checkDepartment(professor.getDepartment())) {
-      this.department.removeProfessor(professor);
+  public void removeCourse(Course course) {
+    if (checkDepartment(course.getDepartment())) {
+      // Remove Course from Professor's Courses
+      course.getProfessor().removeCourse(course);
+
+      // Remove Course from Department
+      this.department.removeCourse(course);
+
+      // Remove Course from University
+      this.department.getUniversity().removeCourse(course);
+
+      // Remove the course from all students in course
+      ArrayList<Student> students = course.getStudents();
+      for (Student student : students) {
+        student.removeCourse(course);
+      }
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT

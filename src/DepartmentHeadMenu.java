@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class DepartmentHeadMenu extends StaffMenu {
 
@@ -72,14 +73,13 @@ public class DepartmentHeadMenu extends StaffMenu {
         ArrayList<Professor> professors = department.getProfessors();
 
         String[] titles = { "=== Manage Professors (" + department.getName() + ") ===",
-                "Here are the professors in this department:\n"
+                "Here are the professors in this department:\n", "What do you want to do?"
         };
 
         // list professors
         if (professors.size() > 0) {
             for (int i = 0; i < professors.size(); i++) {
-                titles[1] += (i + 1) + ". " + professors.get(i).getName() + " (ID: " + professors.get(i).getStaffID()
-                        + ")\n";
+                titles[1] += (i + 1) + ". " + StaffMenu.formatProfessorInfo(professors.get(i)) + "\n";
             }
         } else {
             titles[1] += "No professors in this department!\n";
@@ -115,15 +115,24 @@ public class DepartmentHeadMenu extends StaffMenu {
     public static void manageCoursesMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
         ArrayList<Course> courses = department.getCourses();
-
+        int numOfCourses = courses.size();
         String[] titles = { "=== Manage Courses (" + department.getName() + ") ===",
-                "Here are the courses in this department:\n"
+                "Here are the courses in this department:\n", "What do you want to do?"
         };
 
         // list courses
-        if (courses.size() > 0) {
-            for (int i = 0; i < courses.size(); i++) {
-                titles[1] += (i + 1) + ". " + courses.get(i).getName() + "\n";
+        if (numOfCourses > 0) {
+            for (int i = 0; i < numOfCourses; i++) {
+                Course course = courses.get(i);
+                String title = course.getName();
+                HashMap<String, String> info = new HashMap<String, String>();
+
+                // Add assignment info
+                info.put("Professor", course.getProfessor().getName());
+                info.put("Number of Students", String.valueOf(course.getStudents().size()));
+                info.put("Number of Assignments", String.valueOf(course.getAssignments().size()));
+
+                titles[1] += Main.formatInfo(i, title, info);
             }
         } else {
             titles[1] += "No courses in this department!\n";
@@ -179,7 +188,7 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        Professor newProfessor = new Professor(name, department, staffID);
+        Professor newProfessor = new Professor(name, department, staffID, false);
         departmentHead.addProfessor(newProfessor);
         System.out.println("Professor " + name + " added successfully!");
 
@@ -190,8 +199,8 @@ public class DepartmentHeadMenu extends StaffMenu {
     public static void removeProfessorMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
         ArrayList<Professor> professors = department.getProfessors();
-
         String[] titles = { "=== Department Head - Remove Professor (" + department.getName() + ") ===",
+                "WARNING: This will remove the professor from all courses that they are teaching and from the University.\n",
                 "Which professor do you want to remove:\n"
         };
 
@@ -254,11 +263,10 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        Course newCourse = new Course(courseName, null);
+        Course newCourse = new Course(courseName, department);
         departmentHead.addCourse(newCourse);
 
         System.out.println("Course " + courseName + " added successfully!");
-
         manageCoursesMenu(departmentHead);
     }
 
@@ -268,6 +276,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         ArrayList<Course> courses = department.getCourses();
 
         String[] titles = { "=== Department Head - Remove Course (" + department.getName() + ") ===",
+                "WARNING: This will remove the course from all professors, students, and from the University.\n\n",
                 "Which course do you want to remove:\n"
         };
 
@@ -299,17 +308,17 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        if (courses.size() > 0) {
-            int courseIndex = Integer.parseInt(option) - 1;
-            Course course = courses.get(courseIndex);
-            if (course != null) {
-                departmentHead.removeCourse(course);
-                System.out.println("Course " + course.getName() + " removed successfully!");
-            }
-        } else {
-            System.out.println("No courses to remove!");
+        int courseIndex = Integer.parseInt(option) - 1;
+        Course course = courses.get(courseIndex);
+        if (course != null) {
+            departmentHead.removeCourse(course);
+            System.out.println("Course " + course.getName() + " removed successfully!");
             manageCoursesMenu(departmentHead);
             return;
         }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        removeCourseMenu(departmentHead);
+        return;
     }
 }
