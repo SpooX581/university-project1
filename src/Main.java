@@ -174,6 +174,9 @@ public class Main {
         prof.addAssignment(CMPE165, "Midterm 1", LocalDate.of(2025, 10, 12), 50.0);
         prof.addAssignment(CMPE165, "Project Design", LocalDate.of(2025, 10, 14), 100.0);
 
+        // CS146 (no professor)
+        Course CS146 = new Course("CS146", CSDept);
+
         // Getting Students Data
         Gson gson = new GsonBuilder()
                 .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
@@ -187,7 +190,6 @@ public class Main {
                 student.setUniversity(SJSU);
                 CS151.addStudent(student);
 
-                System.out.println(student);
                 if (student.getStudentID().equals("123456789")) {
                     CMPE165.addStudent(student);
                 }

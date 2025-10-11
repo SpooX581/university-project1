@@ -87,6 +87,16 @@ public class Department {
             courses.remove(c);
     }
 
+    public ArrayList<Course> getCoursesWithoutProfessor() {
+        ArrayList<Course> coursesWithoutProfessor = new ArrayList<Course>();
+        for (Course c : courses) {
+            if (c.getProfessor() == null || c.getProfessor().isSubstitute())
+                coursesWithoutProfessor.add(c);
+        }
+
+        return coursesWithoutProfessor;
+    }
+
     @Override
     public String toString() {
         return "Department{name=" + name + ", departmentID=" + departmentID + "}";
