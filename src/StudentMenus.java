@@ -424,4 +424,67 @@ public static void dropCourseMenu ( Student student)
 
     viewCoursesMenu ( student);
   }
+
+// Menu 10: Student - View Graded Assignments
+public static void viewGradedAssignmentsMenu ( Student student) 
+{
+  String [] titles = { "=== View Graded Assignments ===", "Here are your graded assignments:\n" };
+  ArrayList < StudentAssignment> gradedAssignments = student.getGradedAssignments ();
+  int numOfAssignments = gradedAssignments.size ();
+  String [] options;
+
+  //add assignments to option
+  if ( numOfAssignments > 0) 
+  {
+    options = new String [ numOfAssignments];
+      for ( int i = 0; i < numOfAssignments; i++) 
+      {
+        StudentAssignment assignment = gradedAssignments.get ( i);
+        Assignment assignmentInfo = assignment.getAssignmentInfo ();
+        Course course = assignmentInfo.getCourse ();
+
+        options [ i] = ( i + 1) + ". " + course.getName () + ": " + assignmentInfo.getName ()
+                       + " - Grade: " + assignment.getGrade () * assignmentInfo.getMaxScore () + " / "
+                       + assignmentInfo.getMaxScore ();
+      }
+    } 
+    else 
+    {
+      options = new String [ 1];
+      options [ 0] = "No graded assignments!";
+    }
+
+    Main.printOptions ( titles, options, Main.MAIN_PROMPT);
+
+    //get option
+    String option = Main.sc.next ();
+    boolean shouldContinue = Main.checkMenuOption ( option, true);
+    if ( !shouldContinue) 
+      return;
+
+    //validate input
+    boolean isValid = Main.validateInput ( option, numOfAssignments > 0 ? "int" : "string", options.length);
+    if ( !isValid) 
+    {
+        viewGradedAssignmentsMenu ( student);
+        return;
+    }
+
+    //assignment detail
+    if ( numOfAssignments > 0) 
+    {
+      int assignmentIndex = Integer.parseInt ( option) - 1;
+      if ( assignmentIndex >= 0 && assignmentIndex < numOfAssignments) 
+      {
+        StudentAssignment assignment = gradedAssignments.get ( assignmentIndex);
+        Assignment assignmentInfo = assignment.getAssignmentInfo ();
+        System.out.println ( "\n=== Assignment Detail ===");
+        System.out.println ( "Course: " + assignmentInfo.getCourse ().getName ());
+        System.out.println ( "Assignment: " + assignmentInfo.getName ());
+        System.out.println ( "Grade: " + assignment.getGrade () + " / " + assignmentInfo.getMaxScore());
+      }
+    }
+
+    studentMainMenu(student);
+  }
 }
