@@ -5,10 +5,6 @@ public class University {
     private List<Department> departments;
     private String location;
     private double rating;
-    private List<Course> courses;
-    private List<Student> students;
-    private List<Professor> professors;
-    private List<DepartmentHead> departmentHeads;
     private President president;
 
     public University(String name, String location, double rating) {
@@ -16,11 +12,7 @@ public class University {
         this.location = location;
         this.rating = rating;
         this.departments = new ArrayList<>();
-        this.professors = new ArrayList<>();
-        this.departmentHeads = new ArrayList<>();
         this.president = null;
-        this.courses = new ArrayList<>();
-        this.students = new ArrayList<>();
     }
 
     // Name
@@ -58,20 +50,18 @@ public class University {
     public void addDepartment(Department department) {
         if (!departments.contains(department))
             departments.add(department);
-
-        // THROW EXCEPTION: ALREADY ADDED DEPARTMENT
     }
 
     // Check staff ID
     public Staff checkStaffID(String staffID, int role) {
         if (role == 1) {
-            for (Professor professor : professors) {
+            for (Professor professor : getProfessors()) {
                 if (professor.getStaffID().equals(staffID)) {
                     return professor;
                 }
             }
         } else if (role == 2) {
-            for (DepartmentHead departmentHead : departmentHeads) {
+            for (DepartmentHead departmentHead : getDepartmentHeads()) {
                 if (departmentHead.getStaffID().equals(staffID)) {
                     return departmentHead;
                 }
@@ -96,42 +86,50 @@ public class University {
 
     // Professors
     public List<Professor> getProfessors() {
-        return this.professors;
+        ArrayList<Professor> professors = new ArrayList<Professor>();
+        for (Department department : departments) {
+            professors.addAll(department.getProfessors());
+        }
+
+        return professors;
     }
 
-    public void addProfessor(Professor professor) {
-        if (!professors.contains(professor))
-            professors.add(professor);
+    // Department Heads
+    public List<DepartmentHead> getDepartmentHeads() {
+        ArrayList<DepartmentHead> departmentHeads = new ArrayList<DepartmentHead>();
+        for (Department department : departments) {
+            departmentHeads.add(department.getDepartmentHead());
+        }
 
-        // THROW EXCEPTION: ALREADY ADDED PROFESSOR
+        return departmentHeads;
     }
 
     // Courses
     public List<Course> getCourses() {
-        return this.courses;
-    }
+        ArrayList<Course> courses = new ArrayList<Course>();
+        for (Professor professor : getProfessors()) {
+            courses.addAll(professor.getCourses());
+        }
 
-    public void addCourse(Course course) {
-        if (!courses.contains(course))
-            courses.add(course);
-
-        // THROW EXCEPTION: ALREADY ADDED COURSE
+        return courses;
     }
 
     // Students
     public List<Student> getStudents() {
+        ArrayList<Student> students = new ArrayList<Student>();
+        for (Course course : getCourses()) {
+            // A student can be in multiple courses - Need to check for duplicates
+            for (Student student : course.getStudents()) {
+                if (!students.contains(student))
+                    students.add(student);
+            }
+        }
+
         return students;
     }
 
-    public void addStudent(Student student) {
-        if (!students.contains(student))
-            students.add(student);
-
-        // THROW EXCEPTION: ALREADY ADDED STUDENT
-    }
-
     public Student checkStudentID(String studentID) {
-        for (Student student : students) {
+        for (Student student : getStudents()) {
             if (student.getStudentID().equals(studentID)) {
                 return student;
             }
@@ -139,63 +137,6 @@ public class University {
 
         return null;
     }
-
-    // university - department - course - Professor
-    // public boolean checkProfessorExist(UUID ProfessorID) {
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // for (Professor prof : cou.getProfessors()) {
-    // if (prof.getId().equals(ProfessorID)) {
-    // return true;
-    // }
-    // }
-    // }
-    // }
-    // return false;
-    // }
-
-    // public boolean checkDepartmentExist(UUID departmentID) {
-    // for (Department dep : departments) {
-    // if (dep.getId().equals(departmentID)) {
-    // return true;
-    // }
-    // }
-    // return false;
-    // }
-
-    // public boolean checkCourseExist(UUID courseID) {
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // if (cou.getId().equals(courseID)) {
-    // return true;
-    // }
-    // }
-    // }
-    // return false;
-    // }
-
-    // getALL
-    // public List<Professor> getAllProfessors() {
-    // List<Professor> allProfessors = new ArrayList<>();
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // for (Professor prof : cou.getProfessors()) {
-    // allProfessors.add(prof);
-    // }
-    // }
-    // }
-    // return allProfessors;
-    // }
-
-    // public List<Course> getAllCourses() {
-    // List<Course> allCourses = new ArrayList<>();
-    // for (Department dep : departments) {
-    // for (Course cou : dep.getCourses()) {
-    // allCourses.add(cou);
-    // }
-    // return allCourses;
-    // }
-    // }
 
     @Override
     public String toString() {

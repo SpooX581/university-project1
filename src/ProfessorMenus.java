@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.time.LocalDate;
 
 public class ProfessorMenus extends StaffMenu {
 
@@ -39,11 +40,11 @@ public class ProfessorMenus extends StaffMenu {
   // Menu 2: View Department
   public static void viewDepartmentMenu(Professor professor) {
     // Print Texts
-    String[] titles = { "=== View Department ===", "Here is your department: \n", };
     Department department = professor.getDepartment();
-    titles[1] += ("Name: " + department.getName() + "\n");
-
-    // ADD MORE DEPARTMENT INFO LATER
+    String[] titles = { "=== View Department ===", "Here is your department: \n",
+        "Department Name: " + department.getName() + "\n",
+        "Department Head: " + department.getDepartmentHead().getName() + "\n",
+        "Number of Professors: " + department.getProfessors().size() };
 
     Main.printOptions(titles, null, Main.MAIN_PROMPT);
 
@@ -75,6 +76,11 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No courses to manage!";
+      Main.printOptions(titles, options, null);
+
+      // Go back to professor main menu
+      professorMainMenu(professor);
+      return;
     }
 
     Main.printOptions(titles, options,
@@ -94,13 +100,11 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Send to next menu w/ course chosen
-    if (numOfCourses > 0) {
-      int courseIndex = Integer.parseInt(option) - 1;
-      Course course = courses.get(courseIndex);
-      if (course != null) {
-        chosenCourseMenu(professor, course);
-        return;
-      }
+    int courseIndex = Integer.parseInt(option) - 1;
+    Course course = courses.get(courseIndex);
+    if (course != null) {
+      chosenCourseMenu(professor, course);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -208,7 +212,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to add!";
-      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      Main.printOptions(titles, options, null);
+
+      // Go back to course students menu
       courseStudentsMenu(professor, course);
       return;
     }
@@ -229,15 +235,13 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Add student to course
-    if (numOfStudentsNotInCourse > 0) {
-      int studentIndex = Integer.parseInt(option) - 1;
-      Student student = studentsNotInCourse.get(studentIndex);
-      if (student != null) {
-        professor.addStudent(course, student);
-        System.out.println("Student added to course successfully!");
-        courseStudentsMenu(professor, course);
-        return;
-      }
+    int studentIndex = Integer.parseInt(option) - 1;
+    Student student = studentsNotInCourse.get(studentIndex);
+    if (student != null) {
+      professor.addStudent(course, student);
+      System.out.println("Student added to course successfully!");
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -256,7 +260,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to remove!";
-      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      Main.printOptions(titles, options, null);
+
+      // Go back to course students menu
       courseStudentsMenu(professor, course);
       return;
     }
@@ -277,18 +283,13 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Remove student from course
-    if (numOfStudents > 0) {
-      int studentIndex = Integer.parseInt(option) - 1;
-      Student student = students.get(studentIndex);
-      if (student != null) {
-        professor.removeStudent(course, student);
-        System.out.println("Student removed from course successfully!");
-        courseStudentsMenu(professor, course);
-        return;
-      }
-    }
-    else{
-
+    int studentIndex = Integer.parseInt(option) - 1;
+    Student student = students.get(studentIndex);
+    if (student != null) {
+      professor.removeStudent(course, student);
+      System.out.println("Student removed from course successfully!");
+      courseStudentsMenu(professor, course);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -336,13 +337,13 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     if (option.equals("1")) {
-      // addAssignmentMenu(professor, course);
+      createAssignmentNameMenu(professor, course);
       return;
     } else if (option.equals("2")) {
       removeAssignmentMenu(professor, course);
       return;
     } else if (option.equals("3")) {
-      gradeAssignmentMenu(professor, course);
+      selectAssignmentToGradeMenu(professor, course);
       return;
     }
 
@@ -350,47 +351,132 @@ public class ProfessorMenus extends StaffMenu {
     courseAssignmentsMenu(professor, course);
   }
 
-  // public static void professorAddAssignmentPart1() {
-  // Scanner sc = new Scanner(System.in);
+  public static void createAssignmentNameMenu(Professor professor, Course course) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===", };
+    Main.printOptions(titles, null,
+        "Enter a name for the assignment (MAIN to go to main menu, EXIT to exit program): ");
 
-  // System.out.println("===Professor - Add Assignment (Part 1)===");
-  // System.out.println("Enter the name of the assignment:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
 
-  // String input = sc.next();
-  // if (input.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // return;
-  // } else if (input.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Assignment name set: " + input);
-  // professorAddAssignmentPart2();
-  // }
-  // }
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // public static void professorAddAssignmentPart2() {
-  // Scanner sc = new Scanner(System.in);
+    // Validate Assignment Name
+    if (option.length() < 3) {
+      System.out.println("\nERROR: Assignment name must be at least 3 characters long!");
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // System.out.println("===Professor - Add Assignment (Part 2)===");
-  // System.out.println("Enter the due date:");
-  // System.out.println("EXIT: To exit the program");
-  // System.out.println("MAIN: To go to the main menu");
+    if (option.length() > 20) {
+      System.out.println("\nERROR: Assignment name must be less than 20 characters long!");
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
-  // String input = sc.next();
-  // if (input.equalsIgnoreCase("EXIT")) {
-  // System.out.println("Goodbye!");
-  // return;
-  // } else if (input.equalsIgnoreCase("MAIN")) {
-  // System.out.println("Back to main menu");
-  // mainMenu(student);
-  // } else {
-  // System.out.println("Assignment due date set: " + input);
-  // System.out.println("Assignment added successfully!");
-  // }
-  // }
+    // Go to max score menu
+    inputMaxScoreMenu(professor, course, option);
+  }
+
+  public static void inputMaxScoreMenu(Professor professor, Course course, String assignmentName) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
+        "\nAssignment Name: " + assignmentName + "\n" };
+    Main.printOptions(titles, null,
+        "Enter a max score (0-100) for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    // Validate Max Score
+    try {
+      double maxScore = Double.parseDouble(option);
+      if (maxScore < 0) {
+        System.out.println("\nERROR: Max score must be at least 0!");
+        inputMaxScoreMenu(professor, course, assignmentName);
+        return;
+      }
+
+      if (maxScore > 100) {
+        System.out.println("\nERROR: Max score must be less than 100!");
+        inputMaxScoreMenu(professor, course, assignmentName);
+        return;
+      }
+
+      // Go to due date menu
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+    } catch (NumberFormatException e) {
+      System.out.println("\nERROR: Max score must be a number!");
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+  }
+
+  public static void inputDueDateMenu(Professor professor, Course course, String assignmentName, double maxScore) {
+    String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
+        "\nAssignment Name: " + assignmentName,
+        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD" };
+    Main.printOptions(titles, null,
+        "Enter a due date for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+
+    // Get Option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // Validate Input
+    boolean isValid = Main.validateInput(option, "string", 0);
+    if (!isValid) {
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
+
+    // Validate the Due Date format
+    if (!option.matches("\\d{4}-\\d{2}-\\d{2}")) {
+      System.out.println("\nERROR: Due date must be in the format of YYYY-MM-DD!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Validate that the due date is in the future
+    LocalDate dueDate = LocalDate.parse(option);
+    if (dueDate.isBefore(LocalDate.now())) {
+      System.out.println("\nERROR: Due date must be in the future!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Validate that the due date is within 60 days
+    if (dueDate.isAfter(LocalDate.now().plusDays(60))) {
+      System.out.println("\nERROR: Due date must be within 60 days!");
+      inputDueDateMenu(professor, course, assignmentName, maxScore);
+      return;
+    }
+
+    // Add Assignment
+    professor.addAssignment(course, assignmentName, dueDate, maxScore);
+    System.out.println("Assignment added successfully!");
+    courseAssignmentsMenu(professor, course);
+    return;
+  }
 
   public static void removeAssignmentMenu(Professor professor, Course course) {
     String[] titles = { "=== Professor - Remove Assignment (" + course.getName() + ") ===",
@@ -404,7 +490,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to remove!";
-      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      Main.printOptions(titles, options, null);
+
+      // Go back to course assignments menu
       courseAssignmentsMenu(professor, course);
       return;
     }
@@ -425,22 +513,20 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Remove assignment from course
-    if (numOfAssignments > 0) {
-      int assignmentIndex = Integer.parseInt(option) - 1;
-      Assignment assignment = assignments.get(assignmentIndex);
-      if (assignment != null) {
-        professor.removeAssignment(course, assignment);
-        System.out.println("Assignment removed from course successfully!");
-        courseAssignmentsMenu(professor, course);
-        return;
-      }
+    int assignmentIndex = Integer.parseInt(option) - 1;
+    Assignment assignment = assignments.get(assignmentIndex);
+    if (assignment != null) {
+      professor.removeAssignment(course, assignment);
+      System.out.println("Assignment removed from course successfully!");
+      courseAssignmentsMenu(professor, course);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
     removeAssignmentMenu(professor, course);
   }
 
-  public static void gradeAssignmentMenu(Professor professor, Course course) {
+  public static void selectAssignmentToGradeMenu(Professor professor, Course course) {
     String[] titles = { "=== Professor - Grade Assignment (" + course.getName() + ") ===",
         "Which assignment do you want to grade:\n", };
 
@@ -453,7 +539,9 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to grade!";
-      Main.printOptions(titles, options, Main.MAIN_PROMPT);
+      Main.printOptions(titles, options, null);
+
+      // Go back to course assignments menu
       courseAssignmentsMenu(professor, course);
       return;
     }
@@ -468,29 +556,27 @@ public class ProfessorMenus extends StaffMenu {
     // Validate Input
     boolean isValid = Main.validateInput(input, "int", options.length);
     if (!isValid) {
-      gradeAssignmentMenu(professor, course);
+      selectAssignmentToGradeMenu(professor, course);
       return;
     }
 
     // Grade assignment from course
-    if (numOfAssignments > 0) {
-      int assignmentIndex = Integer.parseInt(input) - 1;
-      Assignment assignment = assignments.get(assignmentIndex);
-      if (assignment != null) {
-        gradeStudentAssignmentMenu(professor, course, assignment);
-        return;
-      }
+    int assignmentIndex = Integer.parseInt(input) - 1;
+    Assignment assignment = assignments.get(assignmentIndex);
+    if (assignment != null) {
+      selectStudentToGradeMenu(professor, course, assignment);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
-    gradeAssignmentMenu(professor, course);
+    selectAssignmentToGradeMenu(professor, course);
   }
 
-  public static void gradeStudentAssignmentMenu(Professor professor, Course course, Assignment assignment) {
+  public static void selectStudentToGradeMenu(Professor professor, Course course, Assignment assignment) {
     String[] titles = { "=== Professor - Grade Student's Assignment (" + assignment.getName() + ") ===",
         "Which student's assignment do you want to grade:\n", };
 
-    ArrayList<Student> students = course.getStudents();
+    ArrayList<Student> students = course.getNotGradedStudents(assignment);
     int numOfStudents = students.size();
     String[] options;
     if (numOfStudents > 0) {
@@ -499,9 +585,15 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to grade!";
+      Main.printOptions(titles, options, null);
+
+      // Go back to course assignments menu
+      courseAssignmentsMenu(professor, course);
+      return;
     }
 
-    Main.printOptions(titles, options, "\nWhat student do you want to grade? (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, options,
+        "\nWhat student do you want to grade? (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
     String input = Main.sc.next();
@@ -512,30 +604,31 @@ public class ProfessorMenus extends StaffMenu {
     // Validate Input
     boolean isValid = Main.validateInput(input, "int", options.length);
     if (!isValid) {
-      gradeStudentAssignmentMenu(professor, course, assignment);
+      selectStudentToGradeMenu(professor, course, assignment);
       return;
     }
 
     // Grade assignment from student
-    if (numOfStudents > 0) {
-      int studentIndex = Integer.parseInt(input) - 1;
-      Student student = students.get(studentIndex);
-      if (student != null) {
-        gradeStudentMenu(professor, assignment, student);
-        return;
-      }
+    int studentIndex = Integer.parseInt(input) - 1;
+    Student student = students.get(studentIndex);
+    if (student != null) {
+      inputGradeMenu(professor, assignment, student);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
-    gradeStudentAssignmentMenu(professor, course, assignment);
+    selectStudentToGradeMenu(professor, course, assignment);
   }
 
-    public static void gradeStudentMenu(Professor professor, Assignment assignment, Student student) {
+  public static void inputGradeMenu(Professor professor, Assignment assignment, Student student) {
     String[] titles = { "=== Professor - Grading " + student.getName() + "'s " + assignment.getName() + " ===",
         "Input a grade from 0-" + assignment.getMaxScore() + " for this student:\n", };
 
+    // ADD STUDENTS INFO
+
     Main.printOptions(titles, null, Main.MAIN_PROMPT);
 
+    // User Input
     String input = Main.sc.next();
     boolean shouldContinue = Main.checkMenuOption(input, true);
     if (!shouldContinue)
@@ -544,7 +637,7 @@ public class ProfessorMenus extends StaffMenu {
     // Validate Input
     boolean isValid = Main.validateInput(input, "string", 0);
     if (!isValid) {
-      gradeStudentMenu(professor, assignment, student);
+      inputGradeMenu(professor, assignment, student);
       return;
     }
 
@@ -553,11 +646,11 @@ public class ProfessorMenus extends StaffMenu {
     // Grade assignment from course
     if (grade >= 0 && grade <= assignment.getMaxScore()) {
       professor.assignGrade(student, assignment, grade);
-      gradeStudentAssignmentMenu(professor, assignment.getCourse(), assignment);
+      selectStudentToGradeMenu(professor, assignment.getCourse(), assignment);
       return;
     }
 
     System.out.println("Please input a grade from 0-" + assignment.getMaxScore());
-    gradeStudentMenu(professor, assignment, student);
+    inputGradeMenu(professor, assignment, student);
   }
 }

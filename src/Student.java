@@ -1,19 +1,18 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Collections;
 
 public class Student {
     private String name;
     private String studentID;
     private ArrayList<Course> courses;
     private HashMap<Course, ArrayList<StudentAssignment>> assignments;
-    private double gpa;
 
     public Student(String name, String studentID) {
         this.name = name;
         this.studentID = studentID;
         this.courses = new ArrayList<>();
         this.assignments = new HashMap<>();
-        this.gpa = 0.0;
     }
 
     // Name
@@ -44,23 +43,55 @@ public class Student {
     }
 
     // GPA
-    public double getGpa() {
-        return gpa;
+    public double calculateGPA() {
+        double gpaSum = 0.0;
+        int numOfGradedCourses = 0;
+        for (Course course : courses) {
+            ArrayList<StudentAssignment> courseAssignments = assignments.get(course);
+            ArrayList<StudentAssignment> gradedCourseAssignments = new ArrayList<StudentAssignment>();
+            for (StudentAssignment assignment : courseAssignments) {
+                if (assignment.isGraded()) {
+                    gradedCourseAssignments.add(assignment);
+                }
+            }
+
+            if (gradedCourseAssignments.size() > 0) {
+                double totalCourseAssignmentPoints = 0.0;
+                double numOfGradedAssignments = 0.0;
+                for (StudentAssignment assignment : courseAssignments) {
+                    if (assignment.isGraded()) {
+                        double assignmentMaxScore = assignment.getAssignmentInfo().getMaxScore();
+                        double assignmentGradePct = assignment.getGrade() / assignmentMaxScore;
+                        /*
+                         * Convert the assignment grade percentage to a score out of 100 - Not all max
+                         * scores are out of 100
+                         */
+                        totalCourseAssignmentPoints += assignmentGradePct * 100.0;
+                        numOfGradedAssignments += 1.0;
+                    }
+                }
+
+                // Calculate the course grade
+                double totalPossibleCourseAssignmentPoints = numOfGradedAssignments * 100.0;
+                double courseGrade = (totalCourseAssignmentPoints / totalPossibleCourseAssignmentPoints) * 100.0;
+                if (courseGrade >= 90) {
+                    gpaSum += 4.0;
+                } else if (courseGrade >= 80) {
+                    gpaSum += 3.0;
+                } else if (courseGrade >= 70) {
+                    gpaSum += 2.0;
+                } else if (courseGrade >= 60) {
+                    gpaSum += 1.0;
+                } else {
+                    gpaSum += 0.0;
+                }
+
+                numOfGradedCourses += 1;
+            }
+        }
+
+        return gpaSum / numOfGradedCourses;
     }
-
-    public void setGpa(double gpa) {
-        this.gpa = gpa;
-    }
-
-    // public void calculateGPA() {
-    // double newGPA = 0.0;
-
-    // for (Course course : courses) {
-    // // come back when courses is done
-    // }
-
-    // setGpa(newGPA);
-    // }
 
     // Assignments
     public ArrayList<StudentAssignment> getAssignments() {
@@ -84,12 +115,52 @@ public class Student {
 
         for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
             for (StudentAssignment a : studentAssignments) {
-                if (!a.isSubmitted())
-                    nonSubmittedAssignments.add(a);
+                if (hideSubmitted) {
+                    // Hide submitted assignments
+                    if (!a.isSubmitted()) {
+                        nonSubmittedAssignments.add(a);
+                    }
+                } else {
+                    // Show submitted assignments
+                    if (a.isSubmitted()) {
+                        nonSubmittedAssignments.add(a);
+                    }
+                }
+
             }
+
         }
 
         return nonSubmittedAssignments;
+    }
+
+    public ArrayList<StudentAssignment> getGradedAssignments() {
+        ArrayList<StudentAssignment> gradedAssignments = new ArrayList<StudentAssignment>();
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                if (a.isGraded()) {
+                    gradedAssignments.add(a);
+                }
+            }
+        }
+        return gradedAssignments;
+    }
+
+    public ArrayList<StudentAssignment> getAssignmentsSortedByDueDate() {
+        ArrayList<StudentAssignment> sortedStudentAssignments = new ArrayList<StudentAssignment>();
+
+        // Add all student assignments to the sorted list
+        for (ArrayList<StudentAssignment> studentAssignments : assignments.values()) {
+            for (StudentAssignment a : studentAssignments) {
+                sortedStudentAssignments.add(a);
+            }
+        }
+
+        // Sort by Due Date
+        Collections.sort(sortedStudentAssignments,
+                (a, b) -> a.getAssignmentInfo().getDueDate().compareTo(b.getAssignmentInfo().getDueDate()));
+
+        return sortedStudentAssignments;
     }
 
     public void addAssignment(Assignment assignment) {
@@ -123,10 +194,10 @@ public class Student {
                 studentAssignments.remove(matchingStudentAssignment);
             }
 
-            // THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
+            // ! THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
         }
 
-        // THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
+        // ! THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
     }
 
     public void completeAssignment(StudentAssignment subbmittedAssignment) {
@@ -172,7 +243,7 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Student{name=" + name + ", studentID=" + studentID + ", GPA=" + gpa + "}";
+        return "Student{name=" + name + ", studentID=" + studentID + ", GPA=" + calculateGPA() + "}";
     }
 
     @Override
