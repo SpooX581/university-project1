@@ -306,10 +306,67 @@ public class StudentMenus {
   }
 
   // Menu 8: Student - View Courses
-  // public static void viewCoursesMenu(Student student) {
-  // String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };
-  // ArrayList<Course> courses = student.getCourses();
-  // int numOfCourses = courses.size();
-  // String[] options;
-  // }
+  public static void viewCoursesMenu(Student student) 
+  {
+    String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };
+    ArrayList < Course> courses = student.getCourses ();
+    int numOfCourses = courses.size ();
+    String[] options;
+
+    //add courses to options
+    if ( numOfCourses > 0) 
+    {
+        options = new String [ numOfCourses + 1];
+        for ( int i = 0; i < numOfCourses; i++) 
+        {
+            Course c = courses.get ( i);
+            options [ i] = ( i + 1) + ". " + c.getName () + " (" + c.getCourseID () + ")";
+        }
+        options[ numOfCourses] = ( numOfCourses + 1) + ". Drop a Course";
+    } 
+    else 
+    {
+        options = new String [] { "No courses enrolled!" };
+    }
+
+    Main.printOptions ( titles, options, Main.MAIN_PROMPT);
+
+    //get option   
+    String option = Main.sc.next ();
+    boolean shouldContinue = Main.checkMenuOption ( option, true);
+    if ( !shouldContinue) 
+      return;
+
+    //validate input
+    boolean isValid = Main.validateInput ( option, "int", options.length);
+    if ( !isValid) 
+    {
+        viewCoursesMenu ( student);
+        return;
+    }
+
+    //drop course 
+    if ( numOfCourses > 0 && option.equals ( String.valueOf ( numOfCourses + 1))) 
+    {
+        dropCourseMenu ( student);
+        return;
+    }
+    //view assignments for selected course
+    else if ( numOfCourses > 0) 
+    {
+      int courseIndex = Integer.parseInt ( option) - 1;
+      if ( courseIndex >= 0 && courseIndex < numOfCourses) 
+      {
+        Course course = courses.get ( courseIndex);
+        viewAssignmentsMenu ( student, student.getAssignments ( course), course, null, false);
+        return;
+      }
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    viewCoursesMenu ( student);
+  }
+
+
+
 }
