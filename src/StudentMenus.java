@@ -313,7 +313,7 @@ public class StudentMenus {
     int numOfCourses = courses.size ();
     String[] options;
 
-    //add courses to options
+    //add courses to options: drop + view graded assignments
     if ( numOfCourses > 0) 
     {
         options = new String [ numOfCourses + 1];
@@ -323,6 +323,7 @@ public class StudentMenus {
             options [ i] = ( i + 1) + ". " + c.getName () + " (" + c.getCourseID () + ")";
         }
         options[ numOfCourses] = ( numOfCourses + 1) + ". Drop a Course";
+        options [ numOfCourses + 1] = ( numOfCourses + 2) + ". View Graded Assignments";
     } 
     else 
     {
@@ -351,6 +352,12 @@ public class StudentMenus {
         dropCourseMenu ( student);
         return;
     }
+    //view graded assignment
+    else if ( numOfCourses > 0 && option.equals ( String.valueOf(numOfCourses + 2))) 
+    {
+      viewGradedAssignmentsMenu ( student);
+      return;
+  }
     //view assignments for selected course
     else if ( numOfCourses > 0) 
     {
@@ -363,10 +370,58 @@ public class StudentMenus {
       }
     }
 
-    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    System.out.println ( Main.DEFAULT_ERROR_PROMPT);
     viewCoursesMenu ( student);
   }
 
+// Menu 9: Student - Drop Course
+public static void dropCourseMenu ( Student student) 
+{ 
+  String [] titles = { "=== Drop a Course ===", "Select a course to drop:\n" };
+  ArrayList < Course> courses = student.getCourses ();
+  int numOfCourses = courses.size ();
+  String [] options;
 
+  //add courses to options
+    if ( numOfCourses > 0) 
+    {
+      options = new String [ numOfCourses];
+      Main.addCourseOptions ( options, courses); 
+    } 
+    else 
+    {
+      options = new String [ 1];
+      options [ 0] = "No courses to drop!";
+    }
 
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+    //get option
+    String option = Main.sc.next ();
+    boolean shouldContinue = Main.checkMenuOption ( option, true);
+    if ( !shouldContinue) 
+      return;
+    
+    //validate input
+    boolean isValid = Main.validateInput ( option, "int", options.length);
+    if ( !isValid) 
+    {
+        dropCourseMenu ( student);
+        return;
+    }
+
+    //drop selected course
+    if ( numOfCourses > 0) 
+    {
+        int courseIndex = Integer.parseInt ( option) - 1;
+        Course course = courses.get ( courseIndex);
+        if ( course != null) 
+        {
+            student.dropCourse ( course);
+            System.out.println ( "Dropped course: " + course.getName ());
+        }
+    }
+
+    viewCoursesMenu ( student);
+  }
 }

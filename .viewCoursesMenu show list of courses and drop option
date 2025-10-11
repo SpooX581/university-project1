@@ -1,0 +1,78 @@
+[1mdiff --git a/src/StudentMenus.java b/src/StudentMenus.java[m
+[1mindex d36327b..cb951b6 100644[m
+[1m--- a/src/StudentMenus.java[m
+[1m+++ b/src/StudentMenus.java[m
+[36m@@ -306,10 +306,67 @@[m [mpublic class StudentMenus {[m
+   }[m
+ [m
+   // Menu 8: Student - View Courses[m
+[31m-  // public static void viewCoursesMenu(Student student) {[m
+[31m-  // String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };[m
+[31m-  // ArrayList<Course> courses = student.getCourses();[m
+[31m-  // int numOfCourses = courses.size();[m
+[31m-  // String[] options;[m
+[31m-  // }[m
+[32m+[m[32m  public static void viewCoursesMenu(Student student)[m[41m [m
+[32m+[m[32m  {[m
+[32m+[m[32m    String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };[m
+[32m+[m[32m    ArrayList < Course> courses = student.getCourses ();[m
+[32m+[m[32m    int numOfCourses = courses.size ();[m
+[32m+[m[32m    String[] options;[m
+[32m+[m
+[32m+[m[32m    //add courses to options[m
+[32m+[m[32m    if ( numOfCourses > 0)[m[41m [m
+[32m+[m[32m    {[m
+[32m+[m[32m        options = new String [ numOfCourses + 1];[m
+[32m+[m[32m        for ( int i = 0; i < numOfCourses; i++)[m[41m [m
+[32m+[m[32m        {[m
+[32m+[m[32m            Course c = courses.get ( i);[m
+[32m+[m[32m            options [ i] = ( i + 1) + ". " + c.getName () + " (" + c.getCourseID () + ")";[m
+[32m+[m[32m        }[m
+[32m+[m[32m        options[ numOfCourses] = ( numOfCourses + 1) + ". Drop a Course";[m
+[32m+[m[32m    }[m[41m [m
+[32m+[m[32m    else[m[41m [m
+[32m+[m[32m    {[m
+[32m+[m[32m        options = new String [] { "No courses enrolled!" };[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    Main.printOptions ( titles, options, Main.MAIN_PROMPT);[m
+[32m+[m
+[32m+[m[32m    //get option[m[41m   [m
+[32m+[m[32m    String option = Main.sc.next ();[m
+[32m+[m[32m    boolean shouldContinue = Main.checkMenuOption ( option, true);[m
+[32m+[m[32m    if ( !shouldContinue)[m[41m [m
+[32m+[m[32m      return;[m
+[32m+[m
+[32m+[m[32m    //validate input[m
+[32m+[m[32m    boolean isValid = Main.validateInput ( option, "int", options.length);[m
+[32m+[m[32m    if ( !isValid)[m[41m [m
+[32m+[m[32m    {[m
+[32m+[m[32m        viewCoursesMenu ( student);[m
+[32m+[m[32m        return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    //drop course[m[41m [m
+[32m+[m[32m    if ( numOfCourses > 0 && option.equals ( String.valueOf ( numOfCourses + 1)))[m[41m [m
+[32m+[m[32m    {[m
+[32m+[m[32m        dropCourseMenu ( student);[m
+[32m+[m[32m        return;[m
+[32m+[m[32m    }[m
+[32m+[m[32m    //view assignments for selected course[m
+[32m+[m[32m    else if ( numOfCourses > 0)[m[41m [m
+[32m+[m[32m    {[m
+[32m+[m[32m      int courseIndex = Integer.parseInt ( option) - 1;[m
+[32m+[m[32m      if ( courseIndex >= 0 && courseIndex < numOfCourses)[m[41m [m
+[32m+[m[32m      {[m
+[32m+[m[32m        Course course = courses.get ( courseIndex);[m
+[32m+[m[32m        viewAssignmentsMenu ( student, student.getAssignments ( course), course, null, false);[m
+[32m+[m[32m        return;[m
+[32m+[m[32m      }[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    System.out.println(Main.DEFAULT_ERROR_PROMPT);[m
+[32m+[m[32m    viewCoursesMenu ( student);[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m
+[32m+[m
+ }[m
