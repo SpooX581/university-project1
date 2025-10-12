@@ -7,7 +7,7 @@ import main.Main;
 // School   
 import school.Course;
 import school.Department;
-
+import school.University;
 // Staff
 import staff.StaffMenu;
 import staff.professor.Professor;
@@ -184,11 +184,16 @@ public class DepartmentHeadMenu extends StaffMenu {
     // menu: add professor
     public static void addProfessorMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
+        University university  = department.getUniversity();
+        
         String[] titles = { "=== Department Head - Add Professor (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter professor's name (EXIT to exit, MAIN to main menu): ");
 
+        Main.sc.nextLine();  // Consumes the leftover '\n'
+
         // get option
         String name = Main.sc.nextLine();
+        System.out.println("===" + name + "===");
         if (!Main.checkMenuOption(name, true))
             return;
 
@@ -198,15 +203,23 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         // get id and check
-        System.out.println("Enter 9-digit Staff ID for the new professor:");
-        String staffID = Main.sc.next();
-        if (staffID.length() != 9) {
-            System.out.println("ERROR: Staff ID must be 9 digits!");
+    //    System.out.println("Enter 9-digit Staff ID for the new professor:");
+    //    String staffID = Main.sc.next();
+    //    if (staffID.length() != 9) {
+    //        System.out.println("ERROR: Staff ID must be 9 digits!");
+    //        addProfessorMenu(departmentHead);
+    //        return;
+    //   }
+
+        Professor newProfessor = new Professor(name, department, false); //staffID
+
+        // checks if professor already exists
+        if (university.getProfessors().contains(newProfessor)) {
+            System.out.println("A professor with this Staff ID already exists. Try again.");
             addProfessorMenu(departmentHead);
             return;
         }
-
-        Professor newProfessor = new Professor(name, department, staffID, false);
+        
         departmentHead.addProfessor(newProfessor);
         System.out.println("Professor " + name + " added successfully!");
         manageProfessorsMenu(departmentHead);
@@ -278,6 +291,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         String[] titles = { "=== Department Head - Add Course (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter course name (EXIT to exit, MAIN to main menu): ");
 
+        Main.sc.nextLine();  // Consumes the leftover '\n'
         // get option
         String courseName = Main.sc.nextLine();
         if (!Main.checkMenuOption(courseName, true))

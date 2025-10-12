@@ -137,6 +137,8 @@ public class PresidentMenu {
         String[] titles = { "=== President - Add Department ===" };
         Main.printOptions(titles, null, "Enter Department's name (EXIT to exit, MAIN to main menu): ");
 
+        Main.sc.nextLine();  // Consumes the leftover '\n'
+
         // get option
         String name = Main.sc.nextLine();
         if (!Main.checkMenuOption(name, true))
@@ -159,20 +161,20 @@ public class PresidentMenu {
         }
 
         // Create Staff ID
-        System.out.println("Enter 9-digit Staff ID for the new department head:");
-        String staffID = Main.sc.next();
-        if (staffID.length() != 9) {
-            System.out.println("ERROR: Staff ID must be 9 digits!");
-            addDepartmentMenu(president);
-            return;
-        }
+        //System.out.println("Enter 9-digit Staff ID for the new department head:");
+        //String staffID = Main.sc.next();
+        //if (staffID.length() != 9) {
+        //    System.out.println("ERROR: Staff ID must be 9 digits!");
+        //    addDepartmentMenu(president);
+        //    return;
+        //}
 
         // Create Department
         Department newDepartment = new Department(name, president.getUniversity());
         president.addDepartment(newDepartment);
 
         // Create Department Head
-        new DepartmentHead(deptHeadName, newDepartment, staffID);
+        new DepartmentHead(deptHeadName, newDepartment); //staffID
         System.out.println("Department " + name + " with Department Head " + deptHeadName + " added successfully!");
         manageDepartmentsMenu(president);
     }
