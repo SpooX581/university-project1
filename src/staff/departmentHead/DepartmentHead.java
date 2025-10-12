@@ -26,6 +26,13 @@ public class DepartmentHead extends Staff implements CourseManager {
       department.setDepartmentHead(this);
   }
 
+  public DepartmentHead(String name, Department department) {
+    super(name, 2, department.getUniversity());
+    this.department = department;
+    
+    if (department != null)
+      department.setDepartmentHead(this);
+  }
   // Getters & Setters
   public Department getDepartment() {
     return this.department;

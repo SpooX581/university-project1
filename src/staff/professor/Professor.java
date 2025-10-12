@@ -38,7 +38,7 @@ public class Professor extends Staff implements CourseManager {
     }
 
     public Professor(String name, Department department, boolean isSubstitute) {
-        super(name, 1); // assuming role=1 means Professor
+        super(name, 1);
         this.department = department;
         this.isSubstitute = isSubstitute;
     }

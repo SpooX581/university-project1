@@ -1,9 +1,12 @@
 package staff;
 
+import school.University;
+
 abstract public class Staff {
   private String staffID;
   private String name;
   private int role; // 1 = Professor, 2 = Department Head, 3 = President
+  private University university; 
 
   // Constructor
   public Staff(String name, int role, String staffID) {
@@ -16,7 +19,13 @@ abstract public class Staff {
   public Staff(String name, int role) {
     this.name = name;
     this.role = role;
-    this.staffID = randomStaffIDGen();
+    this.staffID = randomStaffIDGen(university, role);
+  }
+
+  public Staff(String name, int role, University university) {
+    this.name = name;
+    this.role = role;
+    this.staffID = randomStaffIDGen(university, role);
   }
 
   // Getters & Setters
@@ -40,7 +49,7 @@ abstract public class Staff {
     return this.staffID;
   }
 
-  private static String randomStaffIDGen() {
+  private static String randomStaffIDGen(University university, int role) {
     return String.valueOf(100_000_000 + (int)(Math.random() * 900_000_000));
   }
 
