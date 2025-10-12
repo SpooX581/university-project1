@@ -21,17 +21,20 @@ import student.Student;
 import java.time.DateTimeException;
 
 public class ProfessorMenus extends StaffMenu {
+  public static final boolean ALLOW_MAIN = true;
+  public static final boolean ALLOW_BACK = true;
+  public static final boolean SHOW_PROMPT = true;
 
   // Menu 1: Main Menu
   public static void professorMainMenu(Professor professor) {
     // Print Texts
     String[] titles = { "Hi " + professor.getName() + "!", "What do you want to do?" };
     String[] options = { "1. View Courses", "2. View Department" };
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
 
@@ -63,13 +66,19 @@ public class ProfessorMenus extends StaffMenu {
         "Department Head: " + department.getDepartmentHead().getName() + "\n",
         "Number of Professors: " + department.getProfessors().size() };
 
-    Main.printOptions(titles, null, Main.MAIN_PROMPT);
+    Main.printOptions(titles, null, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      professorMainMenu(professor);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "string", 0);
@@ -93,21 +102,26 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No courses to manage!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to professor main menu
       professorMainMenu(professor);
       return;
     }
 
-    Main.printOptions(titles, options,
-        "\nWhat course do you want to manage? (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, options, "What course do you want to manage?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      professorMainMenu(professor);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -132,13 +146,19 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Manage Course (" + course.getName() + ") ===",
         "What do you want to do with this course?\n", };
     String[] options = { "1. Manage Students", "2. Manage Assignments" };
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      viewCoursesMenu(professor);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -181,13 +201,19 @@ public class ProfessorMenus extends StaffMenu {
       titles[1] = "No students to view for this course!";
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      chosenCourseMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -229,20 +255,26 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to add!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to course students menu
       courseStudentsMenu(professor, course);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      courseStudentsMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -277,20 +309,26 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to remove!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to course students menu
       courseStudentsMenu(professor, course);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      courseStudentsMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -338,13 +376,19 @@ public class ProfessorMenus extends StaffMenu {
       titles[1] = "No assignments to view for this course!";
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      chosenCourseMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -370,14 +414,19 @@ public class ProfessorMenus extends StaffMenu {
 
   public static void createAssignmentNameMenu(Professor professor, Course course) {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===", };
-    Main.printOptions(titles, null,
-        "Enter a name for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter a name for the assignment", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.nextLine();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      courseAssignmentsMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "string", 0);
@@ -406,19 +455,25 @@ public class ProfessorMenus extends StaffMenu {
   public static void inputMaxScoreMenu(Professor professor, Course course, String assignmentName) {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
         "\nAssignment Name: " + assignmentName + "\n" };
-    Main.printOptions(titles, null,
-        "Enter a max score (0-100) for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter a max score (0-100) for the assignment", SHOW_PROMPT, ALLOW_MAIN,
+        ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      createAssignmentNameMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "string", 0);
     if (!isValid) {
-      inputMaxScoreMenu(professor, course, assignmentName);
+      createAssignmentNameMenu(professor, course);
       return;
     }
 
@@ -450,14 +505,19 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
         "\nAssignment Name: " + assignmentName,
         "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD and within 60 days." };
-    Main.printOptions(titles, null,
-        "Enter a due date for the assignment (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter a due date for the assignment", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      inputMaxScoreMenu(professor, course, assignmentName);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "string", 0);
@@ -482,7 +542,6 @@ public class ProfessorMenus extends StaffMenu {
         inputDueDateMenu(professor, course, assignmentName, maxScore);
         return;
       }
-
     } catch (DateTimeException e) {
       System.out.println("\nERROR: Due date must be in the format of YYYY-MM-DD!");
       inputDueDateMenu(professor, course, assignmentName, maxScore);
@@ -515,20 +574,26 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to remove!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to course assignments menu
       courseAssignmentsMenu(professor, course);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      courseAssignmentsMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -564,19 +629,25 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No assignments to grade!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to course assignments menu
       courseAssignmentsMenu(professor, course);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     String input = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(input, true);
+    boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(input)) {
+      courseAssignmentsMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(input, "int", options.length);
@@ -610,21 +681,26 @@ public class ProfessorMenus extends StaffMenu {
     } else {
       options = new String[1];
       options[0] = "No students to grade!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to course assignments menu
       courseAssignmentsMenu(professor, course);
       return;
     }
 
-    Main.printOptions(titles, options,
-        "\nWhat student do you want to grade? (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, options, "What student do you want to grade?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String input = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(input, true);
+    boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(input)) {
+      selectAssignmentToGradeMenu(professor, course);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(input, "int", options.length);
@@ -650,15 +726,20 @@ public class ProfessorMenus extends StaffMenu {
         "Has the student submitted the assignment: " + (student.checkAssignmentSubmitted(assignment) ? "Yes" : "No"),
         "Input a grade from 0-" + assignment.getMaxScore() + " for this student:\n", };
 
-    // ADD STUDENTS INFO
-
-    Main.printOptions(titles, null, Main.MAIN_PROMPT);
+    Main.printOptions(titles, null, "Input a grade from 0-" + assignment.getMaxScore() + " for this student:",
+        SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // User Input
     String input = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(input, true);
+    boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(input)) {
+      selectStudentToGradeMenu(professor, assignment.getCourse(), assignment);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(input, "string", 0);
