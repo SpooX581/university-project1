@@ -17,6 +17,9 @@ import staff.StaffMenu;
 // Student
 import student.Student;
 
+// Exceptions
+import java.time.DateTimeException;
+
 public class ProfessorMenus extends StaffMenu {
 
   // Menu 1: Main Menu
@@ -446,7 +449,7 @@ public class ProfessorMenus extends StaffMenu {
   public static void inputDueDateMenu(Professor professor, Course course, String assignmentName, double maxScore) {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
         "\nAssignment Name: " + assignmentName,
-        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD" };
+        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD and within 60 days." };
     Main.printOptions(titles, null,
         "Enter a due date for the assignment (MAIN to go to main menu, EXIT to exit program): ");
 
@@ -471,9 +474,17 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Validate that the due date is in the future
-    LocalDate dueDate = LocalDate.parse(option);
-    if (dueDate.isBefore(LocalDate.now())) {
-      System.out.println("\nERROR: Due date must be in the future!");
+    LocalDate dueDate;
+    try {
+      dueDate = LocalDate.parse(option);
+      if (dueDate.isBefore(LocalDate.now())) {
+        System.out.println("\nERROR: Due date must be in the future!");
+        inputDueDateMenu(professor, course, assignmentName, maxScore);
+        return;
+      }
+
+    } catch (DateTimeException e) {
+      System.out.println("\nERROR: Due date must be in the format of YYYY-MM-DD!");
       inputDueDateMenu(professor, course, assignmentName, maxScore);
       return;
     }
