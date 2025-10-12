@@ -1,4 +1,4 @@
-public class President extends Staff implements ProfessorManager {
+public class President extends Staff {
   private University university;
 
   // Constructor
@@ -19,27 +19,37 @@ public class President extends Staff implements ProfessorManager {
     this.university = university;
   }
 
-  // DepartmkentManager Interface methods
-  @Override
-  public void addProfessor(Professor professor) {
-    Department department = professor.getDepartment();
-    department.addProfessor(professor);
+  // Methods
+  public void addDepartment(Department department) {
+    if (university != null && department != null) {
+      if (!university.getDepartments().contains(department)) {
+        university.addDepartment(department);
+      }
+    }
   }
 
-  @Override
-  public void removeProfessor(Professor professor) {
-    Department department = professor.getDepartment();
-    department.removeProfessor(professor);
-  }
+  public void removeDepartment(Department department) {
+    if (university != null && department != null) {
+      if (university.getDepartments().contains(department)) {
+        // Remove Department From University
+        university.removeDepartment(department);
 
-  public void addCourse(Course course) {
-    Department courseDepartment = course.getProfessor().getDepartment();
-    courseDepartment.addCourse(course);
-  }
+        // Remove All Courses in the Department from Students
+        for (Course course : department.getCourses()) {
+          // Remove all courses fronm University
+          university.removeCourse(course);
 
-  public void removeCourse(Course course) {
-    Department courseDepartment = course.getProfessor().getDepartment();
-    courseDepartment.removeCourse(course);
+          for (Student student : course.getStudents()) {
+            student.removeCourse(course);
+          }
+        }
+
+        // Remove All Professors in the Department from University
+        for (Professor professor : department.getProfessors()) {
+          university.removeProfessor(professor);
+        }
+      }
+    }
   }
 
   @Override

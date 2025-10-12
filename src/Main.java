@@ -155,24 +155,27 @@ public class Main {
         President president = new President("Brock Purdy", "090909090", SJSU);
 
         // Department
-        Department CSDept = new Department("Computer Science Department");
+        Department CSDept = new Department("Computer Science Department", SJSU);
         SJSU.addDepartment(CSDept);
 
         // Department Head
         DepartmentHead deptHead = new DepartmentHead("Fred Warner", CSDept, "545454545");
 
         // Professor
-        Professor prof = new Professor("Telvin Zhong", CSDept, "151515151");
+        Professor prof = new Professor("Telvin Zhong", CSDept, "151515151", false);
 
         // CS151
-        Course CS151 = new Course("CS151", prof);
+        Course CS151 = new Course("CS151", prof, CSDept);
         Assignment codingHW = new Assignment("Coding HW", LocalDate.of(2025, 10, 11), 10.0, CS151);
         Assignment midtermOne = new Assignment("Midterm 1", LocalDate.of(2025, 10, 13), 50.0, CS151);
 
         // CMPE165
-        Course CMPE165 = new Course("CMPE165", prof);
+        Course CMPE165 = new Course("CMPE165", prof, CSDept);
         prof.addAssignment(CMPE165, "Midterm 1", LocalDate.of(2025, 10, 12), 50.0);
         prof.addAssignment(CMPE165, "Project Design", LocalDate.of(2025, 10, 14), 100.0);
+
+        // CS146 (no professor)
+        Course CS146 = new Course("CS146", CSDept);
 
         // Getting Students Data
         Gson gson = new GsonBuilder()
@@ -184,6 +187,7 @@ public class Main {
             Student[] students = gson.fromJson(reader, Student[].class);
 
             for (Student student : students) {
+                student.setUniversity(SJSU);
                 CS151.addStudent(student);
 
                 if (student.getStudentID().equals("123456789")) {

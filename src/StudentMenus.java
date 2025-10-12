@@ -85,7 +85,7 @@ public class StudentMenus {
       viewAssignmentsMenu(student, null, null, null, false);
       return;
     } else if (option.equals("2")) {
-      // viewCoursesMenu(student);
+      viewCoursesMenu(student);
       return;
     }
 
@@ -114,7 +114,7 @@ public class StudentMenus {
         // Add assignment info
         info.put("Submitted", assignment.isSubmitted() ? "Yes" : "No");
         info.put("Graded", assignment.isGraded() ? "Yes" : "No");
-        info.put("Grade", assignment.getGrade() * assignmentInfo.getMaxScore() + " / " + assignmentInfo.getMaxScore());
+        info.put("Grade", assignment.getGrade() + " / " + assignmentInfo.getMaxScore());
         info.put("Due Date",
             assignmentInfo.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
 
@@ -182,11 +182,16 @@ public class StudentMenus {
         Assignment assignmentInfo = assignment.getAssignmentInfo();
         Course course = assignmentInfo.getCourse();
         options[i] = ((i + 1) + ". " + course.getName() + ": " + assignmentInfo.getName()
-            + "\n - Due Date: " + assignmentInfo.getDueDate());
+            + "\n - Due Date: " + assignmentInfo.getDueDate()) + "\n";
       }
     } else {
       options = new String[1];
       options[0] = "No assignments to complete!";
+      Main.printOptions(titles, options, null);
+
+      // Go back to view assignments menu
+      viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -205,21 +210,19 @@ public class StudentMenus {
     }
 
     // Submit Assignment
-    if (numOfAssignments > 0) {
-      int assignmentIndex = Integer.parseInt(option) - 1;
-      StudentAssignment submittedAssignment = assignments.get(assignmentIndex);
-      if (submittedAssignment != null) {
-        student.completeAssignment(submittedAssignment);
+    int assignmentIndex = Integer.parseInt(option) - 1;
+    StudentAssignment submittedAssignment = assignments.get(assignmentIndex);
+    if (submittedAssignment != null) {
+      student.completeAssignment(submittedAssignment);
 
-        // Print Success Message
-        Assignment submittedAssignmentInfo = submittedAssignment.getAssignmentInfo();
-        Course submittedAssignmentCourse = submittedAssignmentInfo.getCourse();
-        System.out.println("\n(" + submittedAssignmentCourse.getName() + "): " + submittedAssignmentInfo.getName()
-            + " submitted successfully!");
+      // Print Success Message
+      Assignment submittedAssignmentInfo = submittedAssignment.getAssignmentInfo();
+      Course submittedAssignmentCourse = submittedAssignmentInfo.getCourse();
+      System.out.println("\n(" + submittedAssignmentCourse.getName() + "): " + submittedAssignmentInfo.getName()
+          + " submitted successfully!");
 
-        viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
-        return;
-      }
+      viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -229,7 +232,7 @@ public class StudentMenus {
   // Menu 6: Student - Filter Assignments
   public static void filterAssignmentsOptionsMenu(Student student) {
     String[] titles = { "=== Filter/Sort Assignments ===", "How do you want to filter/sort your assignments?" };
-    String[] options = { "1. By Course", "2. By Nearest Due Date", "3. Clear Filters" };
+    String[] options = { "1. By Course", "2. By Nearest Due Date", "3. By Graded", "4. Clear Filters" };
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
     // Get Option
@@ -252,6 +255,9 @@ public class StudentMenus {
       viewAssignmentsMenu(student, student.getAssignmentsSortedByDueDate(), null, null, true);
       return;
     } else if (option.equals("3")) {
+      viewAssignmentsMenu(student, student.getGradedAssignments(), null, null, false);
+      return;
+    } else if (option.equals("4")) {
       viewAssignmentsMenu(student, null, null, null, false);
       return;
     }
@@ -274,6 +280,11 @@ public class StudentMenus {
     } else {
       options = new String[1];
       options[0] = "No courses to filter by!";
+      Main.printOptions(titles, options, null);
+
+      // Go back to filter assignments by course menu
+      filterAssignmentsOptionsMenu(student);
+      return;
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
@@ -292,13 +303,11 @@ public class StudentMenus {
     }
 
     // Filter Assignments by Course
-    if (numOfCourses > 0) {
-      int courseIndex = Integer.parseInt(option) - 1;
-      Course course = courses.get(courseIndex);
-      if (course != null) {
-        viewAssignmentsMenu(student, student.getAssignments(course), course, null, false);
-        return;
-      }
+    int courseIndex = Integer.parseInt(option) - 1;
+    Course course = courses.get(courseIndex);
+    if (course != null) {
+      viewAssignmentsMenu(student, student.getAssignments(course), course, null, false);
+      return;
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -306,185 +315,103 @@ public class StudentMenus {
   }
 
   // Menu 8: Student - View Courses
-  public static void viewCoursesMenu(Student student) 
-  {
-    String[] titles = { "=== View Courses ===", "Here are all your courses:\n" };
-    ArrayList < Course> courses = student.getCourses ();
-    int numOfCourses = courses.size ();
-    String[] options;
+  public static void viewCoursesMenu(Student student) {
+    String[] titles = { "=== View Courses ===", "Here are all your courses:\n", "What do you want to do? \n" };
+    ArrayList<Course> courses = student.getCourses();
+    int numOfCourses = courses.size();
+    String[] options = { "1. Drop a Course" };
 
-    //add courses to options: drop + view graded assignments
-    if ( numOfCourses > 0) 
-    {
-        options = new String [ numOfCourses + 1];
-        for ( int i = 0; i < numOfCourses; i++) 
-        {
-            Course c = courses.get ( i);
-            options [ i] = ( i + 1) + ". " + c.getName () + " (" + c.getCourseID () + ")";
-        }
-        options[ numOfCourses] = ( numOfCourses + 1) + ". Drop a Course";
-        options [ numOfCourses + 1] = ( numOfCourses + 2) + ". View Graded Assignments";
-    } 
-    else 
-    {
-        options = new String [] { "No courses enrolled!" };
-    }
+    // add courses to options: drop + view graded assignments
+    if (numOfCourses > 0) {
+      for (int i = 0; i < numOfCourses; i++) {
+        Course course = courses.get(i);
+        String title = course.getName() + " (" + course.getCourseID() + ")";
+        HashMap<String, String> info = new HashMap<String, String>();
 
-    Main.printOptions ( titles, options, Main.MAIN_PROMPT);
+        // Add Course info
+        info.put("Professor", course.getProfessor().getName());
+        info.put("Department", course.getDepartment().getName());
 
-    //get option   
-    String option = Main.sc.next ();
-    boolean shouldContinue = Main.checkMenuOption ( option, true);
-    if ( !shouldContinue) 
-      return;
+        // ADD MORE COURSE INFO
 
-    //validate input
-    boolean isValid = Main.validateInput ( option, "int", options.length);
-    if ( !isValid) 
-    {
-        viewCoursesMenu ( student);
-        return;
-    }
-
-    //drop course 
-    if ( numOfCourses > 0 && option.equals ( String.valueOf ( numOfCourses + 1))) 
-    {
-        dropCourseMenu ( student);
-        return;
-    }
-    //view graded assignment
-    else if ( numOfCourses > 0 && option.equals ( String.valueOf(numOfCourses + 2))) 
-    {
-      viewGradedAssignmentsMenu ( student);
-      return;
-  }
-    //view assignments for selected course
-    else if ( numOfCourses > 0) 
-    {
-      int courseIndex = Integer.parseInt ( option) - 1;
-      if ( courseIndex >= 0 && courseIndex < numOfCourses) 
-      {
-        Course course = courses.get ( courseIndex);
-        viewAssignmentsMenu ( student, student.getAssignments ( course), course, null, false);
-        return;
+        titles[1] += Main.formatInfo(i, title, info);
       }
-    }
-
-    System.out.println ( Main.DEFAULT_ERROR_PROMPT);
-    viewCoursesMenu ( student);
-  }
-
-// Menu 9: Student - Drop Course
-public static void dropCourseMenu ( Student student) 
-{ 
-  String [] titles = { "=== Drop a Course ===", "Select a course to drop:\n" };
-  ArrayList < Course> courses = student.getCourses ();
-  int numOfCourses = courses.size ();
-  String [] options;
-
-  //add courses to options
-    if ( numOfCourses > 0) 
-    {
-      options = new String [ numOfCourses];
-      Main.addCourseOptions ( options, courses); 
-    } 
-    else 
-    {
-      options = new String [ 1];
-      options [ 0] = "No courses to drop!";
+    } else {
+      titles[1] = "No courses to view!";
     }
 
     Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
-    //get option
-    String option = Main.sc.next ();
-    boolean shouldContinue = Main.checkMenuOption ( option, true);
-    if ( !shouldContinue) 
-      return;
-    
-    //validate input
-    boolean isValid = Main.validateInput ( option, "int", options.length);
-    if ( !isValid) 
-    {
-        dropCourseMenu ( student);
-        return;
-    }
-
-    //drop selected course
-    if ( numOfCourses > 0) 
-    {
-        int courseIndex = Integer.parseInt ( option) - 1;
-        Course course = courses.get ( courseIndex);
-        if ( course != null) 
-        {
-            student.dropCourse ( course);
-            System.out.println ( "Dropped course: " + course.getName ());
-        }
-    }
-
-    viewCoursesMenu ( student);
-  }
-
-// Menu 10: Student - View Graded Assignments
-public static void viewGradedAssignmentsMenu ( Student student) 
-{
-  String [] titles = { "=== View Graded Assignments ===", "Here are your graded assignments:\n" };
-  ArrayList < StudentAssignment> gradedAssignments = student.getGradedAssignments ();
-  int numOfAssignments = gradedAssignments.size ();
-  String [] options;
-
-  //add assignments to option
-  if ( numOfAssignments > 0) 
-  {
-    options = new String [ numOfAssignments];
-      for ( int i = 0; i < numOfAssignments; i++) 
-      {
-        StudentAssignment assignment = gradedAssignments.get ( i);
-        Assignment assignmentInfo = assignment.getAssignmentInfo ();
-        Course course = assignmentInfo.getCourse ();
-
-        options [ i] = ( i + 1) + ". " + course.getName () + ": " + assignmentInfo.getName ()
-                       + " - Grade: " + assignment.getGrade () * assignmentInfo.getMaxScore () + " / "
-                       + assignmentInfo.getMaxScore ();
-      }
-    } 
-    else 
-    {
-      options = new String [ 1];
-      options [ 0] = "No graded assignments!";
-    }
-
-    Main.printOptions ( titles, options, Main.MAIN_PROMPT);
-
-    //get option
-    String option = Main.sc.next ();
-    boolean shouldContinue = Main.checkMenuOption ( option, true);
-    if ( !shouldContinue) 
+    // get option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
       return;
 
-    //validate input
-    boolean isValid = Main.validateInput ( option, numOfAssignments > 0 ? "int" : "string", options.length);
-    if ( !isValid) 
-    {
-        viewGradedAssignmentsMenu ( student);
-        return;
+    // validate input
+    boolean isValid = Main.validateInput(option, "int", options.length);
+    if (!isValid) {
+      viewCoursesMenu(student);
+      return;
     }
 
-    //assignment detail
-    if ( numOfAssignments > 0) 
-    {
-      int assignmentIndex = Integer.parseInt ( option) - 1;
-      if ( assignmentIndex >= 0 && assignmentIndex < numOfAssignments) 
-      {
-        StudentAssignment assignment = gradedAssignments.get ( assignmentIndex);
-        Assignment assignmentInfo = assignment.getAssignmentInfo ();
-        System.out.println ( "\n=== Assignment Detail ===");
-        System.out.println ( "Course: " + assignmentInfo.getCourse ().getName ());
-        System.out.println ( "Assignment: " + assignmentInfo.getName ());
-        System.out.println ( "Grade: " + assignment.getGrade () + " / " + assignmentInfo.getMaxScore());
-      }
+    if (option.equals("1")) {
+      dropCourseMenu(student);
+      return;
     }
 
-    studentMainMenu(student);
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    viewCoursesMenu(student);
   }
+
+  // Menu 9: Student - Drop Course
+  public static void dropCourseMenu(Student student) {
+    String[] titles = { "=== Drop a Course ===", "Select a course to drop:\n" };
+    ArrayList<Course> courses = student.getCourses();
+    int numOfCourses = courses.size();
+    String[] options;
+
+    // add courses to options
+    if (numOfCourses > 0) {
+      options = new String[numOfCourses];
+      Main.addCourseOptions(options, courses);
+    } else {
+      options = new String[1];
+      options[0] = "No courses to drop!";
+      Main.printOptions(titles, options, null);
+
+      // Go back to view courses menu
+      viewCoursesMenu(student);
+      return;
+    }
+
+    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+    // get option
+    String option = Main.sc.next();
+    boolean shouldContinue = Main.checkMenuOption(option, true);
+    if (!shouldContinue)
+      return;
+
+    // validate input
+    boolean isValid = Main.validateInput(option, "int", options.length);
+    if (!isValid) {
+      dropCourseMenu(student);
+      return;
+    }
+
+    // drop selected course
+    int courseIndex = Integer.parseInt(option) - 1;
+    Course course = courses.get(courseIndex);
+    if (course != null) {
+      student.dropCourse(course);
+      System.out.println("Dropped course: " + course.getName());
+      viewCoursesMenu(student);
+      return;
+    }
+
+    System.out.println(Main.DEFAULT_ERROR_PROMPT);
+    dropCourseMenu(student);
+  }
+
 }

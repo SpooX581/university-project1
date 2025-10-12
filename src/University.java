@@ -6,6 +6,9 @@ public class University {
     private String location;
     private double rating;
     private President president;
+    private List<Student> students;
+    private List<Professor> professors;
+    private List<Course> courses;
 
     public University(String name, String location, double rating) {
         this.name = name;
@@ -13,6 +16,9 @@ public class University {
         this.rating = rating;
         this.departments = new ArrayList<>();
         this.president = null;
+        this.students = new ArrayList<>();
+        this.professors = new ArrayList<>();
+        this.courses = new ArrayList<>();
     }
 
     // Name
@@ -52,10 +58,16 @@ public class University {
             departments.add(department);
     }
 
+    public void removeDepartment(Department department) {
+        if (departments.contains(department)) {
+            departments.remove(department);
+        }
+    }
+
     // Check staff ID
     public Staff checkStaffID(String staffID, int role) {
         if (role == 1) {
-            for (Professor professor : getProfessors()) {
+            for (Professor professor : professors) {
                 if (professor.getStaffID().equals(staffID)) {
                     return professor;
                 }
@@ -84,16 +96,6 @@ public class University {
         this.president = president;
     }
 
-    // Professors
-    public List<Professor> getProfessors() {
-        ArrayList<Professor> professors = new ArrayList<Professor>();
-        for (Department department : departments) {
-            professors.addAll(department.getProfessors());
-        }
-
-        return professors;
-    }
-
     // Department Heads
     public List<DepartmentHead> getDepartmentHeads() {
         ArrayList<DepartmentHead> departmentHeads = new ArrayList<DepartmentHead>();
@@ -104,32 +106,53 @@ public class University {
         return departmentHeads;
     }
 
+    // Professors
+    public List<Professor> getProfessors() {
+        return professors;
+    }
+
+    public void addProfessor(Professor professor) {
+        if (!professors.contains(professor))
+            professors.add(professor);
+    }
+
+    public void removeProfessor(Professor professor) {
+        if (professors.contains(professor))
+            professors.remove(professor);
+    }
+
     // Courses
     public List<Course> getCourses() {
-        ArrayList<Course> courses = new ArrayList<Course>();
-        for (Professor professor : getProfessors()) {
-            courses.addAll(professor.getCourses());
-        }
-
         return courses;
+    }
+
+    public void addCourse(Course course) {
+        if (!courses.contains(course))
+            courses.add(course);
+    }
+
+    public void removeCourse(Course course) {
+        if (courses.contains(course))
+            courses.remove(course);
     }
 
     // Students
     public List<Student> getStudents() {
-        ArrayList<Student> students = new ArrayList<Student>();
-        for (Course course : getCourses()) {
-            // A student can be in multiple courses - Need to check for duplicates
-            for (Student student : course.getStudents()) {
-                if (!students.contains(student))
-                    students.add(student);
-            }
-        }
-
         return students;
     }
 
+    public void addStudent(Student student) {
+        if (!students.contains(student))
+            students.add(student);
+    }
+
+    public void removeStudent(Student student) {
+        if (students.contains(student))
+            students.remove(student);
+    }
+
     public Student checkStudentID(String studentID) {
-        for (Student student : getStudents()) {
+        for (Student student : students) {
             if (student.getStudentID().equals(studentID)) {
                 return student;
             }

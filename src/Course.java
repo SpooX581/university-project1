@@ -7,43 +7,84 @@ public class Course {
     private Professor professor;
     private ArrayList<Student> students;
     private ArrayList<Assignment> assignments;
+    private Department department;
 
-    Course(String name, Professor professor) {
+    // Course with professor
+    Course(String name, Professor professor, Department department) {
         this.courseID = UUID.randomUUID();
         this.name = name;
         this.professor = professor;
         this.students = new ArrayList<Student>();
         this.assignments = new ArrayList<Assignment>();
+        this.department = department;
 
         // Add Course to Profesor
-        if (professor != null)
+        if (professor != null) {
             professor.addCourse(this);
+
+            // Add Course to University & Department
+            if (department != null) {
+                addCourseToDepartment(department);
+            }
+        }
     }
 
-    // Course ID
+    // Course without professor
+    Course(String name, Department department) {
+        this.courseID = UUID.randomUUID();
+        this.name = name;
+        this.students = new ArrayList<Student>();
+        this.assignments = new ArrayList<Assignment>();
+        this.department = department;
+
+        // Add Course to Department & University
+        if (department != null) {
+            addCourseToDepartment(department);
+        }
+
+        // If there is no professor, set the substitute professor
+        Professor substituteProfessor = department.getSubstituteProfessor();
+        this.professor = substituteProfessor;
+        substituteProfessor.addCourse(this);
+    }
+
+    // Helpers
+    private void addCourseToDepartment(Department department) {
+        if (department != null) {
+            department.addCourse(this);
+            department.getUniversity().addCourse(this);
+        }
+    }
+
+    // Getter & Setter
     public UUID getCourseID() {
         return courseID;
     }
 
-    // Course Name
     public String getName() {
         return name;
     }
 
-    public void setCourseName(String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
-    // Professor
     public Professor getProfessor() {
         return professor;
     }
 
     public void setProfessor(Professor professor) {
-        this.professor = professor;
+        if (this.professor != null) {
+            this.professor = professor;
+
+            professor.addCourse(this);
+        }
     }
 
-    // Students
+    public Department getDepartment() {
+        return department;
+    }
+
     public ArrayList<Student> getStudents() {
         return students;
     }
@@ -86,7 +127,7 @@ public class Course {
             return notGradedStudents;
         }
 
-        // THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
+        // ! THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
         return null;
     }
 
@@ -122,13 +163,15 @@ public class Course {
             }
         }
 
-        // THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
+        // ! THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
     }
 
     // Other Methods
     @Override
     public String toString() {
-        return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor.getName() + "}";
+        return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor != null
+                ? professor.getName()
+                : "N/A" + "}";
     }
 
     @Override

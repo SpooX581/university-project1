@@ -250,7 +250,7 @@ public class ProfessorMenus extends StaffMenu {
 
   public static void removeStudentMenu(Professor professor, Course course) {
     String[] titles = { "=== Professor - Remove Student (" + course.getName() + ") ===",
-        "Which student do you want to remove:\n", };
+        "Which student do you want to remove from this course:\n", };
     ArrayList<Student> students = course.getStudents();
     int numOfStudents = students.size();
     String[] options;
@@ -622,6 +622,7 @@ public class ProfessorMenus extends StaffMenu {
 
   public static void inputGradeMenu(Professor professor, Assignment assignment, Student student) {
     String[] titles = { "=== Professor - Grading " + student.getName() + "'s " + assignment.getName() + " ===",
+        "Has the student submitted the assignment: " + (student.checkAssignmentSubmitted(assignment) ? "Yes" : "No"),
         "Input a grade from 0-" + assignment.getMaxScore() + " for this student:\n", };
 
     // ADD STUDENTS INFO
@@ -641,10 +642,10 @@ public class ProfessorMenus extends StaffMenu {
       return;
     }
 
-    double grade = Integer.parseInt(input);
+    double grade = Double.parseDouble(input);
 
     // Grade assignment from course
-    if (grade >= 0 && grade <= assignment.getMaxScore()) {
+    if (grade >= 0.0 && grade <= assignment.getMaxScore()) {
       professor.assignGrade(student, assignment, grade);
       selectStudentToGradeMenu(professor, assignment.getCourse(), assignment);
       return;
