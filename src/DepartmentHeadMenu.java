@@ -227,6 +227,10 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
+        if (professors.size() == 1) {
+
+        }
+
         // get option
         String option = Main.sc.next();
         if (!Main.checkMenuOption(option, true))
@@ -234,6 +238,12 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         boolean isValid = Main.validateInput(option, "int", options.length);
         if (!isValid) {
+            if (professors.size() == 1) {
+                System.out.println("There is only one professor to remove.");
+            }
+            else {
+                System.out.println("Invalid input. Please select the options listed.");
+            }
             removeProfessorMenu(departmentHead);
             return;
         }

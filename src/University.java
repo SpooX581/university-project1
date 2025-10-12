@@ -58,6 +58,12 @@ public class University {
             departments.add(department);
     }
 
+    public void removeDepartment(Department department) {
+        if (departments.contains(department)) {
+            departments.remove(department);
+        }
+    }
+
     // Check staff ID
     public Staff checkStaffID(String staffID, int role) {
         if (role == 1) {
