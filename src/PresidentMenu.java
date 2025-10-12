@@ -32,13 +32,13 @@ public class PresidentMenu {
             viewDepartmentsMenu(president);
             return;
         } else if (option.equals("2")) {
-            // manageProfessorsMenu(president);
+            manageDepartmentsMenu(president);
             return;
         } else if (option.equals("3")) {
-            // manageCoursesMenu(president);
+            addDepartmentsMenu(president);
             return;
         } else if (option.equals("4")) {
-            // manageCoursesMenu(president);
+            removeDepartmentsMenu(president);
             return;
         }
 
@@ -81,4 +81,118 @@ public class PresidentMenu {
             return;
         }
     }
+    // menu 3: manage professors
+    public static void manageDepartmentsMenu(President president) {
+        List<Department> departments = president.getUniversity().getDepartments();
+
+        String[] titles = { "=== Manage Departments ===",
+                "Here are the departments in this university:\n"
+        };
+
+        // list professors
+        if (departments.size() > 0) {
+            for (int i = 0; i < departments.size(); i++) {
+                titles[1] += (i + 1) + ". " + departments.get(i).getName() + " (ID: " + departments.get(i).getDepartmentID()
+                        + ")\n";
+            }
+        } else {
+            titles[1] += "No departments in this university!\n";
+        }
+
+        String[] options = { "1. Add a Department", "2. Remove a Department" };
+        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+        // get option
+        String option = Main.sc.next();
+        if (!Main.checkMenuOption(option, true))
+            return;
+
+        // check input
+        boolean isValid = Main.validateInput(option, "int", options.length);
+
+        if (!isValid) {
+            manageDepartmentsMenu(president);
+            return;
+        }
+
+        if (option.equals("1")) {
+            addDepartmentsMenu(president);
+        } else if (option.equals("2")) {
+            removeDepartmentsMenu(president);
+        } else {
+            System.out.println(Main.DEFAULT_ERROR_PROMPT);
+            manageDepartmentsMenu(president);
+        }
+    }
+
+    // menu: add professor
+    public static void addDepartmentsMenu(President president) {
+        String[] titles = { "=== President - Add Departments ===" };
+        Main.printOptions(titles, null, "Enter Department's name (EXIT to exit, MAIN to main menu): ");
+
+        // get option
+        String name = Main.sc.next();
+        if (!Main.checkMenuOption(name, true))
+            return;
+
+        if (!Main.validateInput(name, "string", 0)) {
+            addDepartmentsMenu(president);
+            return;
+        }
+
+        Department newDepartment = new Department(name);
+        president.addDepartment(newDepartment); //NEEDS TO BE IMPLEMENTED
+        System.out.println("Professor " + name + " added successfully!");
+
+        addDepartmentsMenu(president);
+    }
+
+    public static void removeDepartmentsMenu(President president) {
+        List<Department> departments = president.getUniversity().getDepartments();
+        String[] titles = { "=== President - Remove Departments ===",
+                "Which departments do you want to remove:\n"
+        };
+
+        String[] options;
+        if (departments.size() > 0) {
+            options = new String[departments.size()];
+            for (int i = 0; i < departments.size(); i++) {
+                options[i] = (i + 1) + ". " + departments.get(i).getName();
+            }
+        } else {
+            options = new String[] { "No professors to remove!" };
+            Main.printOptions(titles, options, null);
+
+            // Go back to manage Professors Menu
+            manageDepartmentsMenu(president);
+            return;
+        }
+
+        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+        // get option
+        String option = Main.sc.next();
+        if (!Main.checkMenuOption(option, true))
+            return;
+
+        boolean isValid = Main.validateInput(option, "int", options.length);
+        if (!isValid) {
+            removeDepartmentsMenu(president);
+            return;
+        }
+
+        if (departments.size() > 0) {
+            int departmentsIndex = Integer.parseInt(option) - 1;
+            Department department = departments.get(departmentsIndex);
+            if (departments != null) {
+                president.getUniversity().removeDepartment(department); //NEEDS TO BE IMPLEMENTED
+                System.out.println("Professor " + department.getName() + " removed successfully!");
+            }
+        } else {
+            System.out.println("No professors to remove!");
+            return;
+        }
+
+        manageDepartmentsMenu(president);
+    }   
 }
