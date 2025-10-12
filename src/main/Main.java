@@ -1,10 +1,7 @@
 package main;
 
 import java.util.Scanner;
-import java.io.FileReader;
 import java.time.LocalDate;
-import com.google.gson.*;
-import helpers.LocalDateAdapter;
 import java.util.HashMap;
 import java.util.ArrayList;
 
@@ -30,6 +27,7 @@ public class Main {
     public static final String EXIT_OPTION = "EXIT to exit program";
     public static final String BACK_OPTION = "BACK to go to previous menu";
     public static final String DEFAULT_ERROR_PROMPT = "\nERROR: Please enter a valid option!";
+    public static final int MAX_INSTANCES = 100;
 
     // Variables
     public static Scanner sc;

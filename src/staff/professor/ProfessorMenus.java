@@ -368,7 +368,7 @@ public class ProfessorMenus extends StaffMenu {
         String title = assignments.get(i).getName() + " (ID: " + assignments.get(i).getAssignmentID() + ")";
         HashMap<String, String> info = new HashMap<String, String>();
         info.put("Due Date", assignments.get(i).getDueDate().toString());
-        info.put("Max Score", String.valueOf(assignments.get(i).getMaxScore()));
+        info.put("Max Score", Double.toString(assignments.get(i).getMaxScore()));
 
         titles[1] += Main.formatInfo(i, title, info);
       }
@@ -558,6 +558,7 @@ public class ProfessorMenus extends StaffMenu {
     // Add Assignment
     professor.addAssignment(course, assignmentName, dueDate, maxScore);
     System.out.println("Assignment added successfully!");
+
     courseAssignmentsMenu(professor, course);
     return;
   }

@@ -9,7 +9,6 @@ import school.University;
 
 // Staff
 import staff.departmentHead.DepartmentHead;
-import staff.StaffMenu;
 
 public class PresidentMenu {
     public static final boolean ALLOW_MAIN = true;
@@ -154,7 +153,7 @@ public class PresidentMenu {
         String[] titles = { "=== President - Add Department ===" };
         Main.printOptions(titles, null, "Enter Department's name", SHOW_PROMPT,
                 ALLOW_MAIN, ALLOW_BACK);
-
+        Main.sc.nextLine(); // Consumes the leftover '\n'
         // get option
         String name = Main.sc.nextLine();
         if (!Main.checkMenuOption(name, ALLOW_MAIN))
@@ -188,31 +187,12 @@ public class PresidentMenu {
             return;
         }
 
-        // Create Staff ID
-        System.out.println(
-                "Enter 9-digit Staff ID for the new department head (MAIN to main menu, BACK to previous menu, EXIT to exit):");
-        String staffID = Main.sc.next();
-        if (!Main.checkMenuOption(staffID, ALLOW_MAIN))
-            return;
-
-        // Check if the program should go back to previous menu
-        if (Main.checkBackOption(staffID)) {
-            manageDepartmentsMenu(president);
-            return;
-        }
-
-        if (staffID.length() != 9) {
-            System.out.println("ERROR: Staff ID must be 9 digits!");
-            addDepartmentMenu(president);
-            return;
-        }
-
         // Create Department
         Department newDepartment = new Department(name, president.getUniversity());
         president.addDepartment(newDepartment);
 
         // Create Department Head
-        new DepartmentHead(deptHeadName, newDepartment, staffID);
+        new DepartmentHead(deptHeadName, newDepartment);
         System.out.println("Department " + name + " with Department Head " + deptHeadName + " added successfully!");
         manageDepartmentsMenu(president);
     }
