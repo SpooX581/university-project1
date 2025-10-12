@@ -187,8 +187,11 @@ public class DepartmentHeadMenu extends StaffMenu {
         String[] titles = { "=== Department Head - Add Professor (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter professor's name (EXIT to exit, MAIN to main menu): ");
 
+        Main.sc.nextLine();  // Consumes the leftover '\n'
+
         // get option
         String name = Main.sc.nextLine();
+        System.out.println("===" + name + "===");
         if (!Main.checkMenuOption(name, true))
             return;
 

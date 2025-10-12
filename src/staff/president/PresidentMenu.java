@@ -137,6 +137,8 @@ public class PresidentMenu {
         String[] titles = { "=== President - Add Department ===" };
         Main.printOptions(titles, null, "Enter Department's name (EXIT to exit, MAIN to main menu): ");
 
+        Main.sc.nextLine();  // Consumes the leftover '\n'
+
         // get option
         String name = Main.sc.nextLine();
         if (!Main.checkMenuOption(name, true))
