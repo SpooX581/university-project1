@@ -28,6 +28,30 @@ public class President extends Staff {
     }
   }
 
+  public void removeDepartment(Department department) {
+    if (university != null && department != null) {
+      if (university.getDepartments().contains(department)) {
+        // Remove Department From University
+        university.removeDepartment(department);
+
+        // Remove All Courses in the Department from Students
+        for (Course course : department.getCourses()) {
+          // Remove all courses fronm University
+          university.removeCourse(course);
+
+          for (Student student : course.getStudents()) {
+            student.removeCourse(course);
+          }
+        }
+
+        // Remove All Professors in the Department from University
+        for (Professor professor : department.getProfessors()) {
+          university.removeProfessor(professor);
+        }
+      }
+    }
+  }
+
   @Override
   public String toString() {
     return "President{name=" + this.getName() + ", universityName=" + this.university.getName() + "}";
