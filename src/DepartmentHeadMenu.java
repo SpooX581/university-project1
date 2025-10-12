@@ -240,8 +240,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         if (!isValid) {
             if (professors.size() == 1) {
                 System.out.println("There is only one professor to remove.");
-            }
-            else {
+            } else {
                 System.out.println("Invalid input. Please select the options listed.");
             }
             removeProfessorMenu(departmentHead);
