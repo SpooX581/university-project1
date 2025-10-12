@@ -16,15 +16,10 @@ public class Department {
         this.university = university;
         this.departmentHead = null;
         this.professors = new ArrayList<Professor>();
-        this.courses = new ArrayList<Course>(); 
+        this.courses = new ArrayList<Course>();
 
         // Create a Substitute Professor
         this.substituteProfessor = new Professor("Substitute Professor", this, UUID.randomUUID().toString(), true);
-    }
-
-    public Department(String name) {
-        this.name = name;
-        this.departmentID = UUID.randomUUID();
     }
 
     // Getter & Setters

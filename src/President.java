@@ -19,35 +19,17 @@ public class President extends Staff {
     this.university = university;
   }
 
+  // Methods
   public void addDepartment(Department department) {
     if (university != null && department != null) {
       if (!university.getDepartments().contains(department)) {
         university.addDepartment(department);
-          System.out.println("Department '" + department.getName() + "' was added.");
-      } 
-      else {
-        System.out.println("Department '" + department.getName() + "' already exists.");
       }
-    } 
-    else {
-      System.out.println("Unable to add department. Please check your input.");
     }
   }
 
   @Override
   public String toString() {
     return "President{name=" + this.getName() + ", universityName=" + this.university.getName() + "}";
-  }
-
-  @Override
-  public void addCourse(Course course) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'addCourse'");
-  }
-
-  @Override
-  public void removeCourse(Course course) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'removeCourse'");
   }
 }

@@ -31,11 +31,6 @@ abstract public class Staff {
     return this.staffID;
   }
 
-  // Methods
-  abstract public void addCourse(Course course);
-
-  abstract public void removeCourse(Course course);
-
   // Equals & HashCode
   @Override
   public boolean equals(Object other) {
