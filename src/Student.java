@@ -5,17 +5,33 @@ import java.util.Collections;
 public class Student {
     private String name;
     private String studentID;
+    private University university;
     private ArrayList<Course> courses;
     private HashMap<Course, ArrayList<StudentAssignment>> assignments;
 
-    public Student(String name, String studentID) {
+    public Student(String name, String studentID, University university) {
         this.name = name;
         this.studentID = studentID;
+        this.university = university;
         this.courses = new ArrayList<>();
         this.assignments = new HashMap<>();
+
+        if (university != null)
+            university.addStudent(this);
     }
 
-    // Name
+    // Getter & Setter
+    public University getUniversity() {
+        return university;
+    }
+
+    public void setUniversity(University university) {
+        if (university != null) {
+            this.university = university;
+            university.addStudent(this);
+        }
+    }
+
     public String getName() {
         return name;
     }
@@ -24,7 +40,6 @@ public class Student {
         this.name = name;
     }
 
-    // Student ID
     public String getStudentID() {
         return studentID;
     }
@@ -33,7 +48,6 @@ public class Student {
         this.studentID = studentID;
     }
 
-    // Courses
     public ArrayList<Course> getCourses() {
         return courses;
     }
@@ -42,7 +56,7 @@ public class Student {
         this.courses = courses;
     }
 
-    // GPA
+    // Methods
     public double calculateGPA() {
         double gpaSum = 0.0;
         int numOfGradedCourses = 0;
@@ -90,10 +104,12 @@ public class Student {
             }
         }
 
+        if (numOfGradedCourses == 0)
+            return 0.0;
+
         return gpaSum / numOfGradedCourses;
     }
 
-    // Assignments
     public ArrayList<StudentAssignment> getAssignments() {
         ArrayList<StudentAssignment> allAssignments = new ArrayList<StudentAssignment>();
 
@@ -163,6 +179,17 @@ public class Student {
         return sortedStudentAssignments;
     }
 
+    public boolean checkAssignmentSubmitted(Assignment assignment) {
+        Course course = assignment.getCourse();
+        ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
+        for (StudentAssignment a : studentAssignments) {
+            if (a.getAssignmentInfo().getAssignmentID().equals(assignment.getAssignmentID())) {
+                return a.isSubmitted();
+            }
+        }
+        return false;
+    }
+
     public void addAssignment(Assignment assignment) {
         Course course = assignment.getCourse();
 
@@ -183,15 +210,11 @@ public class Student {
             ArrayList<StudentAssignment> studentAssignments = assignments.get(course);
 
             // Check if the assignment is in the student assignments
-            StudentAssignment matchingStudentAssignment = null;
             for (StudentAssignment a : studentAssignments) {
                 if (a.getAssignmentInfo().getAssignmentID().equals(assignment.getAssignmentID())) {
-                    matchingStudentAssignment = a;
+                    studentAssignments.remove(a);
+                    break;
                 }
-            }
-
-            if (matchingStudentAssignment != null) {
-                studentAssignments.remove(matchingStudentAssignment);
             }
 
             // ! THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
@@ -204,7 +227,6 @@ public class Student {
         subbmittedAssignment.setSubmitted(true);
     }
 
-    // Courses
     public void enrollCourse(Course course) {
         if (!courses.contains(course)) {
             // Add course
@@ -228,22 +250,32 @@ public class Student {
         }
     }
 
-    public void dropCourse(Course course) {
+    // For when a course is being removed from the university
+    public void removeCourse(Course course) {
         if (courses.contains(course)) {
             // Remove Course
             courses.remove(course);
-
-            // Remove this student from Course's students
-            course.removeStudent(this);
 
             // Remove the assignments for this course
             assignments.remove(course);
         }
     }
 
+    // Drop a course
+    public void dropCourse(Course course) {
+        if (courses.contains(course)) {
+            // Remove Course
+            removeCourse(course);
+
+            // Remove this student from Course's students
+            course.removeStudent(this);
+        }
+    }
+
     @Override
     public String toString() {
-        return "Student{name=" + name + ", studentID=" + studentID + ", GPA=" + calculateGPA() + "}";
+        return "Student{name=" + name + ", studentID=" + studentID + ", university=" + university.getName() + ", GPA="
+                + calculateGPA() + "}";
     }
 
     @Override

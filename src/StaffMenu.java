@@ -1,4 +1,9 @@
 public class StaffMenu {
+  // Helper Methods
+  public static String formatProfessorInfo(Professor professor) {
+    return professor.getName() + (professor.isSubstitute() ? " (ID Hidden)" : " (ID: " + professor.getStaffID() + ")");
+  }
+
   // Menu 1: Staff Options
   public static void staffOptionsMenu() {
     String[] titles = { "=== Staff Options ===" };
@@ -78,4 +83,5 @@ public class StaffMenu {
     System.out.println("ERROR: Staff ID not found, please try again!");
     staffLoginMenu(role);
   }
+
 }

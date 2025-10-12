@@ -114,7 +114,7 @@ public class StudentMenus {
         // Add assignment info
         info.put("Submitted", assignment.isSubmitted() ? "Yes" : "No");
         info.put("Graded", assignment.isGraded() ? "Yes" : "No");
-        info.put("Grade", assignment.getGrade() * assignmentInfo.getMaxScore() + " / " + assignmentInfo.getMaxScore());
+        info.put("Grade", assignment.getGrade() + " / " + assignmentInfo.getMaxScore());
         info.put("Due Date",
             assignmentInfo.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
 
@@ -182,7 +182,7 @@ public class StudentMenus {
         Assignment assignmentInfo = assignment.getAssignmentInfo();
         Course course = assignmentInfo.getCourse();
         options[i] = ((i + 1) + ". " + course.getName() + ": " + assignmentInfo.getName()
-            + "\n - Due Date: " + assignmentInfo.getDueDate());
+            + "\n - Due Date: " + assignmentInfo.getDueDate()) + "\n";
       }
     } else {
       options = new String[1];

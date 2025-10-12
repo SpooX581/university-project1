@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class DepartmentHeadMenu extends StaffMenu {
 
@@ -72,20 +73,19 @@ public class DepartmentHeadMenu extends StaffMenu {
         ArrayList<Professor> professors = department.getProfessors();
 
         String[] titles = { "=== Manage Professors (" + department.getName() + ") ===",
-                "Here are the professors in this department:\n"
+                "Here are the professors in this department:\n", "What do you want to do?"
         };
 
         // list professors
         if (professors.size() > 0) {
             for (int i = 0; i < professors.size(); i++) {
-                titles[1] += (i + 1) + ". " + professors.get(i).getName() + " (ID: " + professors.get(i).getStaffID()
-                        + ")\n";
+                titles[1] += (i + 1) + ". " + StaffMenu.formatProfessorInfo(professors.get(i)) + "\n";
             }
         } else {
             titles[1] += "No professors in this department!\n";
         }
 
-        String[] options = { "1. Add a Professor", "2. Remove a Professor" };
+        String[] options = { "1. Add a Professor", "2. Remove a Professor", "3. Assign a Professor to a Course" };
         Main.printOptions(titles, options, Main.MAIN_PROMPT);
 
         // get option
@@ -103,27 +103,41 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         if (option.equals("1")) {
             addProfessorMenu(departmentHead);
+            return;
         } else if (option.equals("2")) {
             removeProfessorMenu(departmentHead);
-        } else {
-            System.out.println(Main.DEFAULT_ERROR_PROMPT);
-            manageProfessorsMenu(departmentHead);
+            return;
+        } else if (option.equals("3")) {
+            selectCourseToAssignMenu(departmentHead);
+            return;
         }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        manageProfessorsMenu(departmentHead);
     }
 
     // menu 4: manage courses
     public static void manageCoursesMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
         ArrayList<Course> courses = department.getCourses();
-
+        int numOfCourses = courses.size();
         String[] titles = { "=== Manage Courses (" + department.getName() + ") ===",
-                "Here are the courses in this department:\n"
+                "Here are the courses in this department:\n", "What do you want to do?"
         };
 
         // list courses
-        if (courses.size() > 0) {
-            for (int i = 0; i < courses.size(); i++) {
-                titles[1] += (i + 1) + ". " + courses.get(i).getName() + "\n";
+        if (numOfCourses > 0) {
+            for (int i = 0; i < numOfCourses; i++) {
+                Course course = courses.get(i);
+                String title = course.getName();
+                HashMap<String, String> info = new HashMap<String, String>();
+
+                // Add assignment info
+                info.put("Professor", course.getProfessor().getName());
+                info.put("Number of Students", String.valueOf(course.getStudents().size()));
+                info.put("Number of Assignments", String.valueOf(course.getAssignments().size()));
+
+                titles[1] += Main.formatInfo(i, title, info);
             }
         } else {
             titles[1] += "No courses in this department!\n";
@@ -146,12 +160,14 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         if (option.equals("1")) {
             addCourseMenu(departmentHead);
+            return;
         } else if (option.equals("2")) {
             removeCourseMenu(departmentHead);
-        } else {
-            System.out.println(Main.DEFAULT_ERROR_PROMPT);
-            manageCoursesMenu(departmentHead);
+            return;
         }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        manageCoursesMenu(departmentHead);
     }
 
     // menu: add professor
@@ -179,10 +195,9 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        Professor newProfessor = new Professor(name, department, staffID);
+        Professor newProfessor = new Professor(name, department, staffID, false);
         departmentHead.addProfessor(newProfessor);
         System.out.println("Professor " + name + " added successfully!");
-
         manageProfessorsMenu(departmentHead);
     }
 
@@ -190,8 +205,8 @@ public class DepartmentHeadMenu extends StaffMenu {
     public static void removeProfessorMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
         ArrayList<Professor> professors = department.getProfessors();
-
         String[] titles = { "=== Department Head - Remove Professor (" + department.getName() + ") ===",
+                "WARNING: This will remove the professor from all courses that they are teaching and from the University.\n",
                 "Which professor do you want to remove:\n"
         };
 
@@ -223,19 +238,18 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        if (professors.size() > 0) {
-            int professorIndex = Integer.parseInt(option) - 1;
-            Professor professor = professors.get(professorIndex);
-            if (professor != null) {
-                departmentHead.removeProfessor(professor);
-                System.out.println("Professor " + professor.getName() + " removed successfully!");
-            }
-        } else {
-            System.out.println("No professors to remove!");
+        // Get professor and remove from department and university
+        int professorIndex = Integer.parseInt(option) - 1;
+        Professor professor = professors.get(professorIndex);
+        if (professor != null) {
+            departmentHead.removeProfessor(professor);
+            System.out.println("Professor " + professor.getName() + " removed successfully!");
+            manageProfessorsMenu(departmentHead);
             return;
         }
 
-        manageProfessorsMenu(departmentHead);
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        removeProfessorMenu(departmentHead);
     }
 
     // add course
@@ -254,11 +268,11 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        Course newCourse = new Course(courseName, null);
+        // Create new course with no professor
+        Course newCourse = new Course(courseName, department);
         departmentHead.addCourse(newCourse);
 
         System.out.println("Course " + courseName + " added successfully!");
-
         manageCoursesMenu(departmentHead);
     }
 
@@ -268,6 +282,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         ArrayList<Course> courses = department.getCourses();
 
         String[] titles = { "=== Department Head - Remove Course (" + department.getName() + ") ===",
+                "WARNING: This will remove the course from all professors, students, and from the University.\n\n",
                 "Which course do you want to remove:\n"
         };
 
@@ -299,17 +314,124 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        if (courses.size() > 0) {
-            int courseIndex = Integer.parseInt(option) - 1;
-            Course course = courses.get(courseIndex);
-            if (course != null) {
-                departmentHead.removeCourse(course);
-                System.out.println("Course " + course.getName() + " removed successfully!");
-            }
-        } else {
-            System.out.println("No courses to remove!");
+        int courseIndex = Integer.parseInt(option) - 1;
+        Course course = courses.get(courseIndex);
+        if (course != null) {
+            departmentHead.removeCourse(course);
+            System.out.println("Course " + course.getName() + " removed successfully!");
             manageCoursesMenu(departmentHead);
             return;
         }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        removeCourseMenu(departmentHead);
+        return;
+    }
+
+    // select course to assign professor to
+    public static void selectCourseToAssignMenu(DepartmentHead departmentHead) {
+        Department department = departmentHead.getDepartment();
+        ArrayList<Course> courses = department.getCoursesWithoutProfessor();
+        String[] titles = { "=== Department Head - Assign Professor to Course (" + department.getName() + ") ===",
+                "Can only assign professors to courses that have no professor or have a substitute professor.\n",
+                "Which course do you want to assign a professor to?\n"
+        };
+
+        /*
+         * Add all courses that have no professor
+         * or have a substitute professor to options
+         */
+        // options
+        String[] options;
+        if (courses.size() > 0) {
+            options = new String[courses.size()];
+            for (int i = 0; i < courses.size(); i++) {
+                options[i] = (i + 1) + ". " + courses.get(i).getName();
+            }
+        } else {
+            options = new String[] { "No courses to assign a professor to!" };
+            Main.printOptions(titles, options, null);
+
+            // Go back to manage Courses Menu
+            manageProfessorsMenu(departmentHead);
+            return;
+        }
+
+        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+        // Get option
+        String option = Main.sc.next();
+        if (!Main.checkMenuOption(option, true))
+            return;
+
+        boolean isValid = Main.validateInput(option, "int", options.length);
+        if (!isValid) {
+            selectCourseToAssignMenu(departmentHead);
+            return;
+        }
+
+        // Get course and send to next menu
+        int courseIndex = Integer.parseInt(option) - 1;
+        Course course = courses.get(courseIndex);
+        if (course != null) {
+            assignProfessorToCourseMenu(departmentHead, course);
+            return;
+        }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        selectCourseToAssignMenu(departmentHead);
+    }
+
+    public static void assignProfessorToCourseMenu(DepartmentHead departmentHead, Course course) {
+        Department department = departmentHead.getDepartment();
+        ArrayList<Professor> professors = department.getProfessors();
+        String[] titles = { "=== Department Head - Assign Professor to Course (" + department.getName() + ") ===",
+                "Course: " + course.getName() + "\n",
+                "Which professor do you want to assign to the course?\n"
+        };
+
+        // Add all professors in the department to options
+        String[] options;
+        if (professors.size() > 0) {
+            options = new String[professors.size()];
+            for (int i = 0; i < professors.size(); i++) {
+                options[i] = (i + 1) + ". " + professors.get(i).getName();
+            }
+        } else {
+            options = new String[] { "No professors to assign to the course!" };
+            Main.printOptions(titles, options, null);
+
+            // Go back to select course to assign professor to menu
+            manageProfessorsMenu(departmentHead);
+            return;
+        }
+
+        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+
+        // Get option
+        String option = Main.sc.next();
+        if (!Main.checkMenuOption(option, true))
+            return;
+
+        boolean isValid = Main.validateInput(option, "int", options.length);
+        if (!isValid) {
+            assignProfessorToCourseMenu(departmentHead, course);
+            return;
+        }
+
+        // Get professor and assign to course
+        int professorIndex = Integer.parseInt(option) - 1;
+        Professor professor = professors.get(professorIndex);
+        if (professor != null) {
+            course.setProfessor(professor);
+            System.out.println(
+                    "Professor " + professor.getName() + " assigned to course " + course.getName() + " successfully!");
+            manageProfessorsMenu(departmentHead);
+            return;
+        }
+
+        System.out.println(Main.DEFAULT_ERROR_PROMPT);
+        assignProfessorToCourseMenu(departmentHead, course);
+        return;
     }
 }

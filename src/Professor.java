@@ -1,24 +1,34 @@
 import java.util.ArrayList;
 import java.time.LocalDate;
 
-public class Professor extends Staff {
+public class Professor extends Staff implements CourseManager {
     private ArrayList<Course> courses;
     private Department department;
+    private boolean isSubstitute;
 
     // Constructor
-    Professor(String name, Department department, String staffID) {
+    Professor(String name, Department department, String staffID, boolean isSubstitute) {
         super(name, 1, staffID);
         this.department = department;
         this.courses = new ArrayList<Course>();
+        this.isSubstitute = isSubstitute;
 
         // Add Professor to Department
-        if (department != null)
+        if (department != null && !isSubstitute) {
             department.addProfessor(this);
+
+            // Add Professor to University
+            department.getUniversity().addProfessor(this);
+        }
     }
 
     // Getter & Setter
     public Department getDepartment() {
         return department;
+    }
+
+    public boolean isSubstitute() {
+        return isSubstitute;
     }
 
     public ArrayList<Course> getCourses() {
@@ -29,17 +39,23 @@ public class Professor extends Staff {
         this.courses = courses;
     }
 
-    // Methods
+    // CourseManager Interface methods
+
+    // Start teaching a course
+    @Override
     public void addCourse(Course course) {
         if (!courses.contains(course))
             courses.add(course);
     }
 
+    // Stop teaching a course
+    @Override
     public void removeCourse(Course course) {
         if (courses.contains(course))
             courses.remove(course);
     }
 
+    // Methods
     public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore) {
         if (courses.contains(course)) {
             // Automatically calls course.addAssignment
@@ -77,7 +93,12 @@ public class Professor extends Staff {
             course.removeStudent(student);
     }
 
-    public void assignGrade(Student student, Assignment assignment, double grade) {
+    public void assignGrade(Student student, Assignment assignment, double grade) throws IllegalArgumentException {
+        Double maxScore = assignment.getMaxScore();
+        if (grade < 0.0 || grade > maxScore) {
+            throw new IllegalArgumentException("Grade must be between 0 and " + maxScore);
+        }
+
         Course course = assignment.getCourse();
         if (this.courses.contains(course)) {
             ArrayList<StudentAssignment> studentAssignments = student.getAssignments(course);
