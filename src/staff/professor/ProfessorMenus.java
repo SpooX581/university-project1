@@ -449,7 +449,7 @@ public class ProfessorMenus extends StaffMenu {
   public static void inputDueDateMenu(Professor professor, Course course, String assignmentName, double maxScore) {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===",
         "\nAssignment Name: " + assignmentName,
-        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD and within 60 days." };
+        "Max Score: " + maxScore + "\n", "The date should be in the format of YYYY-MM-DD and within 60 days after today." };
     Main.printOptions(titles, null,
         "Enter a due date for the assignment (MAIN to go to main menu, EXIT to exit program): ");
 
