@@ -188,7 +188,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, null, "Enter professor's name (EXIT to exit, MAIN to main menu): ");
 
         // get option
-        String name = Main.sc.next();
+        String name = Main.sc.nextLine();
         if (!Main.checkMenuOption(name, true))
             return;
 
@@ -279,7 +279,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, null, "Enter course name (EXIT to exit, MAIN to main menu): ");
 
         // get option
-        String courseName = Main.sc.next();
+        String courseName = Main.sc.nextLine();
         if (!Main.checkMenuOption(courseName, true))
             return;
 

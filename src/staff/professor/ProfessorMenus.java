@@ -371,7 +371,7 @@ public class ProfessorMenus extends StaffMenu {
         "Enter a name for the assignment (MAIN to go to main menu, EXIT to exit program): ");
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.sc.nextLine();
     boolean shouldContinue = Main.checkMenuOption(option, true);
     if (!shouldContinue)
       return;

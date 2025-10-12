@@ -138,7 +138,7 @@ public class PresidentMenu {
         Main.printOptions(titles, null, "Enter Department's name (EXIT to exit, MAIN to main menu): ");
 
         // get option
-        String name = Main.sc.next();
+        String name = Main.sc.nextLine();
         if (!Main.checkMenuOption(name, true))
             return;
 
@@ -149,7 +149,7 @@ public class PresidentMenu {
 
         // Create Department Head Name
         System.out.println("Enter Department Head's name (EXIT to exit, MAIN to main menu): ");
-        String deptHeadName = Main.sc.next();
+        String deptHeadName = Main.sc.nextLine();
         if (!Main.checkMenuOption(deptHeadName, true))
             return;
 

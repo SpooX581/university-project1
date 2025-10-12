@@ -162,56 +162,95 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         sc = scanner;
 
+        // Pre-loading data.
         // University
         University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
         university = SJSU;
 
         // President
-        President president = new President("Brock Purdy", "090909090", SJSU);
+        President president = new President("Cynthia Teniente-Matson", "000000001", SJSU);
 
         // Department
         Department CSDept = new Department("Computer Science Department", SJSU);
+        Department CMPEDept = new Department("Computer Engineering Department", SJSU);
         SJSU.addDepartment(CSDept);
+        SJSU.addDepartment(CMPEDept);
 
         // Department Head
-        DepartmentHead deptHead = new DepartmentHead("Fred Warner", CSDept, "545454545");
+        DepartmentHead CSDeptHead = new DepartmentHead("Paula Pena", CSDept, "123123123");
+        DepartmentHead CMPEDeptHead = new DepartmentHead("Queen Branch", CMPEDept, "321321321");
 
         // Professor
-        Professor prof = new Professor("Telvin Zhong", CSDept, "151515151", false);
+        Professor CSProf1 = new Professor("Telvin Zhong", CSDept, "151151151", false);
+        Professor CSProf2 = new Professor("Vivienne Hinton", CSDept, "146146146", false);
+
+        Professor CMPEProf1 = new Professor("Dion Reilly", CMPEDept, "165165165", false);
+        Professor CMPEProf2 = new Professor("Annabella Gibson", CMPEDept, "120120120", false);
 
         // CS151
-        Course CS151 = new Course("CS151", prof, CSDept);
-        Assignment codingHW = new Assignment("Coding HW", LocalDate.of(2025, 10, 11), 10.0, CS151);
-        Assignment midtermOne = new Assignment("Midterm 1", LocalDate.of(2025, 10, 13), 50.0, CS151);
-
-        // CMPE165
-        Course CMPE165 = new Course("CMPE165", prof, CSDept);
-        prof.addAssignment(CMPE165, "Midterm 1", LocalDate.of(2025, 10, 12), 50.0);
-        prof.addAssignment(CMPE165, "Project Design", LocalDate.of(2025, 10, 14), 100.0);
+        Course CS151 = new Course("CS151", CSProf1, CSDept);
+        CSProf1.addAssignment(CS151, "CS151 Exam", LocalDate.of(2025, 12, 12), 50.0);
 
         // CS146 (no professor)
         Course CS146 = new Course("CS146", CSDept);
+        Assignment a1 = new Assignment("CS146 Exam", LocalDate.of(2025, 12, 13), 50.0, CS146);
 
+        // CMPE165
+        Course CMPE165 = new Course("CMPE165", CMPEProf1, CSDept);
+        CMPEProf1.addAssignment(CMPE165, "CMPE165 Exam", LocalDate.of(2025, 12, 11), 50.0);
+        
+        // CMPE120
+        Course CMPE120 = new Course("CMPE120", CMPEProf2, CSDept);
+        CMPEProf2.addAssignment(CMPE120, "CMPE120 Exam", LocalDate.of(2025, 12, 10), 50.0);
+
+        // Student (Kaelen)
+        Student s1 = new Student("Kaelen Pe Benito", "015382211", SJSU);
+        s1.enrollCourse(CS151);
+        s1.enrollCourse(CS146);
+        s1.enrollCourse(CMPE165);
+        s1.enrollCourse(CMPE120);
+
+        // Student
+        Student s2 = new Student("Tristan Clark Castillo", "123456789", SJSU);
+        s2.enrollCourse(CS151);
+        s2.enrollCourse(CS146);
+        s2.enrollCourse(CMPE165);
+        s2.enrollCourse(CMPE120);
+
+        // Student
+        Student s3 = new Student("Jordan Truong", "987654321", SJSU);
+        // s3.enrollCourse(CS151);
+        s3.enrollCourse(CS146);
+        s3.enrollCourse(CMPE165);
+        s3.enrollCourse(CMPE120);
+
+        // Student
+        Student s4 = new Student("Thi Ngoc Duyen Lam", "456123789", SJSU);
+        // s4.enrollCourse(CS151);
+        s4.enrollCourse(CS146);
+        s4.enrollCourse(CMPE165);
+        s4.enrollCourse(CMPE120);
+        
         // Getting Students Data
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-                .setPrettyPrinting()
-                .create();
-        try {
-            FileReader reader = new FileReader("data/students.json");
-            Student[] students = gson.fromJson(reader, Student[].class);
+        // Gson gson = new GsonBuilder()
+        //         .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+        //         .setPrettyPrinting()
+        //         .create();
+        // try {
+        //     FileReader reader = new FileReader("data/students.json");
+        //     Student[] students = gson.fromJson(reader, Student[].class);
 
-            for (Student student : students) {
-                student.setUniversity(SJSU);
-                CS151.addStudent(student);
+        //     for (Student student : students) {
+        //         student.setUniversity(SJSU);
+        //         CS151.addStudent(student);
 
-                if (student.getStudentID().equals("123456789")) {
-                    CMPE165.addStudent(student);
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        //         if (student.getStudentID().equals("123456789")) {
+        //             CMPE165.addStudent(student);
+        //         }
+        //     }
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
 
         mainMenu();
 
