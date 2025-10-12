@@ -307,6 +307,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, null, "Enter course name", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         Main.sc.nextLine(); // Consumes the leftover '\n'
+        
         // get option
         String courseName = Main.sc.nextLine();
         if (!Main.checkMenuOption(courseName, ALLOW_MAIN))

@@ -416,6 +416,8 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===", };
     Main.printOptions(titles, null, "Enter a name for the assignment", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
+    Main.sc.nextLine(); // Consumes the leftover '\n'
+
     // Get Option
     String option = Main.sc.nextLine();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
