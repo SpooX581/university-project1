@@ -12,6 +12,13 @@ abstract public class Staff {
     this.staffID = staffID;
   }
 
+  // overloaded constructor
+  public Staff(String name, int role) {
+    this.name = name;
+    this.role = role;
+    this.staffID = randomStaffIDGen();
+  }
+
   // Getters & Setters
   public String getName() {
     return this.name;
@@ -31,6 +38,10 @@ abstract public class Staff {
 
   public String getStaffID() {
     return this.staffID;
+  }
+
+  private static String randomStaffIDGen() {
+    return String.valueOf(100_000_000 + (int)(Math.random() * 900_000_000));
   }
 
   // Equals & HashCode
