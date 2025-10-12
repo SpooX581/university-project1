@@ -1,7 +1,21 @@
+package staff.professor;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.time.LocalDate;
+
+import main.Main;
+// School
+import school.Assignment;
+import school.Course;
+import school.Department;
+
+// Staff
+import staff.StaffMenu;
+
+// Student
+import student.Student;
 
 public class ProfessorMenus extends StaffMenu {
 

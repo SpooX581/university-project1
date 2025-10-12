@@ -1,3 +1,5 @@
+package staff;
+
 abstract public class Staff {
   private String staffID;
   private String name;

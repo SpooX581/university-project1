@@ -1,3 +1,14 @@
+package staff;
+
+// Staff
+import staff.president.President;
+import staff.president.PresidentMenu;
+import staff.professor.Professor;
+import staff.professor.ProfessorMenus;
+import main.Main;
+import staff.departmentHead.DepartmentHead;
+import staff.departmentHead.DepartmentHeadMenu;
+
 public class StaffMenu {
   // Helper Methods
   public static String formatProfessorInfo(Professor professor) {

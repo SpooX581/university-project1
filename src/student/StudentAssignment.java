@@ -1,4 +1,9 @@
+package student;
+
 import java.util.UUID;
+
+// School
+import school.Assignment;
 
 public class StudentAssignment {
   private UUID studentAssignmentID;

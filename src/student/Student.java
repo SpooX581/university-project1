@@ -1,6 +1,13 @@
+package student;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Collections;
+
+// School
+import school.Assignment;
+import school.Course;
+import school.University;
 
 public class Student {
     private String name;

@@ -1,5 +1,20 @@
-import java.util.ArrayList;
+package staff.professor;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+
+// School
+import school.Assignment;
+import school.Course;
+import school.Department;
+
+// Staff
+import staff.CourseManager;
+import staff.Staff;
+
+// Student
+import student.Student;
+import student.StudentAssignment;
 
 public class Professor extends Staff implements CourseManager {
     private ArrayList<Course> courses;
@@ -7,7 +22,7 @@ public class Professor extends Staff implements CourseManager {
     private boolean isSubstitute;
 
     // Constructor
-    Professor(String name, Department department, String staffID, boolean isSubstitute) {
+    public Professor(String name, Department department, String staffID, boolean isSubstitute) {
         super(name, 1, staffID);
         this.department = department;
         this.courses = new ArrayList<Course>();

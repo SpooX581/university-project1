@@ -1,5 +1,16 @@
+package staff.departmentHead;
+
 import java.util.ArrayList;
 import java.util.HashMap;
+
+import main.Main;
+// School   
+import school.Course;
+import school.Department;
+
+// Staff
+import staff.StaffMenu;
+import staff.professor.Professor;
 
 public class DepartmentHeadMenu extends StaffMenu {
 

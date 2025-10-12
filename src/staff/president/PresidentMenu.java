@@ -1,4 +1,14 @@
+package staff.president;
+
 import java.util.List;
+
+import main.Main;
+// School
+import school.Department;
+import school.University;
+
+// Staff
+import staff.departmentHead.DepartmentHead;
 
 public class PresidentMenu {
     // menu 1: main menu

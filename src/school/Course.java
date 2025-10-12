@@ -1,5 +1,14 @@
+package school;
+
 import java.util.ArrayList;
 import java.util.UUID;
+
+// Staff
+import staff.professor.Professor;
+
+// Student
+import student.Student;
+import student.StudentAssignment;
 
 public class Course {
     private UUID courseID;
@@ -10,7 +19,7 @@ public class Course {
     private Department department;
 
     // Course with professor
-    Course(String name, Professor professor, Department department) {
+    public Course(String name, Professor professor, Department department) {
         this.courseID = UUID.randomUUID();
         this.name = name;
         this.professor = professor;
@@ -30,7 +39,7 @@ public class Course {
     }
 
     // Course without professor
-    Course(String name, Department department) {
+    public Course(String name, Department department) {
         this.courseID = UUID.randomUUID();
         this.name = name;
         this.students = new ArrayList<Student>();

@@ -1,3 +1,5 @@
+package main;
+
 import java.util.Scanner;
 import java.io.FileReader;
 import java.time.LocalDate;
@@ -5,6 +7,22 @@ import com.google.gson.*;
 import helpers.LocalDateAdapter;
 import java.util.HashMap;
 import java.util.ArrayList;
+
+// School
+import school.Assignment;
+import school.Course;
+import school.Department;
+import school.University;
+
+// Staff
+import staff.departmentHead.DepartmentHead;
+import staff.professor.Professor;
+import staff.StaffMenu;
+import staff.president.President;
+
+// Student
+import student.Student;
+import student.StudentMenus;
 
 public class Main {
     // Constants
@@ -112,7 +130,7 @@ public class Main {
     public static void mainMenu() {
         // Print Texts
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
-        String[] options = { "1. Staff", "2. Student", "3. Create a new account" };
+        String[] options = { "1. Staff", "2. Student" };
         printOptions(titles, options, START_PROMPT);
 
         // Get Option
@@ -133,9 +151,6 @@ public class Main {
             return;
         } else if (option.equals("2")) {
             StudentMenus.studentLoginMenu();
-            return;
-        } else if (option.equals("3")) {
-            System.out.println("Create a new account");
             return;
         }
 

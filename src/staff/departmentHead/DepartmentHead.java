@@ -1,4 +1,18 @@
+package staff.departmentHead;
+
 import java.util.ArrayList;
+
+// School
+import school.Course;
+import school.Department;
+
+// Staff
+import staff.CourseManager;
+import staff.Staff;
+import staff.professor.Professor;
+
+// Student
+import student.Student;
 
 public class DepartmentHead extends Staff implements CourseManager {
   private Department department;

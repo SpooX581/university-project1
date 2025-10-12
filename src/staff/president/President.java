@@ -1,3 +1,17 @@
+package staff.president;
+
+// School
+import school.Course;
+import school.Department;
+import school.University;
+
+// Staff
+import staff.Staff;
+import staff.professor.Professor;
+
+// Student
+import student.Student;
+
 public class President extends Staff {
   private University university;
 

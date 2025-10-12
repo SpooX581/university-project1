@@ -1,7 +1,15 @@
+package student;
+
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+
+import main.Main;
+
+// School
+import school.Assignment;
+import school.Course;
 
 public class StudentMenus {
   // Helper Methods

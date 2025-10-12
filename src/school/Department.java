@@ -1,5 +1,11 @@
+package school;
+
 import java.util.ArrayList;
 import java.util.UUID;
+
+// Staff
+import staff.departmentHead.DepartmentHead;
+import staff.professor.Professor;
 
 public class Department {
     private UUID departmentID;

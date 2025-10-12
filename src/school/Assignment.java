@@ -1,3 +1,5 @@
+package school;
+
 import java.time.LocalDate;
 import java.util.UUID;
 

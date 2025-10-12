@@ -1,4 +1,15 @@
+package school;
+
 import java.util.*;
+
+// Staff
+import staff.departmentHead.DepartmentHead;
+import staff.Staff;
+import staff.president.President;
+import staff.professor.Professor;
+
+// Student
+import student.Student;
 
 public class University {
     private String name;
