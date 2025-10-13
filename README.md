@@ -20,7 +20,7 @@ Run the command: java -jar \*.jar
 
 university-CS151-Fall-2025
 
-        exceptions:
+        exceptions: Thi
 
         main
             Main: Kaelen, Jordan, Thi
