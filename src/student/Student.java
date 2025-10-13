@@ -27,6 +27,7 @@ public class Student {
     private ArrayList<Course> courses;
     private HashMap<Course, ArrayList<StudentAssignment>> assignments;
 
+    // Constructors
     public Student(String name, String studentID, University university) throws TooManyInstancesException {
         // Instance Constants
         if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
@@ -65,17 +66,7 @@ public class Student {
             university.addStudent(this);
     }
 
-    private static String randomStudentIDGen() {
-        int studentID = 100_000_000 + (int) (Math.random() * 900_000_000);
-        if (STUDENT_IDS.contains(studentID)) {
-            return randomStudentIDGen();
-        }
-
-        STUDENT_IDS.add(studentID);
-        return String.valueOf(studentID);
-    }
-
-    // Getter & Setter
+    // Getters & Setters
     public University getUniversity() {
         return university;
     }
@@ -112,6 +103,16 @@ public class Student {
     }
 
     // Methods
+    private String randomStudentIDGen() {
+        int studentID = 100_000_000 + (int) (Math.random() * 900_000_000);
+        if (STUDENT_IDS.contains(studentID)) {
+            return randomStudentIDGen();
+        }
+
+        STUDENT_IDS.add(studentID);
+        return String.valueOf(studentID);
+    }
+
     public double calculateGPA() {
         double gpaSum = 0.0;
         int numOfGradedCourses = 0;
@@ -323,6 +324,7 @@ public class Student {
         }
     }
 
+    // Override Methods
     @Override
     public String toString() {
         return "Student{name=" + name + ", studentID=" + studentID + ", university=" + university.getName() + ", GPA="

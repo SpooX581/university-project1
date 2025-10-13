@@ -22,6 +22,7 @@ public class University {
     private static int TOTAL_INSTANCES = 0;
 
     // Instance Variables
+    private UUID universityID;
     private String name;
     private List<Department> departments;
     private String location;
@@ -31,6 +32,7 @@ public class University {
     private List<Professor> professors;
     private List<Course> courses;
 
+    // Constructor
     public University(String name, String location, double rating) throws TooManyInstancesException {
         if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
             throw new TooManyInstancesException(
@@ -39,6 +41,7 @@ public class University {
             TOTAL_INSTANCES++;
         }
 
+        this.universityID = UUID.randomUUID();
         this.name = name;
         this.location = location;
         this.rating = rating;
@@ -49,7 +52,11 @@ public class University {
         this.courses = new ArrayList<>();
     }
 
-    // Name
+    // Getters & Setters
+    public UUID getUniversityID() {
+        return universityID;
+    }
+
     public String getName() {
         return name;
     }
@@ -58,7 +65,6 @@ public class University {
         this.name = name;
     }
 
-    // Location
     public String getLocation() {
         return location;
     }
@@ -67,7 +73,6 @@ public class University {
         this.location = location;
     }
 
-    // Rating
     public double getRating() {
         return rating;
     }
@@ -76,11 +81,31 @@ public class University {
         this.rating = rating;
     }
 
-    // Departments
     public List<Department> getDepartments() {
         return departments;
     }
 
+    public President getPresident() {
+        return president;
+    }
+
+    public void setPresident(President president) {
+        this.president = president;
+    }
+
+    public List<Professor> getProfessors() {
+        return professors;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
+    }
+
+    public List<Student> getStudents() {
+        return students;
+    }
+
+    // Methods
     public void addDepartment(Department department) {
         if (!departments.contains(department))
             departments.add(department);
@@ -92,7 +117,6 @@ public class University {
         }
     }
 
-    // Check staff ID
     public Staff checkStaffID(String staffID, int role) {
         if (role == 1) {
             for (Professor professor : professors) {
@@ -115,16 +139,6 @@ public class University {
         return null;
     }
 
-    // President
-    public President getPresident() {
-        return president;
-    }
-
-    public void setPresident(President president) {
-        this.president = president;
-    }
-
-    // Department Heads
     public List<DepartmentHead> getDepartmentHeads() {
         ArrayList<DepartmentHead> departmentHeads = new ArrayList<DepartmentHead>();
         for (Department department : departments) {
@@ -132,11 +146,6 @@ public class University {
         }
 
         return departmentHeads;
-    }
-
-    // Professors
-    public List<Professor> getProfessors() {
-        return professors;
     }
 
     public void addProfessor(Professor professor) {
@@ -149,11 +158,6 @@ public class University {
             professors.remove(professor);
     }
 
-    // Courses
-    public List<Course> getCourses() {
-        return courses;
-    }
-
     public void addCourse(Course course) {
         if (!courses.contains(course))
             courses.add(course);
@@ -162,11 +166,6 @@ public class University {
     public void removeCourse(Course course) {
         if (courses.contains(course))
             courses.remove(course);
-    }
-
-    // Students
-    public List<Student> getStudents() {
-        return students;
     }
 
     public void addStudent(Student student) {
@@ -189,8 +188,26 @@ public class University {
         return null;
     }
 
+    // Override Methods
     @Override
     public String toString() {
-        return "University{name=" + name + ", location=" + location + ", rating=" + rating + "}";
+        return "University{name=" + name + ", universityID=" + universityID + ", location=" + location + ", rating="
+                + rating + "}";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof University) {
+            University otherUniversity = (University) other;
+            if (this.universityID.equals(otherUniversity.getUniversityID()))
+                return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return universityID.hashCode();
     }
 }

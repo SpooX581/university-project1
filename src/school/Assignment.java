@@ -41,18 +41,15 @@ public class Assignment {
             course.addAssignment(this);
     }
 
-    // Getters & Setter
-    // Assignment ID
+    // Getters & Setters
     public UUID getAssignmentID() {
         return assignmentID;
     }
 
-    // Course
     public Course getCourse() {
         return course;
     }
 
-    // Name
     public String getName() {
         return name;
     }
@@ -61,7 +58,6 @@ public class Assignment {
         this.name = name;
     }
 
-    // Due Date
     public LocalDate getDueDate() {
         return dueDate;
     }
@@ -70,7 +66,6 @@ public class Assignment {
         this.dueDate = dueDate;
     }
 
-    // Max Score
     public double getMaxScore() {
         return maxScore;
     }
@@ -79,6 +74,7 @@ public class Assignment {
         this.maxScore = maxScore;
     }
 
+    // Override Methods
     @Override
     public String toString() {
         return "Assignment{name=" + name + ", dueDate=" + dueDate + ", maxScore=" + maxScore + "}";

@@ -69,6 +69,7 @@ public class President extends Staff {
     }
   }
 
+  // Override Methods
   @Override
   public String toString() {
     return "President{name=" + this.getName() + ", universityName=" + this.university.getName() + "}";

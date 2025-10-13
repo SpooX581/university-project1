@@ -20,7 +20,7 @@ abstract public class Staff {
   private String name;
   private int role; // 1 = Professor, 2 = Department Head, 3 = President
 
-  // Constructor
+  // Constructors
   public Staff(String name, int role, String staffID) throws TooManyInstancesException {
     if (getTotalInstances(role) >= Main.MAX_INSTANCES) {
       throw new TooManyInstancesException(
@@ -34,7 +34,6 @@ abstract public class Staff {
     this.staffID = staffID;
   }
 
-  // overloaded constructor
   public Staff(String name, int role) throws TooManyInstancesException {
     if (getTotalInstances(role) >= Main.MAX_INSTANCES) {
       throw new TooManyInstancesException(
@@ -69,7 +68,8 @@ abstract public class Staff {
     return this.staffID;
   }
 
-  private static String randomStaffIDGen() {
+  // Methods
+  private String randomStaffIDGen() {
     int staffID = 100_000_000 + (int) (Math.random() * 900_000_000);
     if (STAFF_IDS.contains(staffID)) {
       return randomStaffIDGen();
@@ -79,7 +79,7 @@ abstract public class Staff {
     return String.valueOf(staffID);
   }
 
-  private static void incTotalInstances(int role) {
+  private void incTotalInstances(int role) {
     if (role == 1) {
       TOTAL_PROFESSOR_INSTANCES++;
     } else if (role == 2) {
@@ -89,7 +89,7 @@ abstract public class Staff {
     }
   }
 
-  public static int getTotalInstances(int role) {
+  public int getTotalInstances(int role) {
     if (role == 1) {
       return TOTAL_PROFESSOR_INSTANCES;
     } else if (role == 2) {
@@ -101,7 +101,12 @@ abstract public class Staff {
     return 0;
   }
 
-  // Equals & HashCode
+  // Override Methods
+  @Override
+  public String toString() {
+    return "Staff{name=" + name + ", staffID=" + staffID + ", role=" + role + "}";
+  }
+
   @Override
   public boolean equals(Object other) {
     if (other instanceof Staff) {
