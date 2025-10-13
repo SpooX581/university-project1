@@ -268,27 +268,6 @@ public class Main {
         s4.enrollCourse(CMPE165);
         s4.enrollCourse(CMPE120);
 
-        // Getting Students Data
-        // Gson gson = new GsonBuilder()
-        // .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-        // .setPrettyPrinting()
-        // .create();
-        // try {
-        // FileReader reader = new FileReader("data/students.json");
-        // Student[] students = gson.fromJson(reader, Student[].class);
-
-        // for (Student student : students) {
-        // student.setUniversity(SJSU);
-        // CS151.addStudent(student);
-
-        // if (student.getStudentID().equals("123456789")) {
-        // CMPE165.addStudent(student);
-        // }
-        // }
-        // } catch (Exception e) {
-        // e.printStackTrace();
-        // }
-
         mainMenu();
 
         sc.close();
