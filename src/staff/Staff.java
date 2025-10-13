@@ -1,7 +1,6 @@
 package staff;
 
-// School
-import school.University;
+import java.util.ArrayList;
 
 // Exceptions
 import exceptions.TooManyInstancesException;
@@ -14,12 +13,12 @@ abstract public class Staff {
   private static int TOTAL_PROFESSOR_INSTANCES = 0;
   private static int TOTAL_DEPARTMENT_HEAD_INSTANCES = 0;
   private static int TOTAL_PRESIDENT_INSTANCES = 0;
+  private static ArrayList<Integer> STAFF_IDS = new ArrayList<>();
 
   // Instance Variables
   private String staffID;
   private String name;
   private int role; // 1 = Professor, 2 = Department Head, 3 = President
-  private University university;
 
   // Constructor
   public Staff(String name, int role, String staffID) throws TooManyInstancesException {
@@ -46,20 +45,7 @@ abstract public class Staff {
 
     this.name = name;
     this.role = role;
-    this.staffID = randomStaffIDGen(university, role);
-  }
-
-  public Staff(String name, int role, University university) throws TooManyInstancesException {
-    if (getTotalInstances(role) >= Main.MAX_INSTANCES) {
-      throw new TooManyInstancesException(
-          "Too many instances of Professor. Maximum allowed is " + Main.MAX_INSTANCES);
-    } else {
-      incTotalInstances(role);
-    }
-
-    this.name = name;
-    this.role = role;
-    this.staffID = randomStaffIDGen(university, role);
+    this.staffID = randomStaffIDGen();
   }
 
   // Getters & Setters
@@ -83,8 +69,14 @@ abstract public class Staff {
     return this.staffID;
   }
 
-  private static String randomStaffIDGen(University university, int role) {
-    return String.valueOf(100_000_000 + (int) (Math.random() * 900_000_000));
+  private static String randomStaffIDGen() {
+    int staffID = 100_000_000 + (int) (Math.random() * 900_000_000);
+    if (STAFF_IDS.contains(staffID)) {
+      return randomStaffIDGen();
+    }
+
+    STAFF_IDS.add(staffID);
+    return String.valueOf(staffID);
   }
 
   private static void incTotalInstances(int role) {

@@ -18,6 +18,7 @@ import main.Main;
 public class Student {
     // INSTANCE CONSTANTS
     private static int TOTAL_INSTANCES = 0;
+    private static ArrayList<Integer> STUDENT_IDS = new ArrayList<>();
 
     // Instance Variables
     private String name;
@@ -43,6 +44,35 @@ public class Student {
 
         if (university != null)
             university.addStudent(this);
+    }
+
+    public Student(String name, University university) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Student. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
+        this.name = name;
+        this.studentID = randomStudentIDGen();
+        this.university = university;
+        this.courses = new ArrayList<>();
+        this.assignments = new HashMap<>();
+
+        if (university != null)
+            university.addStudent(this);
+    }
+
+    private static String randomStudentIDGen() {
+        int studentID = 100_000_000 + (int) (Math.random() * 900_000_000);
+        if (STUDENT_IDS.contains(studentID)) {
+            return randomStudentIDGen();
+        }
+
+        STUDENT_IDS.add(studentID);
+        return String.valueOf(studentID);
     }
 
     // Getter & Setter

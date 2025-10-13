@@ -31,7 +31,7 @@ public class DepartmentHead extends Staff implements CourseManager {
   }
 
   public DepartmentHead(String name, Department department) throws TooManyInstancesException {
-    super(name, 2, department.getUniversity());
+    super(name, 2);
     this.department = department;
 
     if (department != null)
