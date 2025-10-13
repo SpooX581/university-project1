@@ -169,7 +169,7 @@ public class Main {
             return menuInputs.remove(0);
         }
 
-        return sc.nextLine();
+        return getMenuInputs(sc.nextLine());
     }
 
     // Menu 1: main menu
