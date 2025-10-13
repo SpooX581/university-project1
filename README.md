@@ -17,6 +17,7 @@ Run the command: java -jar university-CS151-Fall-2025.jar (or copy pathname to .
 ## Usage
 
 Staff Menu
+
 Purpose: Menu system for staff login (Professor, Department Head, President)
 Main Menu: staffOptionsMenu() → choose role
 Login: staffLoginMenu(role) → enter 9-digit Staff ID
@@ -30,6 +31,7 @@ Navigation: Can go back or to main menu anytime
 Utility: formatProfessorInfo() → displays professor name and optionally ID
 
 Department Head Menu
+
 Purpose: Menu system for Department Heads to manage their department, professors, and courses
 Main Menu: departmentHeadMainMenu() → options: View Department Info, Manage Professors, Manage Courses
 View Department Info: viewDepartmentInfo() → shows department name, number of professors, number of courses
@@ -43,6 +45,7 @@ Remove Course: removeCourseMenu() → select course to remove
 Navigation: Can go back or to main menu anytime
 
 Professor Menu
+
 Start Program: Run in terminal or IDE → shows “Welcome to San Jose State University!”
 Login Selection: Choose who is logging in: Staff, Current Student, New Student → type number and press Enter
 Exit: Type EXIT anytime to close the program
@@ -73,6 +76,7 @@ BACK → previous menu
 EXIT → exit program completely
 
 Student Menu
+
 Create New Student: Enter name → if valid, go to Student Main Menu
 Current Student Login: Enter student ID → if valid, go to Student Main Menu
 Student Main Menu:
