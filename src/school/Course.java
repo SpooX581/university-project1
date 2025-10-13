@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.UUID;
 import exceptions.AssignmentNotFoundException;
 
-
 // Staff
 import staff.professor.Professor;
 
@@ -124,8 +123,7 @@ public class Course {
         }
     }
 
-    public ArrayList<Student> getNotGradedStudents(Assignment assignment) throws AssignmentNotFoundException
-    {
+    public ArrayList<Student> getNotGradedStudents(Assignment assignment) throws AssignmentNotFoundException {
         if (assignments.contains(assignment)) {
             ArrayList<Student> notGradedStudents = new ArrayList<Student>();
             for (Student s : students) {
@@ -139,8 +137,7 @@ public class Course {
             return notGradedStudents;
         }
 
-        // ! THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
-        throw new AssignmentNotFoundException ( "Assignment '" + assignment.getName () + "' not found in this course!");
+        throw new AssignmentNotFoundException("Assignment '" + assignment.getName() + "' not found in this course!");
     }
 
     // Assignments
@@ -164,8 +161,7 @@ public class Course {
         }
     }
 
-    public void removeAssignment(Assignment assignment) throws AssignmentNotFoundException
-    {
+    public void removeAssignment(Assignment assignment) throws AssignmentNotFoundException {
         if (assignments.contains(assignment)) {
             // Remove Assignment
             assignments.remove(assignment);
@@ -174,12 +170,9 @@ public class Course {
             for (Student s : students) {
                 s.removeAssignment(assignment);
             }
-        }
-
-        // ! THROW EXCEPTION: THIS ASSIGNMENT IS NOT IN COURSE
-        else 
-        {
-            throw new AssignmentNotFoundException ( "Assignment '" + assignment.getName () + "' not found in this course!");
+        } else {
+            throw new AssignmentNotFoundException(
+                    "Assignment '" + assignment.getName() + "' not found in this course!");
         }
     }
 

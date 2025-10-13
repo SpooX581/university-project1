@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 // School
+import exceptions.AssignmentNotFoundException;
 import school.Assignment;
 import school.Course;
 import school.Department;
@@ -51,7 +52,6 @@ public class Professor extends Staff implements CourseManager {
             department.getUniversity().addProfessor(this);
         }
     }
-
 
     // Getter & Setter
     public Department getDepartment() {
@@ -109,7 +109,7 @@ public class Professor extends Staff implements CourseManager {
         return null;
     }
 
-    public void removeAssignment(Course course, Assignment assignment) {
+    public void removeAssignment(Course course, Assignment assignment) throws AssignmentNotFoundException {
         if (courses.contains(course))
             course.removeAssignment(assignment);
     }

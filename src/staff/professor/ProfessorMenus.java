@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import main.Main;
+
 // School
 import school.Assignment;
 import school.Course;
@@ -19,6 +20,7 @@ import student.Student;
 
 // Exceptions
 import java.time.DateTimeException;
+import exceptions.AssignmentNotFoundException;
 
 public class ProfessorMenus extends StaffMenu {
   public static final boolean ALLOW_MAIN = true;
@@ -607,10 +609,16 @@ public class ProfessorMenus extends StaffMenu {
     int assignmentIndex = Integer.parseInt(option) - 1;
     Assignment assignment = assignments.get(assignmentIndex);
     if (assignment != null) {
-      professor.removeAssignment(course, assignment);
-      System.out.println("Assignment removed from course successfully!");
-      courseAssignmentsMenu(professor, course);
-      return;
+      try {
+        professor.removeAssignment(course, assignment);
+        System.out.println("Assignment removed from course successfully!");
+        courseAssignmentsMenu(professor, course);
+        return;
+      } catch (AssignmentNotFoundException e) {
+        System.out.println(e.getMessage());
+        removeAssignmentMenu(professor, course);
+        return;
+      }
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -673,7 +681,15 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Grade Student's Assignment (" + assignment.getName() + ") ===",
         "Which student's assignment do you want to grade:\n", };
 
-    ArrayList<Student> students = course.getNotGradedStudents(assignment);
+    ArrayList<Student> students;
+    try {
+      students = course.getNotGradedStudents(assignment);
+    } catch (AssignmentNotFoundException e) {
+      System.out.println(e.getMessage());
+      selectAssignmentToGradeMenu(professor, course);
+      return;
+    }
+    
     int numOfStudents = students.size();
     String[] options;
     if (numOfStudents > 0) {

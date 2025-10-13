@@ -156,7 +156,6 @@ public class Main {
             menuInputs.add(s);
         }
 
-        System.out.println(menuInputs.size());
         if (!menuInputs.isEmpty()) {
             return menuInputs.remove(0);
         }

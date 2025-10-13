@@ -12,6 +12,9 @@ import school.University;
 import staff.StaffMenu;
 import staff.professor.Professor;
 
+// Exceptions
+import exceptions.UnauthorizedDepartmentAccessException;
+
 public class DepartmentHeadMenu extends StaffMenu {
     public static final boolean ALLOW_MAIN = true;
     public static final boolean ALLOW_BACK = true;
@@ -236,9 +239,16 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        departmentHead.addProfessor(newProfessor);
-        System.out.println("Professor " + name + " added successfully!");
-        manageProfessorsMenu(departmentHead);
+        try {
+            departmentHead.addProfessor(newProfessor);
+            System.out.println("Professor " + name + " added successfully!");
+            manageProfessorsMenu(departmentHead);
+            return;
+        } catch (UnauthorizedDepartmentAccessException e) {
+            System.out.println(e.getMessage());
+            manageProfessorsMenu(departmentHead);
+            return;
+        }
     }
 
     // remove professor
@@ -288,10 +298,16 @@ public class DepartmentHeadMenu extends StaffMenu {
         int professorIndex = Integer.parseInt(option) - 1;
         Professor professor = professors.get(professorIndex);
         if (professor != null) {
-            departmentHead.removeProfessor(professor);
-            System.out.println("Professor " + professor.getName() + " removed successfully!");
-            manageProfessorsMenu(departmentHead);
-            return;
+            try {
+                departmentHead.removeProfessor(professor);
+                System.out.println("Professor " + professor.getName() + " removed successfully!");
+                manageProfessorsMenu(departmentHead);
+                return;
+            } catch (UnauthorizedDepartmentAccessException e) {
+                System.out.println(e.getMessage());
+                manageProfessorsMenu(departmentHead);
+                return;
+            }
         }
 
         System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -322,10 +338,16 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         // Create new course with no professor
         Course newCourse = new Course(courseName, department);
-        departmentHead.addCourse(newCourse);
-
-        System.out.println("Course " + courseName + " added successfully!");
-        manageCoursesMenu(departmentHead);
+        try {
+            departmentHead.addCourse(newCourse);
+            System.out.println("Course " + courseName + " added successfully!");
+            manageCoursesMenu(departmentHead);
+            return;
+        } catch (UnauthorizedDepartmentAccessException e) {
+            System.out.println(e.getMessage());
+            manageCoursesMenu(departmentHead);
+            return;
+        }
     }
 
     // remove course
@@ -375,15 +397,20 @@ public class DepartmentHeadMenu extends StaffMenu {
         int courseIndex = Integer.parseInt(option) - 1;
         Course course = courses.get(courseIndex);
         if (course != null) {
-            departmentHead.removeCourse(course);
-            System.out.println("Course " + course.getName() + " removed successfully!");
-            manageCoursesMenu(departmentHead);
-            return;
+            try {
+                departmentHead.removeCourse(course);
+                System.out.println("Course " + course.getName() + " removed successfully!");
+                manageCoursesMenu(departmentHead);
+                return;
+            } catch (UnauthorizedDepartmentAccessException e) {
+                System.out.println(e.getMessage());
+                manageCoursesMenu(departmentHead);
+                return;
+            }
         }
 
         System.out.println(Main.DEFAULT_ERROR_PROMPT);
         removeCourseMenu(departmentHead);
-        return;
     }
 
     // select course to assign professor to
