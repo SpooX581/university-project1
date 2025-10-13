@@ -10,6 +10,10 @@ import staff.departmentHead.DepartmentHead;
 import staff.departmentHead.DepartmentHeadMenu;
 
 public class StaffMenu {
+  public static final boolean ALLOW_MAIN = true;
+  public static final boolean ALLOW_BACK = true;
+  public static final boolean SHOW_PROMPT = true;
+
   // Helper Methods
   public static String formatProfessorInfo(Professor professor) {
     return professor.getName() + (professor.isSubstitute() ? " (ID Hidden)" : " (ID: " + professor.getStaffID() + ")");
@@ -19,13 +23,19 @@ public class StaffMenu {
   public static void staffOptionsMenu() {
     String[] titles = { "=== Staff Options ===" };
     String[] options = { "1. Professor", "2. Department Head", "3. President" };
-    Main.printOptions(titles, options, "What is your role? (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, options, "What is your role?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      Main.mainMenu();
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -50,15 +60,21 @@ public class StaffMenu {
   public static void staffLoginMenu(int role) {
     String roleTitle = role == 1 ? "Professor" : role == 2 ? "Department Head" : "President";
     String[] titles = { "=== Staff Login (" + roleTitle + ") ===" };
-    Main.printOptions(titles, null, "Enter your 9-digit Staff ID (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter your 9-digit Staff ID", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String staffID = Main.sc.next();
 
     // Check if the program should exit
-    boolean shouldContinue = Main.checkMenuOption(staffID, true);
+    boolean shouldContinue = Main.checkMenuOption(staffID, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(staffID)) {
+      staffOptionsMenu();
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(staffID, "string", 0);

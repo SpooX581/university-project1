@@ -23,8 +23,9 @@ import student.StudentMenus;
 
 public class Main {
     // Constants
-    public static final String START_PROMPT = "\nPlease enter your option (EXIT to exit program): ";
-    public static final String MAIN_PROMPT = "\nPlease enter your option (MAIN to go to main menu, EXIT to exit program): ";
+    public static final String MAIN_OPTION = "MAIN to go to main menu";
+    public static final String EXIT_OPTION = "EXIT to exit program";
+    public static final String BACK_OPTION = "BACK to go to previous menu";
     public static final String DEFAULT_ERROR_PROMPT = "\nERROR: Please enter a valid option!";
     public static final int MAX_INSTANCES = 100;
 
@@ -55,7 +56,8 @@ public class Main {
     }
 
     // Print Texts for UI
-    public static void printOptions(String[] titles, String[] options, String prompt) {
+    public static void printOptions(String[] titles, String[] options, String prompt, boolean showPrompt,
+            boolean allowMain, boolean allowBack) {
         System.out.println();
         if (titles != null) {
             for (String text : titles) {
@@ -67,8 +69,19 @@ public class Main {
                 System.out.println(text);
             }
         }
-        if (prompt != null)
-            System.out.println(prompt);
+        String allowedOptions = "";
+        if (allowMain)
+            allowedOptions += MAIN_OPTION + ", ";
+        if (allowBack)
+            allowedOptions += BACK_OPTION + ", ";
+
+        if (showPrompt) {
+            if (prompt != null) {
+                System.out.println("\n" + prompt + " (" + allowedOptions + EXIT_OPTION + "): ");
+            } else {
+                System.out.println("\nPlease enter your option (" + allowedOptions + EXIT_OPTION + "): ");
+            }
+        }
     }
 
     // Add format info
@@ -111,6 +124,7 @@ public class Main {
         if (option.equalsIgnoreCase("EXIT")) {
             System.out.println("Goodbye!");
             sc.close();
+            System.exit(0);
             return false;
         }
 
@@ -124,12 +138,21 @@ public class Main {
         return true;
     }
 
+    public static boolean checkBackOption(String option) {
+        if (option.equalsIgnoreCase("BACK")) {
+            System.out.println("Back to previous menu");
+            return true;
+        }
+
+        return false;
+    }
+
     // Menu 1: main menu
     public static void mainMenu() {
         // Print Texts
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
         String[] options = { "1. Staff", "2. Student" };
-        printOptions(titles, options, START_PROMPT);
+        printOptions(titles, options, null, true, false, false);
 
         // Get Option
         String option = sc.next();
@@ -196,7 +219,7 @@ public class Main {
         // CMPE165
         Course CMPE165 = new Course("CMPE165", CMPEProf1, CSDept);
         CMPEProf1.addAssignment(CMPE165, "CMPE165 Exam", LocalDate.of(2025, 12, 11), 50.0);
-        
+
         // CMPE120
         Course CMPE120 = new Course("CMPE120", CMPEProf2, CSDept);
         CMPEProf2.addAssignment(CMPE120, "CMPE120 Exam", LocalDate.of(2025, 12, 10), 50.0);
@@ -228,26 +251,26 @@ public class Main {
         s4.enrollCourse(CS146);
         s4.enrollCourse(CMPE165);
         s4.enrollCourse(CMPE120);
-        
+
         // Getting Students Data
         // Gson gson = new GsonBuilder()
-        //         .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-        //         .setPrettyPrinting()
-        //         .create();
+        // .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+        // .setPrettyPrinting()
+        // .create();
         // try {
-        //     FileReader reader = new FileReader("data/students.json");
-        //     Student[] students = gson.fromJson(reader, Student[].class);
+        // FileReader reader = new FileReader("data/students.json");
+        // Student[] students = gson.fromJson(reader, Student[].class);
 
-        //     for (Student student : students) {
-        //         student.setUniversity(SJSU);
-        //         CS151.addStudent(student);
+        // for (Student student : students) {
+        // student.setUniversity(SJSU);
+        // CS151.addStudent(student);
 
-        //         if (student.getStudentID().equals("123456789")) {
-        //             CMPE165.addStudent(student);
-        //         }
-        //     }
+        // if (student.getStudentID().equals("123456789")) {
+        // CMPE165.addStudent(student);
+        // }
+        // }
         // } catch (Exception e) {
-        //     e.printStackTrace();
+        // e.printStackTrace();
         // }
 
         mainMenu();

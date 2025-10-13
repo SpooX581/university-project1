@@ -40,7 +40,16 @@ public class Professor extends Staff implements CourseManager {
     public Professor(String name, Department department, boolean isSubstitute) {
         super(name, 1);
         this.department = department;
+        this.courses = new ArrayList<Course>();
         this.isSubstitute = isSubstitute;
+
+        // Add Professor to Department
+        if (department != null && !isSubstitute) {
+            department.addProfessor(this);
+
+            // Add Professor to University
+            department.getUniversity().addProfessor(this);
+        }
     }
 
 

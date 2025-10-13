@@ -11,6 +11,10 @@ import school.University;
 import staff.departmentHead.DepartmentHead;
 
 public class PresidentMenu {
+    public static final boolean ALLOW_MAIN = true;
+    public static final boolean ALLOW_BACK = true;
+    public static final boolean SHOW_PROMPT = true;
+
     // menu 1: main menu
     public static void presidentMainMenu(President president) {
         String[] titles = { "Hi " + president.getName() + "!",
@@ -22,11 +26,11 @@ public class PresidentMenu {
                 "2. Manage Deparments",
         };
 
-        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+        Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
         // get option
         String option = Main.sc.next();
-        if (!Main.checkMenuOption(option, true))
+        if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
         // check input
@@ -71,12 +75,18 @@ public class PresidentMenu {
             titles[1] = "No departments to view!";
         }
 
-        Main.printOptions(titles, null, Main.MAIN_PROMPT);
+        Main.printOptions(titles, null, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
         String option = Main.sc.next();
-        if (!Main.checkMenuOption(option, true))
+        if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
+
+        // Check if the program should go back to previous menu
+        if (Main.checkBackOption(option)) {
+            presidentMainMenu(president);
+            return;
+        }
 
         if (!Main.validateInput(option, "string", 0)) {
             viewDepartmentsMenu(president);
@@ -105,12 +115,18 @@ public class PresidentMenu {
         }
 
         String[] options = { "1. Add a Department", "2. Remove a Department" };
-        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+        Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
         String option = Main.sc.next();
-        if (!Main.checkMenuOption(option, true))
+        if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
+
+        // Check if the program should go back to previous menu
+        if (Main.checkBackOption(option)) {
+            presidentMainMenu(president);
+            return;
+        }
 
         // check input
         boolean isValid = Main.validateInput(option, "int", options.length);
@@ -135,14 +151,21 @@ public class PresidentMenu {
     // menu: add department
     public static void addDepartmentMenu(President president) {
         String[] titles = { "=== President - Add Department ===" };
-        Main.printOptions(titles, null, "Enter Department's name (EXIT to exit, MAIN to main menu): ");
+        Main.printOptions(titles, null, "Enter Department's name", SHOW_PROMPT,
+                ALLOW_MAIN, ALLOW_BACK);
 
-        Main.sc.nextLine();  // Consumes the leftover '\n'
+        Main.sc.nextLine(); // Consumes the leftover '\n'
 
         // get option
         String name = Main.sc.nextLine();
-        if (!Main.checkMenuOption(name, true))
+        if (!Main.checkMenuOption(name, ALLOW_MAIN))
             return;
+
+        // Check if the program should go back to previous menu
+        if (Main.checkBackOption(name)) {
+            manageDepartmentsMenu(president);
+            return;
+        }
 
         if (!Main.validateInput(name, "string", 0)) {
             addDepartmentMenu(president);
@@ -150,31 +173,28 @@ public class PresidentMenu {
         }
 
         // Create Department Head Name
-        System.out.println("Enter Department Head's name (EXIT to exit, MAIN to main menu): ");
+        System.out.println("Enter Department Head's name (MAIN to main menu, BACK to previous menu, EXIT to exit): ");
         String deptHeadName = Main.sc.nextLine();
-        if (!Main.checkMenuOption(deptHeadName, true))
+        if (!Main.checkMenuOption(deptHeadName, ALLOW_MAIN))
             return;
+
+        // Check if the program should go back to previous menu
+        if (Main.checkBackOption(deptHeadName)) {
+            manageDepartmentsMenu(president);
+            return;
+        }
 
         if (!Main.validateInput(deptHeadName, "string", 0)) {
             addDepartmentMenu(president);
             return;
         }
 
-        // Create Staff ID
-        //System.out.println("Enter 9-digit Staff ID for the new department head:");
-        //String staffID = Main.sc.next();
-        //if (staffID.length() != 9) {
-        //    System.out.println("ERROR: Staff ID must be 9 digits!");
-        //    addDepartmentMenu(president);
-        //    return;
-        //}
-
         // Create Department
         Department newDepartment = new Department(name, president.getUniversity());
         president.addDepartment(newDepartment);
 
         // Create Department Head
-        new DepartmentHead(deptHeadName, newDepartment); //staffID
+        new DepartmentHead(deptHeadName, newDepartment);
         System.out.println("Department " + name + " with Department Head " + deptHeadName + " added successfully!");
         manageDepartmentsMenu(president);
     }
@@ -196,19 +216,25 @@ public class PresidentMenu {
             }
         } else {
             options = new String[] { "No departments to remove!" };
-            Main.printOptions(titles, options, null);
+            Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
             // Go back to manage Departments Menu
             manageDepartmentsMenu(president);
             return;
         }
 
-        Main.printOptions(titles, options, Main.MAIN_PROMPT);
+        Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
         String option = Main.sc.next();
-        if (!Main.checkMenuOption(option, true))
+        if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
+
+        // Check if the program should go back to previous menu
+        if (Main.checkBackOption(option)) {
+            manageDepartmentsMenu(president);
+            return;
+        }
 
         boolean isValid = Main.validateInput(option, "int", options.length);
         if (!isValid) {

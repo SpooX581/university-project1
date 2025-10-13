@@ -12,6 +12,12 @@ import school.Assignment;
 import school.Course;
 
 public class StudentMenus {
+
+  // Constants
+  public static final boolean ALLOW_MAIN = true;
+  public static final boolean ALLOW_BACK = true;
+  public static final boolean SHOW_PROMPT = true;
+
   // Helper Methods
   private static String getAssignmentsTitle(Student student, Course courseFilter, LocalDate dueDateFilter,
       Boolean sortByDueDate) {
@@ -27,15 +33,21 @@ public class StudentMenus {
   public static void studentLoginMenu() {
     // Print Texts
     String[] titles = { "=== Student Login ===" };
-    Main.printOptions(titles, null, "Enter your 9-digit Student ID (MAIN to go to main menu, EXIT to exit program): ");
+    Main.printOptions(titles, null, "Enter your 9-digit Student ID", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String studentID = Main.sc.next();
 
     // Check if the program should exit
-    boolean shouldContinue = Main.checkMenuOption(studentID, true);
+    boolean shouldContinue = Main.checkMenuOption(studentID, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(studentID)) {
+      Main.mainMenu();
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(studentID, "string", 0);
@@ -74,11 +86,11 @@ public class StudentMenus {
         " - # of Assignments submitted: " + student.getAssignments(false).size(),
         " - # of Assignments graded: " + student.getGradedAssignments().size(), "\nWhat do you want to do?" };
     String[] options = { "1. View Assignments", "2. View Courses" };
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
 
@@ -133,13 +145,19 @@ public class StudentMenus {
     }
 
     String[] options = { "1. Complete an Assignment", "2. Filter/Sort Assignments", };
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      studentMainMenu(student);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -195,20 +213,27 @@ public class StudentMenus {
     } else {
       options = new String[1];
       options[0] = "No assignments to complete!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to view assignments menu
       viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      // Go back to previous menu
+      viewAssignmentsMenu(student, assignments, courseFilter, dueDateFilter, sortByDueDate);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, numOfAssignments > 0 ? "int" : "string", options.length);
@@ -241,13 +266,20 @@ public class StudentMenus {
   public static void filterAssignmentsOptionsMenu(Student student) {
     String[] titles = { "=== Filter/Sort Assignments ===", "How do you want to filter/sort your assignments?" };
     String[] options = { "1. By Course", "2. By Nearest Due Date", "3. By Graded", "4. Clear Filters" };
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      // Go back to previous menu
+      viewAssignmentsMenu(student, student.getAssignments(), null, null, false);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -288,20 +320,27 @@ public class StudentMenus {
     } else {
       options = new String[1];
       options[0] = "No courses to filter by!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to filter assignments by course menu
       filterAssignmentsOptionsMenu(student);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      // Go back to previous menu
+      filterAssignmentsOptionsMenu(student);
+      return;
+    }
 
     // Validate Input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -348,13 +387,20 @@ public class StudentMenus {
       titles[1] = "No courses to view!";
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // get option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      // Go back to previous menu
+      studentMainMenu(student);
+      return;
+    }
 
     // validate input
     boolean isValid = Main.validateInput(option, "int", options.length);
@@ -386,20 +432,27 @@ public class StudentMenus {
     } else {
       options = new String[1];
       options[0] = "No courses to drop!";
-      Main.printOptions(titles, options, null);
+      Main.printOptions(titles, options, null, false, false, false);
 
       // Go back to view courses menu
       viewCoursesMenu(student);
       return;
     }
 
-    Main.printOptions(titles, options, Main.MAIN_PROMPT);
+    Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // get option
     String option = Main.sc.next();
-    boolean shouldContinue = Main.checkMenuOption(option, true);
+    boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(option)) {
+      // Go back to previous menu
+      viewCoursesMenu(student);
+      return;
+    }
 
     // validate input
     boolean isValid = Main.validateInput(option, "int", options.length);
