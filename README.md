@@ -19,38 +19,36 @@ Run the command: java -jar \*.jar
 ## Contributions
 
 university-CS151-Fall-2025
-src
-helpers
-LocalDateAdapter:
-Max Instances: Kaelen,
+
+        exceptions:
 
         main
-            Main: Kaelen,
+            Main: Kaelen, Jordan
 
         school
             Assignment: Kaelen, Tristan
             Course: Kaelen, Tristan
             Department: Tristan
-            University:
+            University: Jordan
 
         staff
-            CourseManager:
+            CourseManager: Jordan
             Staff: Tristan
-            StaffMenu: Kaelen, Tristan
+            StaffMenu: Kaelen, Tristan, Jordan
 
         staff.departmentHead
             DepartmentHead: Tristan
-            DepartmentHeadMenu: Kaelen, Tristan
+            DepartmentHeadMenu: Kaelen, Tristan, Jordan
 
         staff.president
             President: Tristan
-            PresidentMenu: Kaelen, Tristan
+            PresidentMenu: Kaelen, Tristan, Jordan
 
         staff.professor
             Professor: Kaelen, Tristan
-            ProfessorMenus: Kaelen, Tristan
+            ProfessorMenus: Kaelen, Tristan, Jordan
 
         student
-            Student: Kaelen,
-            StudentAssignment:
-            StudentMenus: Kaelen,
+            Student: Kaelen, Jordan
+            StudentAssignment: Jordan
+            StudentMenus: Kaelen, Jordan
