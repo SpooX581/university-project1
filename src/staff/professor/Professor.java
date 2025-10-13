@@ -21,12 +21,14 @@ import exceptions.AssignmentNotFoundException;
 import exceptions.TooManyInstancesException;
 
 public class Professor extends Staff implements CourseManager {
+    // Instance Variables
     private ArrayList<Course> courses;
     private Department department;
     private boolean isSubstitute;
 
     // Constructor
-    public Professor(String name, Department department, String staffID, boolean isSubstitute) {
+    public Professor(String name, Department department, String staffID, boolean isSubstitute)
+            throws TooManyInstancesException {
         super(name, 1, staffID);
         this.department = department;
         this.courses = new ArrayList<Course>();
@@ -41,7 +43,7 @@ public class Professor extends Staff implements CourseManager {
         }
     }
 
-    public Professor(String name, Department department, boolean isSubstitute) {
+    public Professor(String name, Department department, boolean isSubstitute) throws TooManyInstancesException {
         super(name, 1);
         this.department = department;
         this.courses = new ArrayList<Course>();
