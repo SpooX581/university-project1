@@ -32,7 +32,7 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
-    public static String[] menuInput;
+    public static ArrayList<String> menuInput = new ArrayList<String>();
 
     // Add Students to Options
     public static void addStudentOptions(String[] options, ArrayList<Student> students) {
@@ -150,12 +150,28 @@ public class Main {
     // Menu 1: main menu
     public static void mainMenu() {
         // Print Texts
+        String option = "";
+
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
         String[] options = { "1. Staff", "2. Student" };
         printOptions(titles, options, null, true, false, false);
 
+        String input = sc.nextLine();
+        String[] menuInputs = input.split("::");
+        
+        for (String s : menuInputs) {
+            menuInput.add(s);
+        }
+
+        if (!menuInput.isEmpty()) {
+            option = menuInput.remove(0);
+        }
+        else {
+            option = sc.next();
+        }
+        
         // Get Option
-        String option = sc.next();
+        
         boolean shouldContinue = checkMenuOption(option, false);
         if (!shouldContinue)
             return;
