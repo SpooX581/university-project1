@@ -181,7 +181,7 @@ public class Main {
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
         String[] options = { "1. Staff", "2. Current Student", "3. New Student" };
         printOptions(titles, options, null, true, false, false);
-        String option = getMenuInputs(sc.nextLine());
+        String option = getMenuInput();
 
         // Get Option
         boolean shouldContinue = checkMenuOption(option, false);
