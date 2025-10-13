@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import main.Main;
+
 // School
 import school.Assignment;
 import school.Course;
@@ -19,6 +20,7 @@ import student.Student;
 
 // Exceptions
 import java.time.DateTimeException;
+import exceptions.AssignmentNotFoundException;
 
 public class ProfessorMenus extends StaffMenu {
   public static final boolean ALLOW_MAIN = true;
@@ -33,7 +35,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -69,7 +71,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, null, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -112,7 +114,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, "What course do you want to manage?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -149,7 +151,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -204,7 +206,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -265,7 +267,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -319,7 +321,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -379,7 +381,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -416,10 +418,8 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Add Assignment (" + course.getName() + ") ===", };
     Main.printOptions(titles, null, "Enter a name for the assignment", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
-    Main.sc.nextLine(); // Consumes the leftover '\n'
-
     // Get Option
-    String option = Main.sc.nextLine();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -461,7 +461,7 @@ public class ProfessorMenus extends StaffMenu {
         ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -510,7 +510,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, null, "Enter a due date for the assignment", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -587,7 +587,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -609,10 +609,16 @@ public class ProfessorMenus extends StaffMenu {
     int assignmentIndex = Integer.parseInt(option) - 1;
     Assignment assignment = assignments.get(assignmentIndex);
     if (assignment != null) {
-      professor.removeAssignment(course, assignment);
-      System.out.println("Assignment removed from course successfully!");
-      courseAssignmentsMenu(professor, course);
-      return;
+      try {
+        professor.removeAssignment(course, assignment);
+        System.out.println("Assignment removed from course successfully!");
+        courseAssignmentsMenu(professor, course);
+        return;
+      } catch (AssignmentNotFoundException e) {
+        System.out.println(e.getMessage());
+        removeAssignmentMenu(professor, course);
+        return;
+      }
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -641,7 +647,7 @@ public class ProfessorMenus extends StaffMenu {
 
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
-    String input = Main.sc.next();
+    String input = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -675,7 +681,15 @@ public class ProfessorMenus extends StaffMenu {
     String[] titles = { "=== Professor - Grade Student's Assignment (" + assignment.getName() + ") ===",
         "Which student's assignment do you want to grade:\n", };
 
-    ArrayList<Student> students = course.getNotGradedStudents(assignment);
+    ArrayList<Student> students;
+    try {
+      students = course.getNotGradedStudents(assignment);
+    } catch (AssignmentNotFoundException e) {
+      System.out.println(e.getMessage());
+      selectAssignmentToGradeMenu(professor, course);
+      return;
+    }
+    
     int numOfStudents = students.size();
     String[] options;
     if (numOfStudents > 0) {
@@ -694,7 +708,7 @@ public class ProfessorMenus extends StaffMenu {
     Main.printOptions(titles, options, "What student do you want to grade?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String input = Main.sc.next();
+    String input = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -733,7 +747,7 @@ public class ProfessorMenus extends StaffMenu {
         SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // User Input
-    String input = Main.sc.next();
+    String input = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(input, ALLOW_MAIN);
     if (!shouldContinue)
       return;

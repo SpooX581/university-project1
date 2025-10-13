@@ -32,7 +32,7 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
-    public static String[] menuInput;
+    public static ArrayList<String> menuInputs = new ArrayList<String>();
 
     // Add Students to Options
     public static void addStudentOptions(String[] options, ArrayList<Student> students) {
@@ -112,9 +112,11 @@ public class Main {
             }
         } catch (NumberFormatException e) {
             System.out.println("ERROR: Please enter a valid " + type + "!");
+            menuInputs.clear();
             return false;
         }
 
+        menuInputs.clear();
         return false;
     }
 
@@ -147,15 +149,37 @@ public class Main {
         return false;
     }
 
+    public static String getMenuInputs(String input) {
+        String[] inputsString = input.split("::");
+
+        for (String s : inputsString) {
+            menuInputs.add(s);
+        }
+
+        if (!menuInputs.isEmpty()) {
+            return menuInputs.remove(0);
+        }
+
+        return input;
+    }
+
+    public static String getMenuInput() {
+        if (!menuInputs.isEmpty()) {
+            return menuInputs.remove(0);
+        }
+
+        return getMenuInputs(sc.nextLine());
+    }
+
     // Menu 1: main menu
     public static void mainMenu() {
         // Print Texts
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
         String[] options = { "1. Staff", "2. Student" };
         printOptions(titles, options, null, true, false, false);
+        String option = getMenuInputs(sc.nextLine());
 
         // Get Option
-        String option = sc.next();
         boolean shouldContinue = checkMenuOption(option, false);
         if (!shouldContinue)
             return;

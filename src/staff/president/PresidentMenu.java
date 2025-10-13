@@ -29,7 +29,7 @@ public class PresidentMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -78,7 +78,7 @@ public class PresidentMenu {
         Main.printOptions(titles, null, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -118,7 +118,7 @@ public class PresidentMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -154,10 +154,8 @@ public class PresidentMenu {
         Main.printOptions(titles, null, "Enter Department's name", SHOW_PROMPT,
                 ALLOW_MAIN, ALLOW_BACK);
 
-        Main.sc.nextLine(); // Consumes the leftover '\n'
-
         // get option
-        String name = Main.sc.nextLine();
+        String name = Main.getMenuInput();
         if (!Main.checkMenuOption(name, ALLOW_MAIN))
             return;
 
@@ -174,7 +172,7 @@ public class PresidentMenu {
 
         // Create Department Head Name
         System.out.println("Enter Department Head's name (MAIN to main menu, BACK to previous menu, EXIT to exit): ");
-        String deptHeadName = Main.sc.nextLine();
+        String deptHeadName = Main.getMenuInput();
         if (!Main.checkMenuOption(deptHeadName, ALLOW_MAIN))
             return;
 
@@ -226,7 +224,7 @@ public class PresidentMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
