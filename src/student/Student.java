@@ -9,14 +9,32 @@ import school.Assignment;
 import school.Course;
 import school.University;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
+// Main
+import main.Main;
+
 public class Student {
+    // INSTANCE CONSTANTS
+    private static int TOTAL_INSTANCES = 0;
+
+    // Instance Variables
     private String name;
     private String studentID;
     private University university;
     private ArrayList<Course> courses;
     private HashMap<Course, ArrayList<StudentAssignment>> assignments;
 
-    public Student(String name, String studentID, University university) {
+    public Student(String name, String studentID, University university) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Student. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.name = name;
         this.studentID = studentID;
         this.university = university;
@@ -197,7 +215,7 @@ public class Student {
         return false;
     }
 
-    public void addAssignment(Assignment assignment) {
+    public void addAssignment(Assignment assignment) throws TooManyInstancesException {
         Course course = assignment.getCourse();
 
         // Check if the student is in the course
@@ -223,18 +241,14 @@ public class Student {
                     break;
                 }
             }
-
-            // ! THROW EXCEPTION: ASSIGNMENT IS NOT IN THE STUDENT'S ASSIGNMENTS
         }
-
-        // ! THROW EXCEPTION: STUDENT IS NOT IN THIS COURSE
     }
 
     public void completeAssignment(StudentAssignment subbmittedAssignment) {
         subbmittedAssignment.setSubmitted(true);
     }
 
-    public void enrollCourse(Course course) {
+    public void enrollCourse(Course course) throws TooManyInstancesException {
         if (!courses.contains(course)) {
             // Add course
             courses.add(course);

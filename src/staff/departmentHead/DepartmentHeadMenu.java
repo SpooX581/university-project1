@@ -13,6 +13,7 @@ import staff.StaffMenu;
 import staff.professor.Professor;
 
 // Exceptions
+import exceptions.TooManyInstancesException;
 import exceptions.UnauthorizedDepartmentAccessException;
 
 public class DepartmentHeadMenu extends StaffMenu {
@@ -337,10 +338,14 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         // Create new course with no professor
-        Course newCourse = new Course(courseName, department);
         try {
+            Course newCourse = new Course(courseName, department);
             departmentHead.addCourse(newCourse);
             System.out.println("Course " + courseName + " added successfully!");
+            manageCoursesMenu(departmentHead);
+            return;
+        } catch (TooManyInstancesException e) {
+            System.out.println("ERROR: " + e.getMessage());
             manageCoursesMenu(departmentHead);
             return;
         } catch (UnauthorizedDepartmentAccessException e) {

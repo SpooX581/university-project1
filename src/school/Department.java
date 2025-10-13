@@ -3,11 +3,21 @@ package school;
 import java.util.ArrayList;
 import java.util.UUID;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
+// Main
+import main.Main;
+
 // Staff
 import staff.departmentHead.DepartmentHead;
 import staff.professor.Professor;
 
 public class Department {
+    // INSTANCE CONSTANTS
+    private static int TOTAL_INSTANCES = 0;
+
+    // Instance Variables
     private UUID departmentID;
     private University university;
     private String name;
@@ -16,7 +26,15 @@ public class Department {
     private Professor substituteProfessor;
     private ArrayList<Course> courses;
 
-    public Department(String name, University university) {
+    public Department(String name, University university) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Department. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.departmentID = UUID.randomUUID();
         this.name = name;
         this.university = university;
@@ -26,6 +44,7 @@ public class Department {
 
         // Create a Substitute Professor
         this.substituteProfessor = new Professor("Substitute Professor", this, UUID.randomUUID().toString(), true);
+
     }
 
     // Getter & Setters

@@ -3,8 +3,18 @@ package school;
 import java.time.LocalDate;
 import java.util.UUID;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
+// Main
+import main.Main;
+
 // Assignment Info (NOT Assigment class for Student)
 public class Assignment {
+    // INSTANCE CONSTANTS
+    private static int TOTAL_INSTANCES = 0;
+
+    // Instance Variables
     private UUID assignmentID;
     private Course course;
     private String name;
@@ -12,7 +22,15 @@ public class Assignment {
     private double maxScore;
 
     // Constructor
-    public Assignment(String name, LocalDate dueDate, double maxScore, Course course) {
+    public Assignment(String name, LocalDate dueDate, double maxScore, Course course) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Assignment. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.assignmentID = UUID.randomUUID();
         this.course = course;
         this.name = name;

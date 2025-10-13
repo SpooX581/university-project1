@@ -12,7 +12,6 @@ import school.Assignment;
 import school.Course;
 
 public class StudentMenus {
-
   // Constants
   public static final boolean ALLOW_MAIN = true;
   public static final boolean ALLOW_BACK = true;

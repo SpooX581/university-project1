@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 // School
-import exceptions.AssignmentNotFoundException;
 import school.Assignment;
 import school.Course;
 import school.Department;
@@ -16,6 +15,10 @@ import staff.Staff;
 // Student
 import student.Student;
 import student.StudentAssignment;
+
+// Exceptions
+import exceptions.AssignmentNotFoundException;
+import exceptions.TooManyInstancesException;
 
 public class Professor extends Staff implements CourseManager {
     private ArrayList<Course> courses;
@@ -87,7 +90,8 @@ public class Professor extends Staff implements CourseManager {
     }
 
     // Methods
-    public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore) {
+    public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore)
+            throws TooManyInstancesException {
         if (courses.contains(course)) {
             // Automatically calls course.addAssignment
             Assignment newAssignment = new Assignment(name, dueDate, maxScore, course);
@@ -97,7 +101,7 @@ public class Professor extends Staff implements CourseManager {
         return null;
     }
 
-    public Assignment addAssignment(Course course) {
+    public Assignment addAssignment(Course course) throws TooManyInstancesException {
         if (courses.contains(course)) {
             int newAssignmentNum = course.getAssignments().size() + 1;
 
@@ -114,7 +118,7 @@ public class Professor extends Staff implements CourseManager {
             course.removeAssignment(assignment);
     }
 
-    public void addStudent(Course course, Student student) {
+    public void addStudent(Course course, Student student) throws TooManyInstancesException {
         if (courses.contains(course))
             course.addStudent(student);
     }
