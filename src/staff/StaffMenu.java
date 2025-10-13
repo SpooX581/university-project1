@@ -26,7 +26,7 @@ public class StaffMenu {
     Main.printOptions(titles, options, "What is your role?", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -63,7 +63,7 @@ public class StaffMenu {
     Main.printOptions(titles, null, "Enter your 9-digit Staff ID", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String staffID = Main.sc.next();
+    String staffID = Main.getMenuInput();
 
     // Check if the program should exit
     boolean shouldContinue = Main.checkMenuOption(staffID, ALLOW_MAIN);

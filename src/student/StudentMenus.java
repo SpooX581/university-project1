@@ -35,8 +35,12 @@ public class StudentMenus {
     String[] titles = { "=== Student Login ===" };
     Main.printOptions(titles, null, "Enter your 9-digit Student ID", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
+    for (String s : Main.menuInputs) {
+      System.out.println(s);
+    }
+
     // Get Option
-    String studentID = Main.sc.next();
+    String studentID = Main.getMenuInput();
 
     // Check if the program should exit
     boolean shouldContinue = Main.checkMenuOption(studentID, ALLOW_MAIN);
@@ -89,7 +93,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -148,7 +152,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -223,7 +227,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -269,7 +273,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -330,7 +334,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // Get Option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -390,7 +394,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // get option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;
@@ -442,7 +446,7 @@ public class StudentMenus {
     Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
     // get option
-    String option = Main.sc.next();
+    String option = Main.getMenuInput();
     boolean shouldContinue = Main.checkMenuOption(option, ALLOW_MAIN);
     if (!shouldContinue)
       return;

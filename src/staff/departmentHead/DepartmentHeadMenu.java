@@ -32,7 +32,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, false);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -71,7 +71,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, null, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -109,7 +109,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -173,7 +173,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         String[] options = { "1. Add a Course", "2. Remove a Course" };
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -209,11 +209,9 @@ public class DepartmentHeadMenu extends StaffMenu {
 
         String[] titles = { "=== Department Head - Add Professor (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter professor's name", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
-        Main.sc.nextLine(); // Consumes the leftover '\n'
 
         // get option
-        String name = Main.sc.nextLine();
-        System.out.println("===" + name + "===");
+        String name = Main.getMenuInput();
         if (!Main.checkMenuOption(name, ALLOW_MAIN))
             return;
 
@@ -229,7 +227,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         // New Professor
-        Professor newProfessor = new Professor(name, department, false); 
+        Professor newProfessor = new Professor(name, department, false);
 
         // checks if professor already exists
         if (university.getProfessors().contains(newProfessor)) {
@@ -270,7 +268,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -306,10 +304,8 @@ public class DepartmentHeadMenu extends StaffMenu {
         String[] titles = { "=== Department Head - Add Course (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter course name", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
-        Main.sc.nextLine(); // Consumes the leftover '\n'
-        
         // get option
-        String courseName = Main.sc.nextLine();
+        String courseName = Main.getMenuInput();
         if (!Main.checkMenuOption(courseName, ALLOW_MAIN))
             return;
 
@@ -360,7 +356,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -422,7 +418,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // Get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 
@@ -477,7 +473,7 @@ public class DepartmentHeadMenu extends StaffMenu {
         Main.printOptions(titles, options, null, SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
 
         // Get option
-        String option = Main.sc.next();
+        String option = Main.getMenuInput();
         if (!Main.checkMenuOption(option, ALLOW_MAIN))
             return;
 

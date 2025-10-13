@@ -32,7 +32,7 @@ public class Main {
     // Variables
     public static Scanner sc;
     public static University university;
-    public static ArrayList<String> menuInput = new ArrayList<String>();
+    public static ArrayList<String> menuInputs = new ArrayList<String>();
 
     // Add Students to Options
     public static void addStudentOptions(String[] options, ArrayList<Student> students) {
@@ -112,9 +112,11 @@ public class Main {
             }
         } catch (NumberFormatException e) {
             System.out.println("ERROR: Please enter a valid " + type + "!");
+            menuInputs.clear();
             return false;
         }
 
+        menuInputs.clear();
         return false;
     }
 
@@ -147,31 +149,38 @@ public class Main {
         return false;
     }
 
+    public static String getMenuInputs(String input) {
+        String[] inputsString = input.split("::");
+
+        for (String s : inputsString) {
+            menuInputs.add(s);
+        }
+
+        System.out.println(menuInputs.size());
+        if (!menuInputs.isEmpty()) {
+            return menuInputs.remove(0);
+        }
+
+        return input;
+    }
+
+    public static String getMenuInput() {
+        if (!menuInputs.isEmpty()) {
+            return menuInputs.remove(0);
+        }
+
+        return sc.nextLine();
+    }
+
     // Menu 1: main menu
     public static void mainMenu() {
         // Print Texts
-        String option = "";
-
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
         String[] options = { "1. Staff", "2. Student" };
         printOptions(titles, options, null, true, false, false);
+        String option = getMenuInputs(sc.nextLine());
 
-        String input = sc.nextLine();
-        String[] menuInputs = input.split("::");
-        
-        for (String s : menuInputs) {
-            menuInput.add(s);
-        }
-
-        if (!menuInput.isEmpty()) {
-            option = menuInput.remove(0);
-        }
-        else {
-            option = sc.next();
-        }
-        
         // Get Option
-        
         boolean shouldContinue = checkMenuOption(option, false);
         if (!shouldContinue)
             return;
