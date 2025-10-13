@@ -1,6 +1,8 @@
 package staff.departmentHead;
 
 import java.util.ArrayList;
+import exceptions.UnauthorizedDepartmentAccessException;
+
 
 // School
 import school.Course;
@@ -47,7 +49,8 @@ public class DepartmentHead extends Staff implements CourseManager {
     return this.department.equals(department);
   }
 
-  public void addProfessor(Professor professor) {
+  public void addProfessor(Professor professor) throws UnauthorizedDepartmentAccessException 
+  {
     if (checkDepartment(professor.getDepartment())) {
       // Add Professor to Department's List of Professors
       this.department.addProfessor(professor);
@@ -57,9 +60,15 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+    else 
+    {
+        throw new UnauthorizedDepartmentAccessException(
+          "DepartmentHead " + getName () + " is not authorized to manage professors in department " + professor.getDepartment ().getName ());
+    }
   }
 
-  public void removeProfessor(Professor professor) {
+  public void removeProfessor(Professor professor) throws UnauthorizedDepartmentAccessException
+  {
     if (checkDepartment(professor.getDepartment())) {
       // Remove Professor from Department's List of Professors
       this.department.removeProfessor(professor);
@@ -75,11 +84,17 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+    else 
+    {
+        throw new UnauthorizedDepartmentAccessException (
+            "DepartmentHead " + getName() + " is not authorized to remove professors from department " + professor.getDepartment ().getName ());
+    }
   }
 
   // CourseManager Interface methods
   @Override
-  public void addCourse(Course course) {
+  public void addCourse(Course course) throws UnauthorizedDepartmentAccessException 
+  {
     if (checkDepartment(course.getDepartment())) {
       // Add Course to Department
       this.department.addCourse(course);
@@ -89,10 +104,16 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+    else 
+    {
+        throw new UnauthorizedDepartmentAccessException (
+            "DepartmentHead " + getName () + " is not authorized to manage course in department " + course.getDepartment ().getName ());
+    }
   }
 
   @Override
-  public void removeCourse(Course course) {
+  public void removeCourse(Course course) throws UnauthorizedDepartmentAccessException
+  {
     if (checkDepartment(course.getDepartment())) {
       // Remove Course from Professor's Courses
       course.getProfessor().removeCourse(course);
@@ -111,6 +132,11 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
 
     // ! THROW EXCEPTION: NOT AUTHORIZED TO MANAGE THIS DEPARTMENT
+    else 
+    {
+        throw new UnauthorizedDepartmentAccessException (
+            "DepartmentHead " + getName () + " is not authorized to remove course in department " + course.getDepartment ().getName ());
+    }
   }
 
   @Override
