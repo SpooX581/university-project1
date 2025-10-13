@@ -19,6 +19,7 @@ import student.StudentAssignment;
 // Exceptions
 import exceptions.AssignmentNotFoundException;
 import exceptions.TooManyInstancesException;
+import exceptions.AssignmentNotFoundException;
 
 public class Professor extends Staff implements CourseManager {
     // Instance Variables
@@ -96,8 +97,21 @@ public class Professor extends Staff implements CourseManager {
             throws TooManyInstancesException {
         if (courses.contains(course)) {
             // Automatically calls course.addAssignment
-            Assignment newAssignment = new Assignment(name, dueDate, maxScore, course);
-            return newAssignment;
+            try {
+                Assignment newAssignment = null;
+
+                try {
+                    newAssignment = new Assignment(name, dueDate, maxScore, course);
+                    return newAssignment;
+                } catch (TooManyInstancesException e) {
+                    if (newAssignment != null)
+                        course.removeAssignment(newAssignment);
+
+                    throw e;
+                }
+            } catch (AssignmentNotFoundException e) {
+                return null;
+            }
         }
 
         return null;
