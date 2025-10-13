@@ -192,8 +192,9 @@ public class PresidentMenu {
         president.addDepartment(newDepartment);
 
         // Create Department Head
-        new DepartmentHead(deptHeadName, newDepartment);
-        System.out.println("Department " + name + " with Department Head " + deptHeadName + " added successfully!");
+        DepartmentHead dh = new DepartmentHead(deptHeadName, newDepartment);
+        System.out.println("Department " + name + " with Department Head " + dh.getName() + " added successfully!");
+        System.out.println(dh.getName() + "'s StaffID: " + dh.getStaffID());
         manageDepartmentsMenu(president);
     }
 

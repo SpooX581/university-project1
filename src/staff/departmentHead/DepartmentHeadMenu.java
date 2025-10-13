@@ -232,16 +232,10 @@ public class DepartmentHeadMenu extends StaffMenu {
         // New Professor
         Professor newProfessor = new Professor(name, department, false);
 
-        // checks if professor already exists
-        if (university.getProfessors().contains(newProfessor)) {
-            System.out.println("A professor with this Staff ID already exists. Try again.");
-            addProfessorMenu(departmentHead);
-            return;
-        }
-
         try {
             departmentHead.addProfessor(newProfessor);
-            System.out.println("Professor " + name + " added successfully!");
+            System.out.println("Professor " + newProfessor.getName() + " added successfully!");
+            System.out.println(newProfessor.getName() + "'s StaffID: " + newProfessor.getStaffID());
             manageProfessorsMenu(departmentHead);
             return;
         } catch (UnauthorizedDepartmentAccessException e) {
