@@ -23,13 +23,13 @@ university-CS151-Fall-2025
         exceptions:
 
         main
-            Main: Kaelen, Jordan
+            Main: Kaelen, Jordan, Thi
 
         school
             Assignment: Kaelen, Tristan
-            Course: Kaelen, Tristan
+            Course: Kaelen, Tristan, Thi
             Department: Tristan
-            University: Jordan
+            University: Jordan, Thi
 
         staff
             CourseManager: Jordan
@@ -37,8 +37,8 @@ university-CS151-Fall-2025
             StaffMenu: Kaelen, Tristan, Jordan
 
         staff.departmentHead
-            DepartmentHead: Tristan
-            DepartmentHeadMenu: Kaelen, Tristan, Jordan
+            DepartmentHead: Tristan, Thi
+            DepartmentHeadMenu: Kaelen, Tristan, Jordan, Thi
 
         staff.president
             President: Tristan
@@ -51,4 +51,4 @@ university-CS151-Fall-2025
         student
             Student: Kaelen, Jordan
             StudentAssignment: Jordan
-            StudentMenus: Kaelen, Jordan
+            StudentMenus: Kaelen, Jordan, Thi
