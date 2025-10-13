@@ -1,18 +1,56 @@
-## Getting Started
+## Overview
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+The purpose of this program is to simulate a university affiliated login system for students and staff. There are three main components in this project that represent the university, which are the staff, student, and school. Each of them has their own menu, where they are able to add, remove, or submit elements based on their roles within the university.
 
-## Folder Structure
+## Design
 
-The workspace contains two folders by default, where:
+The overall design of this project is focused on user interaction through different menus, whether they are staff or a student at the university. We organized the program into specific packages for modularity, which include school, staff, student, and main. The school package is structured based on real world systems, where there are departments, courses within them, and assignments that are given in those classes. By utilizing preloaded data, users are able to have access and manage different aspects of the university.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Installation Instructions
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Download the .jar file from the releases page.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+Open terminal and change directory to the .jar file location.
 
-## Dependency Management
+Run the command: java -jar \*.jar
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Usage
+
+## Contributions
+
+university-CS151-Fall-2025
+src
+helpers
+LocalDateAdapter:
+Max Instances: Kaelen,
+
+        main
+            Main: Kaelen,
+
+        school
+            Assignment: Kaelen, Tristan
+            Course: Kaelen, Tristan
+            Department: Tristan
+            University:
+
+        staff
+            CourseManager:
+            Staff: Tristan
+            StaffMenu: Kaelen, Tristan
+
+        staff.departmentHead
+            DepartmentHead: Tristan
+            DepartmentHeadMenu: Kaelen, Tristan
+
+        staff.president
+            President: Tristan
+            PresidentMenu: Kaelen, Tristan
+
+        staff.professor
+            Professor: Kaelen, Tristan
+            ProfessorMenus: Kaelen, Tristan
+
+        student
+            Student: Kaelen,
+            StudentAssignment:
+            StudentMenus: Kaelen,

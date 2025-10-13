@@ -79,10 +79,11 @@ public class Main {
             allowedOptions += BACK_OPTION + ", ";
 
         if (showPrompt) {
+            System.out.println("\nUse :: to enter multiple options.");
             if (prompt != null) {
-                System.out.println("\n" + prompt + " (" + allowedOptions + EXIT_OPTION + "): ");
+                System.out.println(prompt + " (" + allowedOptions + EXIT_OPTION + "): ");
             } else {
-                System.out.println("\nPlease enter your option (" + allowedOptions + EXIT_OPTION + "): ");
+                System.out.println("Please enter your option (" + allowedOptions + EXIT_OPTION + "): ");
             }
         }
     }

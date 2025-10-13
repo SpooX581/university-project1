@@ -233,7 +233,8 @@ public class DepartmentHeadMenu extends StaffMenu {
             // New Professor
             Professor newProfessor = new Professor(name, department, false);
             departmentHead.addProfessor(newProfessor);
-            System.out.println("Professor " + name + " added successfully!");
+            System.out.println("Professor " + newProfessor.getName() + " added successfully!");
+            System.out.println(newProfessor.getName() + "'s StaffID: " + newProfessor.getStaffID());
             manageProfessorsMenu(departmentHead);
             return;
         } catch (UnauthorizedDepartmentAccessException e) {
