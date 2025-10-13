@@ -751,12 +751,18 @@ public class ProfessorMenus extends StaffMenu {
       return;
     }
 
-    double grade = Double.parseDouble(input);
+    try {
+      double grade = Double.parseDouble(input);
 
-    // Grade assignment from course
-    if (grade >= 0.0 && grade <= assignment.getMaxScore()) {
-      professor.assignGrade(student, assignment, grade);
-      selectStudentToGradeMenu(professor, assignment.getCourse(), assignment);
+      // Grade assignment from course
+      if (grade >= 0.0 && grade <= assignment.getMaxScore()) {
+        professor.assignGrade(student, assignment, grade);
+        selectStudentToGradeMenu(professor, assignment.getCourse(), assignment);
+        return;
+      }
+    } catch (NumberFormatException e) {
+      System.out.println("Please input a valid value!");
+      inputGradeMenu(professor, assignment, student);
       return;
     }
 
