@@ -27,6 +27,13 @@ public class Department {
     private ArrayList<Course> courses;
 
     public Department(String name, University university) throws TooManyInstancesException {
+        // Create a Substitute Professor
+        try {
+            this.substituteProfessor = new Professor("Substitute Professor", this, UUID.randomUUID().toString(), true);
+        } catch (TooManyInstancesException e) {
+            throw e;
+        }
+
         // Instance Constants
         if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
             throw new TooManyInstancesException(
@@ -41,10 +48,6 @@ public class Department {
         this.departmentHead = null;
         this.professors = new ArrayList<Professor>();
         this.courses = new ArrayList<Course>();
-
-        // Create a Substitute Professor
-        this.substituteProfessor = new Professor("Substitute Professor", this, UUID.randomUUID().toString(), true);
-
     }
 
     // Getter & Setters
