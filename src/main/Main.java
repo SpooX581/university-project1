@@ -179,7 +179,7 @@ public class Main {
     public static void mainMenu() {
         // Print Texts
         String[] titles = { "Welcome to " + university.getName() + "!", "Who is logging in?" };
-        String[] options = { "1. Staff", "2. Student" };
+        String[] options = { "1. Staff", "2. Current Student", "3. New Student" };
         printOptions(titles, options, null, true, false, false);
         String option = getMenuInputs(sc.nextLine());
 
@@ -200,6 +200,9 @@ public class Main {
             return;
         } else if (option.equals("2")) {
             StudentMenus.studentLoginMenu();
+            return;
+        } else if (option.equals("3")) {
+            StudentMenus.newStudentMenu(university);
             return;
         }
 

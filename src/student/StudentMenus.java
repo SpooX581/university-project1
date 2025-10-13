@@ -10,6 +10,10 @@ import main.Main;
 // School
 import school.Assignment;
 import school.Course;
+import school.University;
+
+// Exceptions
+import exceptions.TooManyInstancesException;
 
 public class StudentMenus {
   // Constants
@@ -28,15 +32,48 @@ public class StudentMenus {
         + ":\n";
   }
 
+  // Menu 1: New Student
+  public static void newStudentMenu(University university) {
+    // Print Texts
+    String[] titles = { "=== New Student ===" };
+    Main.printOptions(titles, null, "Enter your name", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
+    String name = Main.getMenuInput();
+    boolean shouldContinue = Main.checkMenuOption(name, ALLOW_MAIN);
+    if (!shouldContinue)
+      return;
+
+    // Check if the program should go back to previous menu
+    if (Main.checkBackOption(name)) {
+      Main.mainMenu();
+      return;
+    }
+
+    // Validate Input
+    boolean isValid = Main.validateInput(name, "string", 0);
+    if (!isValid) {
+      newStudentMenu(university);
+      return;
+    }
+
+    // Create New Student
+    try {
+      Student student = new Student(name, university);
+      System.out.println("Student " + student.getName() + " created successfully!");
+      System.out.println(student.getName() + "'s Student ID: " + student.getStudentID());
+      studentMainMenu(student);
+      return;
+    } catch (TooManyInstancesException e) {
+      System.out.println("ERROR: " + e.getMessage());
+      newStudentMenu(university);
+      return;
+    }
+  }
+
   // Menu 2: Student Log in
   public static void studentLoginMenu() {
     // Print Texts
     String[] titles = { "=== Student Login ===" };
     Main.printOptions(titles, null, "Enter your 9-digit Student ID", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
-
-    for (String s : Main.menuInputs) {
-      System.out.println(s);
-    }
 
     // Get Option
     String studentID = Main.getMenuInput();
