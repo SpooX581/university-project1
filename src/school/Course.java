@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.UUID;
 import exceptions.AssignmentNotFoundException;
 
+// Main
+import main.Main;
+
 // Staff
 import staff.professor.Professor;
 
@@ -11,7 +14,14 @@ import staff.professor.Professor;
 import student.Student;
 import student.StudentAssignment;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
 public class Course {
+    // INSTANCE CONSTANTS
+    private static int TOTAL_INSTANCES = 0;
+
+    // Instance Variables
     private UUID courseID;
     private String name;
     private Professor professor;
@@ -20,7 +30,15 @@ public class Course {
     private Department department;
 
     // Course with professor
-    public Course(String name, Professor professor, Department department) {
+    public Course(String name, Professor professor, Department department) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Course. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.courseID = UUID.randomUUID();
         this.name = name;
         this.professor = professor;
@@ -40,7 +58,15 @@ public class Course {
     }
 
     // Course without professor
-    public Course(String name, Department department) {
+    public Course(String name, Department department) throws TooManyInstancesException {
+        // Instance Constants
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of Course. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.courseID = UUID.randomUUID();
         this.name = name;
         this.students = new ArrayList<Student>();
@@ -103,7 +129,7 @@ public class Course {
         this.students = students;
     }
 
-    public void addStudent(Student student) {
+    public void addStudent(Student student) throws TooManyInstancesException {
         if (!students.contains(student)) {
             // Add student to Students
             students.add(student);
@@ -149,7 +175,7 @@ public class Course {
         this.assignments = assignments;
     }
 
-    public void addAssignment(Assignment assignment) {
+    public void addAssignment(Assignment assignment) throws TooManyInstancesException {
         if (!assignments.contains(assignment)) {
             // Add Assignment
             assignments.add(assignment);

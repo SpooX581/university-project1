@@ -13,6 +13,7 @@ import staff.StaffMenu;
 import staff.professor.Professor;
 
 // Exceptions
+import exceptions.TooManyInstancesException;
 import exceptions.UnauthorizedDepartmentAccessException;
 
 public class DepartmentHeadMenu extends StaffMenu {
@@ -208,7 +209,6 @@ public class DepartmentHeadMenu extends StaffMenu {
     // menu: add professor
     public static void addProfessorMenu(DepartmentHead departmentHead) {
         Department department = departmentHead.getDepartment();
-        University university = department.getUniversity();
 
         String[] titles = { "=== Department Head - Add Professor (" + department.getName() + ") ===" };
         Main.printOptions(titles, null, "Enter professor's name", SHOW_PROMPT, ALLOW_MAIN, ALLOW_BACK);
@@ -229,10 +229,9 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         }
 
-        // New Professor
-        Professor newProfessor = new Professor(name, department, false);
-
         try {
+            // New Professor
+            Professor newProfessor = new Professor(name, department, false);
             departmentHead.addProfessor(newProfessor);
             System.out.println("Professor " + newProfessor.getName() + " added successfully!");
             System.out.println(newProfessor.getName() + "'s StaffID: " + newProfessor.getStaffID());
@@ -240,6 +239,10 @@ public class DepartmentHeadMenu extends StaffMenu {
             return;
         } catch (UnauthorizedDepartmentAccessException e) {
             System.out.println(e.getMessage());
+            manageProfessorsMenu(departmentHead);
+            return;
+        } catch (TooManyInstancesException e) {
+            System.out.println("ERROR: " + e.getMessage());
             manageProfessorsMenu(departmentHead);
             return;
         }
@@ -331,10 +334,14 @@ public class DepartmentHeadMenu extends StaffMenu {
         }
 
         // Create new course with no professor
-        Course newCourse = new Course(courseName, department);
         try {
+            Course newCourse = new Course(courseName, department);
             departmentHead.addCourse(newCourse);
             System.out.println("Course " + courseName + " added successfully!");
+            manageCoursesMenu(departmentHead);
+            return;
+        } catch (TooManyInstancesException e) {
+            System.out.println("ERROR: " + e.getMessage());
             manageCoursesMenu(departmentHead);
             return;
         } catch (UnauthorizedDepartmentAccessException e) {

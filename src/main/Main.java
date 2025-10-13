@@ -21,6 +21,9 @@ import staff.president.President;
 import student.Student;
 import student.StudentMenus;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
 public class Main {
     // Constants
     public static final String MAIN_OPTION = "MAIN to go to main menu";
@@ -76,10 +79,11 @@ public class Main {
             allowedOptions += BACK_OPTION + ", ";
 
         if (showPrompt) {
+            System.out.println("\nUse :: to enter multiple options.");
             if (prompt != null) {
-                System.out.println("\n" + prompt + " (" + allowedOptions + EXIT_OPTION + "): ");
+                System.out.println(prompt + " (" + allowedOptions + EXIT_OPTION + "): ");
             } else {
-                System.out.println("\nPlease enter your option (" + allowedOptions + EXIT_OPTION + "): ");
+                System.out.println("Please enter your option (" + allowedOptions + EXIT_OPTION + "): ");
             }
         }
     }
@@ -204,80 +208,84 @@ public class Main {
 
     // Main Method
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        sc = scanner;
+        sc = new Scanner(System.in);
 
         // Pre-loading data.
-        // University
-        University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
-        university = SJSU;
+        try {
+            // University
+            University SJSU = new University("San Jose State University", "San Jose, CA", 5.0);
+            university = SJSU;
 
-        // President
-        President president = new President("Cynthia Teniente-Matson", "000000001", SJSU);
+            // President
+            President president = new President("Cynthia Teniente-Matson", "000000001", SJSU);
 
-        // Department
-        Department CSDept = new Department("Computer Science Department", SJSU);
-        Department CMPEDept = new Department("Computer Engineering Department", SJSU);
-        SJSU.addDepartment(CSDept);
-        SJSU.addDepartment(CMPEDept);
+            // Department
+            Department CSDept = new Department("Computer Science Department", SJSU);
+            Department CMPEDept = new Department("Computer Engineering Department", SJSU);
+            SJSU.addDepartment(CSDept);
+            SJSU.addDepartment(CMPEDept);
 
-        // Department Head
-        DepartmentHead CSDeptHead = new DepartmentHead("Paula Pena", CSDept, "123123123");
-        DepartmentHead CMPEDeptHead = new DepartmentHead("Queen Branch", CMPEDept, "321321321");
+            // Department Head
+            DepartmentHead CSDeptHead = new DepartmentHead("Paula Pena", CSDept, "123123123");
+            DepartmentHead CMPEDeptHead = new DepartmentHead("Queen Branch", CMPEDept, "321321321");
 
-        // Professor
-        Professor CSProf1 = new Professor("Telvin Zhong", CSDept, "151151151", false);
-        Professor CSProf2 = new Professor("Vivienne Hinton", CSDept, "146146146", false);
+            // Professor
+            Professor CSProf1 = new Professor("Telvin Zhong", CSDept, "151151151", false);
+            Professor CSProf2 = new Professor("Vivienne Hinton", CSDept, "146146146", false);
 
-        Professor CMPEProf1 = new Professor("Dion Reilly", CMPEDept, "165165165", false);
-        Professor CMPEProf2 = new Professor("Annabella Gibson", CMPEDept, "120120120", false);
+            Professor CMPEProf1 = new Professor("Dion Reilly", CMPEDept, "165165165", false);
+            Professor CMPEProf2 = new Professor("Annabella Gibson", CMPEDept, "120120120", false);
 
-        // CS151
-        Course CS151 = new Course("CS151", CSProf1, CSDept);
-        CSProf1.addAssignment(CS151, "CS151 Exam", LocalDate.of(2025, 12, 12), 50.0);
+            // CS151
+            Course CS151 = new Course("CS151", CSProf1, CSDept);
+            CSProf1.addAssignment(CS151, "CS151 Exam", LocalDate.of(2025, 12, 12), 50.0);
 
-        // CS146 (no professor)
-        Course CS146 = new Course("CS146", CSDept);
-        Assignment a1 = new Assignment("CS146 Exam", LocalDate.of(2025, 12, 13), 50.0, CS146);
+            // CS146 (no professor)
+            Course CS146 = new Course("CS146", CSDept);
+            Assignment a1 = new Assignment("CS146 Exam", LocalDate.of(2025, 12, 13), 50.0, CS146);
 
-        // CMPE165
-        Course CMPE165 = new Course("CMPE165", CMPEProf1, CSDept);
-        CMPEProf1.addAssignment(CMPE165, "CMPE165 Exam", LocalDate.of(2025, 12, 11), 50.0);
+            // CMPE165
+            Course CMPE165 = new Course("CMPE165", CMPEProf1, CSDept);
+            CMPEProf1.addAssignment(CMPE165, "CMPE165 Exam", LocalDate.of(2025, 12, 11), 50.0);
 
-        // CMPE120
-        Course CMPE120 = new Course("CMPE120", CMPEProf2, CSDept);
-        CMPEProf2.addAssignment(CMPE120, "CMPE120 Exam", LocalDate.of(2025, 12, 10), 50.0);
+            // CMPE120
+            Course CMPE120 = new Course("CMPE120", CMPEProf2, CSDept);
+            CMPEProf2.addAssignment(CMPE120, "CMPE120 Exam", LocalDate.of(2025, 12, 10), 50.0);
 
-        // Student (Kaelen)
-        Student s1 = new Student("Kaelen Pe Benito", "015382211", SJSU);
-        s1.enrollCourse(CS151);
-        s1.enrollCourse(CS146);
-        s1.enrollCourse(CMPE165);
-        s1.enrollCourse(CMPE120);
+            // Student (Kaelen)
+            Student s1 = new Student("Kaelen Pe Benito", "015382211", SJSU);
+            s1.enrollCourse(CS151);
+            s1.enrollCourse(CS146);
+            s1.enrollCourse(CMPE165);
+            s1.enrollCourse(CMPE120);
 
-        // Student
-        Student s2 = new Student("Tristan Clark Castillo", "123456789", SJSU);
-        s2.enrollCourse(CS151);
-        s2.enrollCourse(CS146);
-        s2.enrollCourse(CMPE165);
-        s2.enrollCourse(CMPE120);
+            // Student
+            Student s2 = new Student("Tristan Clark Castillo", "123456789", SJSU);
+            s2.enrollCourse(CS151);
+            s2.enrollCourse(CS146);
+            s2.enrollCourse(CMPE165);
+            s2.enrollCourse(CMPE120);
 
-        // Student
-        Student s3 = new Student("Jordan Truong", "987654321", SJSU);
-        // s3.enrollCourse(CS151);
-        s3.enrollCourse(CS146);
-        s3.enrollCourse(CMPE165);
-        s3.enrollCourse(CMPE120);
+            // Student
+            Student s3 = new Student("Jordan Truong", "987654321", SJSU);
+            // s3.enrollCourse(CS151);
+            s3.enrollCourse(CS146);
+            s3.enrollCourse(CMPE165);
+            s3.enrollCourse(CMPE120);
 
-        // Student
-        Student s4 = new Student("Thi Ngoc Duyen Lam", "456123789", SJSU);
-        // s4.enrollCourse(CS151);
-        s4.enrollCourse(CS146);
-        s4.enrollCourse(CMPE165);
-        s4.enrollCourse(CMPE120);
+            // Student
+            Student s4 = new Student("Thi Ngoc Duyen Lam", "456123789", SJSU);
+            // s4.enrollCourse(CS151);
+            s4.enrollCourse(CS146);
+            s4.enrollCourse(CMPE165);
+            s4.enrollCourse(CMPE120);
+        } catch (TooManyInstancesException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
+        // Main Menu
         mainMenu();
-
         sc.close();
     }
 }

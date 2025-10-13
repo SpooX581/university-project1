@@ -12,11 +12,14 @@ import staff.professor.Professor;
 // Student
 import student.Student;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
 public class President extends Staff {
   private University university;
 
   // Constructor
-  public President(String name, String staffID, University university) {
+  public President(String name, String staffID, University university) throws TooManyInstancesException {
     super(name, 3, staffID);
     this.university = university;
 

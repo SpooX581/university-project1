@@ -2,6 +2,9 @@ package school;
 
 import java.util.*;
 
+// Main
+import main.Main;
+
 // Staff
 import staff.departmentHead.DepartmentHead;
 import staff.Staff;
@@ -11,7 +14,14 @@ import staff.professor.Professor;
 // Student
 import student.Student;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
 public class University {
+    // INSTANCE CONSTANTS
+    private static int TOTAL_INSTANCES = 0;
+
+    // Instance Variables
     private String name;
     private List<Department> departments;
     private String location;
@@ -21,7 +31,14 @@ public class University {
     private List<Professor> professors;
     private List<Course> courses;
 
-    public University(String name, String location, double rating) {
+    public University(String name, String location, double rating) throws TooManyInstancesException {
+        if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+            throw new TooManyInstancesException(
+                    "Too many instances of University. Maximum allowed is " + Main.MAX_INSTANCES);
+        } else {
+            TOTAL_INSTANCES++;
+        }
+
         this.name = name;
         this.location = location;
         this.rating = rating;

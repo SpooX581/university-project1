@@ -21,6 +21,7 @@ import student.Student;
 // Exceptions
 import java.time.DateTimeException;
 import exceptions.AssignmentNotFoundException;
+import exceptions.TooManyInstancesException;
 
 public class ProfessorMenus extends StaffMenu {
   public static final boolean ALLOW_MAIN = true;
@@ -289,10 +290,17 @@ public class ProfessorMenus extends StaffMenu {
     int studentIndex = Integer.parseInt(option) - 1;
     Student student = studentsNotInCourse.get(studentIndex);
     if (student != null) {
-      professor.addStudent(course, student);
-      System.out.println("Student added to course successfully!");
-      courseStudentsMenu(professor, course);
-      return;
+      try {
+        professor.addStudent(course, student);
+        System.out.println("Student added to course successfully!");
+        courseStudentsMenu(professor, course);
+        return;
+      } catch (TooManyInstancesException e) {
+        System.out.println("ERROR: " + e.getMessage());
+        student.removeCourse(course);
+        courseStudentsMenu(professor, course);
+        return;
+      }
     }
 
     System.out.println(Main.DEFAULT_ERROR_PROMPT);
@@ -558,11 +566,17 @@ public class ProfessorMenus extends StaffMenu {
     }
 
     // Add Assignment
-    professor.addAssignment(course, assignmentName, dueDate, maxScore);
-    System.out.println("Assignment added successfully!");
+    try {
+      professor.addAssignment(course, assignmentName, dueDate, maxScore);
+      System.out.println("Assignment added successfully!");
+      courseAssignmentsMenu(professor, course);
+      return;
+    } catch (TooManyInstancesException e) {
+      System.out.println("ERROR: " + e.getMessage());
+      courseAssignmentsMenu(professor, course);
+      return;
+    }
 
-    courseAssignmentsMenu(professor, course);
-    return;
   }
 
   public static void removeAssignmentMenu(Professor professor, Course course) {
@@ -689,7 +703,7 @@ public class ProfessorMenus extends StaffMenu {
       selectAssignmentToGradeMenu(professor, course);
       return;
     }
-    
+
     int numOfStudents = students.size();
     String[] options;
     if (numOfStudents > 0) {

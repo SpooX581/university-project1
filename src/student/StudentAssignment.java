@@ -5,14 +5,33 @@ import java.util.UUID;
 // School
 import school.Assignment;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
+// Main
+import main.Main;
+
 public class StudentAssignment {
+
+  // INSTANCE CONSTANTS
+  private static int TOTAL_INSTANCES = 0;
+
+  // Instance Variables
   private UUID studentAssignmentID;
   private Assignment assignmentInfo;
   private double grade;
   private boolean submitted;
   private boolean graded;
 
-  public StudentAssignment(Assignment assignmentInfo) {
+  public StudentAssignment(Assignment assignmentInfo) throws TooManyInstancesException {
+    // Instance Constants
+    if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
+      throw new TooManyInstancesException(
+          "Too many instances of StudentAssignment. Maximum allowed is " + Main.MAX_INSTANCES);
+    } else {
+      TOTAL_INSTANCES++;
+    }
+
     this.studentAssignmentID = UUID.randomUUID();
     this.assignmentInfo = assignmentInfo;
     this.grade = 0;

@@ -15,11 +15,14 @@ import staff.professor.Professor;
 // Student
 import student.Student;
 
+// Exceptions
+import exceptions.TooManyInstancesException;
+
 public class DepartmentHead extends Staff implements CourseManager {
   private Department department;
 
   // Constructor
-  public DepartmentHead(String name, Department department, String staffID) {
+  public DepartmentHead(String name, Department department, String staffID) throws TooManyInstancesException {
     super(name, 2, staffID);
     this.department = department;
 
@@ -27,7 +30,7 @@ public class DepartmentHead extends Staff implements CourseManager {
       department.setDepartmentHead(this);
   }
 
-  public DepartmentHead(String name, Department department) {
+  public DepartmentHead(String name, Department department) throws TooManyInstancesException {
     super(name, 2, department.getUniversity());
     this.department = department;
 

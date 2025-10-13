@@ -3,12 +3,16 @@ package staff.president;
 import java.util.List;
 
 import main.Main;
+
 // School
 import school.Department;
 import school.University;
 
 // Staff
 import staff.departmentHead.DepartmentHead;
+
+// Exceptions
+import exceptions.TooManyInstancesException;
 
 public class PresidentMenu {
     public static final boolean ALLOW_MAIN = true;
@@ -188,14 +192,21 @@ public class PresidentMenu {
         }
 
         // Create Department
-        Department newDepartment = new Department(name, president.getUniversity());
-        president.addDepartment(newDepartment);
+        try {
+            Department newDepartment = new Department(name, president.getUniversity());
+            president.addDepartment(newDepartment);
 
-        // Create Department Head
-        DepartmentHead dh = new DepartmentHead(deptHeadName, newDepartment);
-        System.out.println("Department " + name + " with Department Head " + dh.getName() + " added successfully!");
-        System.out.println(dh.getName() + "'s StaffID: " + dh.getStaffID());
-        manageDepartmentsMenu(president);
+            // Create Department Head
+            DepartmentHead dh = new DepartmentHead(deptHeadName, newDepartment);
+            System.out.println("Department " + name + " with Department Head " + dh.getName() + " added successfully!");
+            System.out.println(dh.getName() + "'s StaffID: " + dh.getStaffID());
+            manageDepartmentsMenu(president);
+            return;
+        } catch (TooManyInstancesException e) {
+            System.out.println("ERROR: " + e.getMessage());
+            manageDepartmentsMenu(president);
+            return;
+        }
     }
 
     // menu: remove department
