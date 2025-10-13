@@ -12,7 +12,6 @@ import exceptions.TooManyInstancesException;
 import main.Main;
 
 public class StudentAssignment {
-
   // INSTANCE CONSTANTS
   private static int TOTAL_INSTANCES = 0;
 
@@ -23,6 +22,7 @@ public class StudentAssignment {
   private boolean submitted;
   private boolean graded;
 
+  // Constructor
   public StudentAssignment(Assignment assignmentInfo) throws TooManyInstancesException {
     // Instance Constants
     if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
@@ -39,12 +39,11 @@ public class StudentAssignment {
     this.graded = false;
   }
 
-  // Student Assignment ID
+  // Getters & Setters
   public UUID getStudentAssignmentID() {
     return studentAssignmentID;
   }
 
-  // Grade
   public double getGrade() {
     return grade;
   }
@@ -53,7 +52,6 @@ public class StudentAssignment {
     this.grade = grade;
   }
 
-  // Graded
   public boolean isGraded() {
     return graded;
   }
@@ -62,7 +60,6 @@ public class StudentAssignment {
     this.graded = graded;
   }
 
-  // Submitted
   public boolean isSubmitted() {
     return submitted;
   }
@@ -71,15 +68,15 @@ public class StudentAssignment {
     this.submitted = submitted;
   }
 
-  // Assignment
   public Assignment getAssignmentInfo() {
     return assignmentInfo;
   }
 
+  // Override Methods
   @Override
   public String toString() {
     return "StudentAssignment{assignment=" + assignmentInfo.getName() + ", grade=" + grade + ", submitted=" + submitted
-        + "}";
+        + ", graded=" + graded + "}";
   }
 
   @Override

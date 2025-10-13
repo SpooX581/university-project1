@@ -29,7 +29,7 @@ public class Course {
     private ArrayList<Assignment> assignments;
     private Department department;
 
-    // Course with professor
+    // Constructors
     public Course(String name, Professor professor, Department department) throws TooManyInstancesException {
         // Instance Constants
         if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
@@ -57,7 +57,6 @@ public class Course {
         }
     }
 
-    // Course without professor
     public Course(String name, Department department) throws TooManyInstancesException {
         // Instance Constants
         if (TOTAL_INSTANCES >= Main.MAX_INSTANCES) {
@@ -84,15 +83,7 @@ public class Course {
         substituteProfessor.addCourse(this);
     }
 
-    // Helpers
-    private void addCourseToDepartment(Department department) {
-        if (department != null) {
-            department.addCourse(this);
-            department.getUniversity().addCourse(this);
-        }
-    }
-
-    // Getter & Setter
+    // Getters & Setters
     public UUID getCourseID() {
         return courseID;
     }
@@ -127,6 +118,22 @@ public class Course {
 
     public void setStudents(ArrayList<Student> students) {
         this.students = students;
+    }
+
+    public ArrayList<Assignment> getAssignments() {
+        return assignments;
+    }
+
+    public void setAssignments(ArrayList<Assignment> assignments) {
+        this.assignments = assignments;
+    }
+
+    // Methods
+    private void addCourseToDepartment(Department department) {
+        if (department != null) {
+            department.addCourse(this);
+            department.getUniversity().addCourse(this);
+        }
     }
 
     public void addStudent(Student student) throws TooManyInstancesException {
@@ -166,15 +173,6 @@ public class Course {
         throw new AssignmentNotFoundException("Assignment '" + assignment.getName() + "' not found in this course!");
     }
 
-    // Assignments
-    public ArrayList<Assignment> getAssignments() {
-        return assignments;
-    }
-
-    public void setAssignments(ArrayList<Assignment> assignments) {
-        this.assignments = assignments;
-    }
-
     public void addAssignment(Assignment assignment) throws TooManyInstancesException {
         if (!assignments.contains(assignment)) {
             // Add Assignment
@@ -202,7 +200,7 @@ public class Course {
         }
     }
 
-    // Other Methods
+    // Override Methods
     @Override
     public String toString() {
         return "Course{name=" + name + ", courseID=" + courseID + ", professor=" + professor != null

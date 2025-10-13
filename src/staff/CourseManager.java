@@ -1,6 +1,9 @@
 package staff;
 
+// Exceptions
 import exceptions.UnauthorizedDepartmentAccessException;
+
+// School
 import school.Course;
 
 public interface CourseManager {

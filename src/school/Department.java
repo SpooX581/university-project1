@@ -26,6 +26,7 @@ public class Department {
     private Professor substituteProfessor;
     private ArrayList<Course> courses;
 
+    // Constructor
     public Department(String name, University university) throws TooManyInstancesException {
         // Create a Substitute Professor
         try {
@@ -50,7 +51,7 @@ public class Department {
         this.courses = new ArrayList<Course>();
     }
 
-    // Getter & Setters
+    // Getters & Setters
     public UUID getDepartmentID() {
         return departmentID;
     }
@@ -91,6 +92,11 @@ public class Department {
         this.professors = professors;
     }
 
+    public ArrayList<Course> getCourses() {
+        return courses;
+    }
+
+    // Methods
     public void addProfessor(Professor p) {
         if (!professors.contains(p) && !p.isSubstitute())
             professors.add(p);
@@ -99,10 +105,6 @@ public class Department {
     public void removeProfessor(Professor p) {
         if (professors.contains(p) && !p.isSubstitute())
             professors.remove(p);
-    }
-
-    public ArrayList<Course> getCourses() {
-        return courses;
     }
 
     public void addCourse(Course c) {
@@ -125,6 +127,7 @@ public class Department {
         return coursesWithoutProfessor;
     }
 
+    // Override Methods
     @Override
     public String toString() {
         return "Department{name=" + name + ", departmentID=" + departmentID + "}";

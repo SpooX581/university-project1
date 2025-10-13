@@ -1,7 +1,6 @@
 package staff.departmentHead;
 
 import java.util.ArrayList;
-import exceptions.UnauthorizedDepartmentAccessException;
 
 // School
 import school.Course;
@@ -17,11 +16,12 @@ import student.Student;
 
 // Exceptions
 import exceptions.TooManyInstancesException;
+import exceptions.UnauthorizedDepartmentAccessException;
 
 public class DepartmentHead extends Staff implements CourseManager {
   private Department department;
 
-  // Constructor
+  // Constructors
   public DepartmentHead(String name, Department department, String staffID) throws TooManyInstancesException {
     super(name, 2, staffID);
     this.department = department;
@@ -86,7 +86,6 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
   }
 
-  // CourseManager Interface methods
   @Override
   public void addCourse(Course course) throws UnauthorizedDepartmentAccessException {
     if (checkDepartment(course.getDepartment())) {
@@ -126,6 +125,7 @@ public class DepartmentHead extends Staff implements CourseManager {
     }
   }
 
+  // Override Methods
   @Override
   public String toString() {
     return "DepartmentHead{name=" + this.getName() + ", departmentName=" + this.department.getName() + "}";

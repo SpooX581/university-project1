@@ -19,7 +19,6 @@ import student.StudentAssignment;
 // Exceptions
 import exceptions.AssignmentNotFoundException;
 import exceptions.TooManyInstancesException;
-import exceptions.AssignmentNotFoundException;
 
 public class Professor extends Staff implements CourseManager {
     // Instance Variables
@@ -27,7 +26,7 @@ public class Professor extends Staff implements CourseManager {
     private Department department;
     private boolean isSubstitute;
 
-    // Constructor
+    // Constructors
     public Professor(String name, Department department, String staffID, boolean isSubstitute)
             throws TooManyInstancesException {
         super(name, 1, staffID);
@@ -59,7 +58,7 @@ public class Professor extends Staff implements CourseManager {
         }
     }
 
-    // Getter & Setter
+    // Getters & Setters
     public Department getDepartment() {
         return department;
     }
@@ -76,41 +75,29 @@ public class Professor extends Staff implements CourseManager {
         this.courses = courses;
     }
 
-    // CourseManager Interface methods
-
-    // Start teaching a course
+    // Methods
     @Override
     public void addCourse(Course course) {
         if (!courses.contains(course))
             courses.add(course);
     }
 
-    // Stop teaching a course
     @Override
     public void removeCourse(Course course) {
         if (courses.contains(course))
             courses.remove(course);
     }
 
-    // Methods
     public Assignment addAssignment(Course course, String name, LocalDate dueDate, double maxScore)
             throws TooManyInstancesException {
         if (courses.contains(course)) {
-            // Automatically calls course.addAssignment
             try {
+                // Automatically calls course.addAssignment
                 Assignment newAssignment = null;
-
-                try {
-                    newAssignment = new Assignment(name, dueDate, maxScore, course);
-                    return newAssignment;
-                } catch (TooManyInstancesException e) {
-                    if (newAssignment != null)
-                        course.removeAssignment(newAssignment);
-
-                    throw e;
-                }
-            } catch (AssignmentNotFoundException e) {
-                return null;
+                newAssignment = new Assignment(name, dueDate, maxScore, course);
+                return newAssignment;
+            } catch (TooManyInstancesException e) {
+                throw e;
             }
         }
 
@@ -165,6 +152,7 @@ public class Professor extends Staff implements CourseManager {
         }
     }
 
+    // Override Methods
     @Override
     public String toString() {
         return "Professor{name=" + this.getName() + ", department=" + this.getDepartment().getName() + "}";
