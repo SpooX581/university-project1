@@ -16,107 +16,80 @@ Run the command: java -jar university-CS151-Fall-2025.jar (or copy pathname to .
 
 ## Usage
 
-Staff Menu
+## Preloaded User Data
+**President ID:** 
+- 000000001  
 
-Purpose: Menu system for staff login (Professor, Department Head, President)
-Main Menu: staffOptionsMenu() → choose role
-Login: staffLoginMenu(role) → enter 9-digit Staff ID
-Validation: Checks ID format and existence
-Success: Redirects to role-specific menu
-Professor → ProfessorMenus.professorMainMenu()
-Department Head → DepartmentHeadMenu.departmentHeadMainMenu()
-President → PresidentMenu.presidentMainMenu()
-Failure: Shows error, asks to re-enter ID
-Navigation: Can go back or to main menu anytime
-Utility: formatProfessorInfo() → displays professor name and optionally ID
+**Department Head IDs:** 
+- 123123123  
+- 321321321
 
-Department Head Menu
+**Professor IDs:**  
+- 151151151 
+- 146146146
+- 165165165
+- 120120120
 
-Purpose: Menu system for Department Heads to manage their department, professors, and courses
-Main Menu: departmentHeadMainMenu() → options: View Department Info, Manage Professors, Manage Courses
-View Department Info: viewDepartmentInfo() → shows department name, number of professors, number of courses
-Manage Professors: manageProfessorsMenu() → options: Add Professor, Remove Professor, Assign Professor to Course
-Add Professor: addProfessorMenu() → enter professor name to add
-Remove Professor: removeProfessorMenu() → select professor to remove
-Assign Professor to Course: selectCourseToAssignMenu() → choose course → assignProfessorToCourseMenu() → choose professor
-Manage Courses: manageCoursesMenu() → options: Add Course, Remove Course
-Add Course: addCourseMenu() → enter course name to add
-Remove Course: removeCourseMenu() → select course to remove
-Navigation: Can go back or to main menu anytime
+**Student IDs:**  
+- 015832211  
+- 123456789  
+- 987654321  
+- 456123789  
 
-Professor Menu
+---
 
-Start Program: Run in terminal or IDE → shows “Welcome to San Jose State University!”
-Login Selection: Choose who is logging in: Staff, Current Student, New Student → type number and press Enter
-Exit: Type EXIT anytime to close the program
-Staff Options:
-Select role: Professor, Department Head, President
-Enter 9-digit Staff ID → name and ID displayed
-Professor Menu:
-Options: View Courses, View Department
-Use numbers to select options
-Viewing & Managing Courses:
-Select a course → manage it
-Options: Manage Students, Manage Assignments
-Managing Students:
-View students in course
-Options: Add a Student, Remove a Student
-Use BACK to return
-Managing Assignments:
-Options: Add Assignment, Remove Assignment, Grade Assignment
-Add Assignment: Enter name, max score (<100), due date (YYYY-MM-DD, within 60 days)
-Remove Assignment: Select assignment number to delete
-Grade Assignment: Only if assignments exist
-Use BACK to return
-Viewing Department:
-Shows Department Name, Department Head, Number of Professors
-Navigation Commands:
-MAIN → main menu
-BACK → previous menu
-EXIT → exit program completely
+### Startup
+1. Run the program.  
+2. Choose whether you are **Staff** or **Student**.  
+3. Enter your assigned **User ID** when prompted.  
+4. Use the menus to navigate available options.
 
-Student Menu
+**Navigation commands:**
+- Type `Main` to return to the main menu.  
+- Type `Back` to go to the previous menu.  
+- Type `Exit` to exit the program.  
 
-Create New Student: Enter name → if valid, go to Student Main Menu
-Current Student Login: Enter student ID → if valid, go to Student Main Menu
-Student Main Menu:
-Displays student info
-Options: View Assignments, View Courses
-View Courses:
-Shows all courses student is enrolled in
-Option: Drop Course → choose course to drop
-View Assignments:
-Shows all assignments for student
-Options: Complete an Assignment, Filter/Sort Assignments
-Complete an Assignment:
-Shows assignments not yet submitted
-Choose assignment to submit
-Filter/Sort Assignments:
-Options: By Course, By Nearest Due Date, By Graded, Clear Filters
-MAIN → main menu
-BACK → previous menu
-EXIT → exit program completely
+---
 
-President Menu
+## Staff Functions
 
-Purpose: Menu system for the President to view and manage university departments
-Main Menu: presidentMainMenu() → options: View Departments, Manage Departments
-View Departments:
-viewDepartmentsMenu() → shows all departments with:
-Department Name
-Department Head
-Number of Professors
-Number of Courses
-Manage Departments:
-manageDepartmentsMenu() → options: Add Department, Remove Department
-Add Department:
-addDepartmentMenu() → enter department name and department head name → creates new department and department head
-Remove Department:
-removeDepartmentMenu() → select department to remove → removes department, its professors, and courses
-Navigation:
-MAIN → main menu
-BACK → previous menu
-EXIT → exit program completely
+### President
+- **Create Department:** Adds a new department to the university.  
+- **Remove Department:** Deletes an existing department.  
+- **Create Department Head:** Creates a new department head and automatically generates a staff ID.  
+- **Remove Department Head:** Removes a department head from the system.  
+- **View All Departments:** Displays information for all departments and their heads.
+
+### Department Head
+- **Create Professor:** Adds a new professor and automatically generates a staff ID.  
+- **Remove Professor:** Deletes a professor from the system.  
+- **Create Course:** Adds a new course to the department.  
+- **Remove Course:** Deletes a course from the department.  
+- **Assign Professor to Course:** Links a professor to a specific course.  
+- **View Department Info:** Displays all professors, courses, and their IDs.
+
+### Professor
+- **Create Assignment:** Creates an assignment with a name, max score, and due date.  
+- **View Courses:** Lists courses the professor is assigned to.  
+- **Manage Students:** View or modify student enrollment for each course.  
+- **Grade Assignments:** Enter grades for students in each course.
+
+---
+
+## Student Functions
+- **View Courses:** Displays all courses the student is enrolled in.  
+- **View Assignments:** Lists all assignments for the student.  
+- **Filter Assignments:** Filter assignments by due date, name, or course.  
+- **Clear Filters:** Removes all active filters.  
+- **Submit Assignment:** Marks an assignment as submitted or completed.  
+- **Drop Course:** Removes the student from a course.
+
+---
+
+## Notes
+- The system automatically generates IDs for all new staff.  
+- All user interactions are handled through command prompts.  
+- Only valid IDs from the system can access their respective menus.
 
 ## Contributions
 
